@@ -147,7 +147,7 @@ export function generateRoom(seed: number, chars: number[], withNext = false): R
   const maxPanelH = sizes.length ? Math.max(...sizes.map(s => s.h)) : 3.2;
   const h = Math.ceil((DOOR_H + PANEL_LIFT + maxPanelH + CEILING_GAP) * 2) / 2;
 
-  // Les tirages restants sont rejoués à l'identique pour chaque `d` essayé : les `u` des portes ne dépendent pas de `d`.
+  // Les tirages restants sont rejoués à l'identique pour chaque `d` essayé : les `u` du mur avant ne dépendent pas de `d`, ceux des murs latéraux si (leur plage dépend de `d`) ; le déterminisme vient de la bande rejouée, pas d'une indépendance.
   const tape: number[] = [];
   const build = (d: number): RoomLayout => {
     let i = 0;

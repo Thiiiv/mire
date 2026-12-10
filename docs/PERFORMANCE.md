@@ -41,7 +41,7 @@ Rendu
 - Battant de porte : 6 groupes de matériaux → 2 (6 → 2 draw calls par porte).
 - **Résolution dynamique** (`engine/scene.ts`) : cadence mesurée par fenêtres d'1 s ; < 42 i/s pendant 2 fenêtres → ratio de pixels ×0,85 (plancher 0,75) ; remontée ×1,1 seulement après 10 fenêtres rapides et un retrait (20 s, doublé à chaque rechute). Testé avec `?burn=30` : 1,75 → 0,75 en ~15 s, remontée après ~20 s. Pose `html[data-perf="lite"]`.
 - **Cadence de rendu par écran** : menu / fin / chargement à ~30 i/s (mesuré 46 images/1,5 s contre 180) ; **pause = scène figée, 0 rendu** (mesuré 0 image/1,5 s).
-- MSAA coupé quand `devicePixelRatio ≥ 1,75` (inutile à haute densité, coûteux).
+- MSAA coupé quand le ratio de pixels plafonné `prMax` ≥ 1,75 (`min(dpr, 2)` en « high », `min(dpr, 1,5)` en « low » : donc jamais coupé en « low », où le MSAA est toujours actif ; décidé une fois à la création du renderer, la résolution dynamique ne le retire pas). Coût GPU mobile non mesuré.
 
 CSS / DOM
 - Mode `lite` (mobile, ou résolution abaissée) : plus de `filter` plein écran sur le canvas WebGL (saturation/contraste liés à la tension), grain et vignette figés (calques animés = recomposition plein écran). En `full` le rendu est inchangé.
