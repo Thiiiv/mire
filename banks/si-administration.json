@@ -1,0 +1,5400 @@
+{
+ "slug": "si-administration",
+ "name": "SI Administration",
+ "description": "Administration du S.I. et interactions systèmes : AD, GPO, fichiers, sauvegarde, supervision, scripts. Toutes boucles mélangées.",
+ "questions": [
+  {
+   "topic": "Port SMB",
+   "type": "single",
+   "text": "Quel port TCP un poste utilise-t-il pour accéder à un partage de fichiers Windows (SMB) ?",
+   "explanation": "SMB moderne utilise TCP 445. Piège : FTP (21) est utilisé dans la maquette Packet Tracer uniquement parce qu'elle ne simule pas SMB.",
+   "choices": [
+    {
+     "label": "TCP 445",
+     "correct": true
+    },
+    {
+     "label": "TCP 21",
+     "correct": false
+    },
+    {
+     "label": "TCP 22",
+     "correct": false
+    },
+    {
+     "label": "TCP 3389",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports DHCP",
+   "type": "single",
+   "text": "Un poste envoie une requête DHCP Discover. Quels sont les ports UDP source puis destination ?",
+   "explanation": "Le client écoute et émet sur 68, le serveur sur 67. Piège : inverser 67 et 68, ou croire que DHCP passe en TCP.",
+   "choices": [
+    {
+     "label": "67 puis 68",
+     "correct": false
+    },
+    {
+     "label": "68 puis 67",
+     "correct": true
+    },
+    {
+     "label": "53 puis 67",
+     "correct": false
+    },
+    {
+     "label": "68 puis 53",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port Kerberos",
+   "type": "single",
+   "text": "Quel port est utilisé par Kerberos pour l'authentification d'un poste auprès d'un contrôleur de domaine ?",
+   "explanation": "Kerberos : port 88 (TCP et UDP). Piège : LDAP (389) interroge l'annuaire mais n'authentifie pas par tickets.",
+   "choices": [
+    {
+     "label": "88",
+     "correct": true
+    },
+    {
+     "label": "445",
+     "correct": false
+    },
+    {
+     "label": "636",
+     "correct": false
+    },
+    {
+     "label": "389",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port SNMP",
+   "type": "single",
+   "text": "SRV-SUPERVISION doit recevoir les alertes (traps) SNMP envoyées par un switch. Quel port est concerné ?",
+   "explanation": "Les traps arrivent sur UDP 162 ; les requêtes get/set sont sur UDP 161. Piège : inverser 161 et 162.",
+   "choices": [
+    {
+     "label": "UDP 514",
+     "correct": false
+    },
+    {
+     "label": "UDP 161",
+     "correct": false
+    },
+    {
+     "label": "TCP 162",
+     "correct": false
+    },
+    {
+     "label": "UDP 162",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Version SNMP",
+   "type": "single",
+   "text": "Quelle version SNMP offre authentification et chiffrement des échanges ?",
+   "explanation": "SNMPv3. Les versions 1 et 2c reposent sur une chaîne « community » transmise en clair.",
+   "choices": [
+    {
+     "label": "SNMPv2c",
+     "correct": false
+    },
+    {
+     "label": "SNMPv3",
+     "correct": true
+    },
+    {
+     "label": "SNMPv1",
+     "correct": false
+    },
+    {
+     "label": "Toutes, avec un port modifié",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS et TCP",
+   "type": "single",
+   "text": "Pour quel usage le DNS utilise-t-il TCP 53 plutôt qu'UDP 53 ?",
+   "explanation": "Les transferts de zone (et les réponses trop volumineuses) passent en TCP. Les requêtes courantes passent en UDP.",
+   "choices": [
+    {
+     "label": "Transfert de zone entre serveurs",
+     "correct": true
+    },
+    {
+     "label": "Relais DHCP",
+     "correct": false
+    },
+    {
+     "label": "Requête de résolution simple",
+     "correct": false
+    },
+    {
+     "label": "Authentification Kerberos",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Calcul de plage DHCP",
+   "type": "single",
+   "text": "Le VLAN 20 est en 10.0.20.0/24. Le DHCP dynamique va de .100 à .254. Combien d'adresses distribue-t-il ?",
+   "explanation": "254 - 100 + 1 = 155 adresses. Piège : oublier le +1 (154) ou inclure le broadcast .255 (156).",
+   "choices": [
+    {
+     "label": "254",
+     "correct": false
+    },
+    {
+     "label": "155",
+     "correct": true
+    },
+    {
+     "label": "156",
+     "correct": false
+    },
+    {
+     "label": "154",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hôtes d'un /30",
+   "type": "single",
+   "text": "Combien d'hôtes utilisables dans le réseau WAN 203.0.113.0/30 ?",
+   "explanation": "Un /30 compte 4 adresses : réseau (.0), 2 hôtes (.1 et .2), broadcast (.3). Piège : compter 4 hôtes.",
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": true
+    },
+    {
+     "label": "4",
+     "correct": false
+    },
+    {
+     "label": "6",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Calcul de sous-réseau",
+   "type": "single",
+   "text": "Quelle est l'adresse de broadcast du réseau 10.0.20.64/26 ?",
+   "explanation": "Un /26 compte 64 adresses : de .64 à .127. Le broadcast est la dernière, 10.0.20.127. Piège : donner .255, valable seulement pour un /24.",
+   "choices": [
+    {
+     "label": "10.0.20.128",
+     "correct": false
+    },
+    {
+     "label": "10.0.20.63",
+     "correct": false
+    },
+    {
+     "label": "10.0.20.255",
+     "correct": false
+    },
+    {
+     "label": "10.0.20.127",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Relais DHCP",
+   "type": "single",
+   "text": "Le serveur DHCP est dans le VLAN 10, les clients dans le VLAN 20. Pourquoi faut-il « ip helper-address 10.0.10.10 » sur Gi0/0.20 ?",
+   "explanation": "Le Discover est un broadcast que le routeur ne transmet pas. Le relais le convertit en unicast vers le serveur.",
+   "choices": [
+    {
+     "label": "Pour autoriser le DNS",
+     "correct": false
+    },
+    {
+     "label": "Un routeur ne transmet pas les broadcasts",
+     "correct": true
+    },
+    {
+     "label": "Pour traduire l'adresse en NAT",
+     "correct": false
+    },
+    {
+     "label": "Pour réserver l'adresse du serveur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Commande de sous-interface",
+   "type": "single",
+   "text": "Quelle commande associe la sous-interface Gi0/0.20 au VLAN 20 ?",
+   "explanation": "« encapsulation dot1Q 20 » sur la sous-interface (routage inter-VLAN, « router on a stick »). Piège : « switchport access vlan 20 » est une commande de switch.",
+   "choices": [
+    {
+     "label": "switchport access vlan 20",
+     "correct": false
+    },
+    {
+     "label": "ip nat inside",
+     "correct": false
+    },
+    {
+     "label": "encapsulation dot1Q 20",
+     "correct": true
+    },
+    {
+     "label": "ip vlan 20",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Commande vty",
+   "type": "single",
+   "text": "Quelle commande, placée dans « line vty 0 4 », restreint SSH aux adresses de l'ACL standard numérotée 10 ?",
+   "explanation": "« access-class » filtre l'accès aux lignes vty (ACL numérotée dans la doc Cisco). « access-group » s'applique à une interface.",
+   "choices": [
+    {
+     "label": "transport input 10",
+     "correct": false
+    },
+    {
+     "label": "access-class 10 in",
+     "correct": true
+    },
+    {
+     "label": "ip access-list 10",
+     "correct": false
+    },
+    {
+     "label": "access-group 10 in",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Routage inter-VLAN",
+   "type": "single",
+   "text": "SW-CORE est un 2960 de couche 2 sans routeur. Un poste du VLAN 20 peut-il joindre un serveur du VLAN 10 ?",
+   "explanation": "Non : les VLAN sont des domaines de diffusion séparés, il faut un équipement de couche 3.",
+   "choices": [
+    {
+     "label": "Oui, si les deux ports sont actifs",
+     "correct": false
+    },
+    {
+     "label": "Oui, mais seulement en UDP",
+     "correct": false
+    },
+    {
+     "label": "Oui, grâce aux adresses MAC",
+     "correct": false
+    },
+    {
+     "label": "Non, il manque un équipement de couche 3",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Active Directory : AGDLP",
+   "type": "single",
+   "text": "Marie passe du service RH au service Compta. Que modifier selon AGDLP ?",
+   "explanation": "Son appartenance au groupe global (G_RH vers G_Compta). Les groupes locaux et les permissions ne changent pas. Piège : modifier les permissions du dossier.",
+   "choices": [
+    {
+     "label": "Les permissions du dossier RH",
+     "correct": false
+    },
+    {
+     "label": "Le groupe local de la ressource",
+     "correct": false
+    },
+    {
+     "label": "Le nom de son compte",
+     "correct": false
+    },
+    {
+     "label": "Son groupe global",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Calcul de RPO",
+   "type": "single",
+   "text": "Sauvegarde quotidienne à 22 h, panne du serveur à 15 h le lendemain, RPO accepté de 4 h. Combien de données sont perdues et le RPO est-il respecté ?",
+   "explanation": "De 22 h à 15 h, 17 h de données perdues, bien au-delà de 4 h : non respecté. Piège : confondre RPO (perte) et RTO (arrêt).",
+   "choices": [
+    {
+     "label": "4 h, respecté",
+     "correct": false
+    },
+    {
+     "label": "17 h, non respecté",
+     "correct": true
+    },
+    {
+     "label": "17 h, respecté",
+     "correct": false
+    },
+    {
+     "label": "15 h, respecté",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Règle 3-2-1",
+   "type": "single",
+   "text": "L'original est sur le serveur, avec 2 copies sur le même NAS dans la même salle. La règle 3-2-1 est-elle respectée ?",
+   "explanation": "Non : la règle exige 1 copie hors site. Ici les copies restent sur le même NAS, dans la même salle.",
+   "choices": [
+    {
+     "label": "Non : aucune copie hors site",
+     "correct": true
+    },
+    {
+     "label": "Non : il manque une 4e copie",
+     "correct": false
+    },
+    {
+     "label": "Oui : il y a 3 copies",
+     "correct": false
+    },
+    {
+     "label": "Oui : le NAS est un autre support",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports d'un poste de domaine",
+   "type": "multi",
+   "text": "Un poste du VLAN 20 utilise les services de base d'un contrôleur de domaine. Quels ports sont utiles ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "DNS (53), Kerberos (88) et LDAP (389). RDP (3389) sert à la prise de contrôle ; 9100 à l'impression.",
+   "choices": [
+    {
+     "label": "9100",
+     "correct": false
+    },
+    {
+     "label": "88",
+     "correct": true
+    },
+    {
+     "label": "53",
+     "correct": true
+    },
+    {
+     "label": "3389",
+     "correct": false
+    },
+    {
+     "label": "389",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports d'impression",
+   "type": "multi",
+   "text": "Quels ports sont associés à l'impression réseau ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "631 (IPP), 9100 (RAW) et 515 (LPD). 161 est SNMP et 3389 RDP.",
+   "choices": [
+    {
+     "label": "TCP 515",
+     "correct": true
+    },
+    {
+     "label": "TCP 631",
+     "correct": true
+    },
+    {
+     "label": "UDP 161",
+     "correct": false
+    },
+    {
+     "label": "TCP 9100",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Adresses privées",
+   "type": "multi",
+   "text": "Quelles adresses sont privées (RFC 1918) ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16. 172.32.0.1 est hors plage ; 169.254.x.x est link-local (APIPA), pas RFC 1918.",
+   "choices": [
+    {
+     "label": "172.32.0.1",
+     "correct": false
+    },
+    {
+     "label": "10.200.1.1",
+     "correct": true
+    },
+    {
+     "label": "192.168.50.1",
+     "correct": true
+    },
+    {
+     "label": "172.20.5.5",
+     "correct": true
+    },
+    {
+     "label": "169.254.10.4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Collecte sans interruption",
+   "type": "multi",
+   "text": "Quelles méthodes sont adaptées à un état des lieux sans interrompre la production ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Entretiens, exports en lecture seule et journaux ne modifient rien. Désactiver un service est une modification interdite.",
+   "choices": [
+    {
+     "label": "Désactiver un service pour voir qui se plaint",
+     "correct": false
+    },
+    {
+     "label": "Entretiens avec les administrateurs",
+     "correct": true
+    },
+    {
+     "label": "Lecture des journaux DHCP",
+     "correct": true
+    },
+    {
+     "label": "Export en lecture seule des comptes",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Informations Active Directory",
+   "type": "multi",
+   "text": "Pour évaluer les droits dans l'AD de NeoLink, quelles informations collecter ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Comptes (actifs, inactifs, de service), groupes et GPO, OU. Le modèle d'une imprimante relève du parc, pas de l'annuaire.",
+   "choices": [
+    {
+     "label": "Unités d'organisation (OU)",
+     "correct": true
+    },
+    {
+     "label": "Comptes inactifs et comptes de service",
+     "correct": true
+    },
+    {
+     "label": "Groupes et GPO appliquées",
+     "correct": true
+    },
+    {
+     "label": "Modèle de l'imprimante de l'accueil",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Dépannage DHCP",
+   "type": "multi",
+   "text": "Un poste du VLAN 20 n'obtient pas d'adresse. Quelles causes sont plausibles ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Une ACL qui bloque UDP 68 vers 67, un helper-address absent ou un pool inexistant empêchent le DHCP. Le DNS n'est pas nécessaire pour obtenir une adresse.",
+   "choices": [
+    {
+     "label": "ACL qui bloque UDP 68 vers 67",
+     "correct": true
+    },
+    {
+     "label": "Serveur DNS arrêté",
+     "correct": false
+    },
+    {
+     "label": "Pas de pool pour le VLAN 20",
+     "correct": true
+    },
+    {
+     "label": "« ip helper-address » absent",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : Where-Object",
+   "type": "single",
+   "text": "Quelle commande liste uniquement les comptes locaux activés ?",
+   "explanation": "Where-Object filtre les objets du pipeline. Select-Object ne filtre pas les lignes : il choisit des colonnes. Get-LocalUser n'a pas de paramètre -Enabled.",
+   "choices": [
+    {
+     "label": "Get-LocalUser | Select-Object Enabled",
+     "correct": false
+    },
+    {
+     "label": "Get-LocalUser -Enabled",
+     "correct": false
+    },
+    {
+     "label": "Get-LocalUser | Where-Object Enabled",
+     "correct": true
+    },
+    {
+     "label": "Where-Object Enabled | Get-LocalUser",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : comptes locaux",
+   "type": "single",
+   "text": "Après New-LocalUser, quelle cmdlet ajoute le compte au groupe local Administrators ?",
+   "explanation": "Add-LocalGroupMember gère l'appartenance aux groupes locaux. Set-LocalUser modifie les propriétés d'un compte, pas ses groupes.",
+   "choices": [
+    {
+     "label": "Set-LocalUser",
+     "correct": false
+    },
+    {
+     "label": "Add-LocalGroup",
+     "correct": false
+    },
+    {
+     "label": "Add-LocalGroupMember",
+     "correct": true
+    },
+    {
+     "label": "New-LocalGroup",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : rôles de forêt",
+   "type": "multi",
+   "text": "Quels rôles FSMO existent en un seul exemplaire pour toute la forêt ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Schéma et nommage sont des rôles de forêt. PDC, RID et infrastructure sont des rôles de domaine : un jeu complet par domaine.",
+   "choices": [
+    {
+     "label": "Maître RID",
+     "correct": false
+    },
+    {
+     "label": "Maître de schéma",
+     "correct": true
+    },
+    {
+     "label": "Émulateur PDC",
+     "correct": false
+    },
+    {
+     "label": "Maître de nommage",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : calcul",
+   "type": "single",
+   "text": "Une forêt compte 3 domaines. Combien de rôles FSMO au total ?",
+   "explanation": "2 rôles de forêt + 3 rôles de domaine x 3 domaines = 11. Piège : 9 oublie les rôles de forêt, 15 les duplique (5 x 3).",
+   "choices": [
+    {
+     "label": "15",
+     "correct": false
+    },
+    {
+     "label": "9",
+     "correct": false
+    },
+    {
+     "label": "5",
+     "correct": false
+    },
+    {
+     "label": "11",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : retrait d'un contrôleur",
+   "type": "single",
+   "text": "Sortie de netdom query fsmo ci-dessous. SRV-W2022 doit être arrêté définitivement, il fonctionne encore. Que faire avant ?",
+   "tableMd": "| Rôle | Détenteur |\n|---|---|\n| Maître de schéma | SRV-W2022 |\n| Maître de nommage | SRV-W2022 |\n| Émulateur PDC | SRV-W2022 |\n| Maître RID | SRV-W2022 |\n| Maître d'infrastructure | SRV-W2022 |",
+   "explanation": "Détenteur en ligne : on transfère (Move-ADDirectoryServerOperationMasterRole). La saisie est réservée à un détenteur définitivement perdu. Aucun rôle FSMO ne migre automatiquement.",
+   "choices": [
+    {
+     "label": "Transférer les cinq rôles vers SRVDC2",
+     "correct": true
+    },
+    {
+     "label": "Rien, les rôles migrent seuls",
+     "correct": false
+    },
+    {
+     "label": "Les saisir (seize) sur SRVDC2 après l'arrêt",
+     "correct": false
+    },
+    {
+     "label": "Désinstaller le rôle DNS",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : maître RID",
+   "type": "single",
+   "text": "Plus aucun compte ne peut être créé sur un contrôleur : pool de RID épuisé. Quel rôle est en cause ?",
+   "explanation": "Le maître RID distribue des blocs de RID, utilisés pour fabriquer les SID des nouveaux objets. Les autres rôles ne créent pas de SID.",
+   "choices": [
+    {
+     "label": "Maître de schéma",
+     "correct": false
+    },
+    {
+     "label": "Maître RID",
+     "correct": true
+    },
+    {
+     "label": "Maître de nommage",
+     "correct": false
+    },
+    {
+     "label": "Maître d'infrastructure",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : maître de nommage",
+   "type": "single",
+   "text": "NeoLink ajoute le domaine filiale.exemple.com à la forêt. Quel rôle FSMO est sollicité ?",
+   "explanation": "L'ajout ou le retrait d'un domaine passe par le maître de nommage. Le maître RID n'intervient qu'ensuite, pour les objets du nouveau domaine.",
+   "choices": [
+    {
+     "label": "Émulateur PDC",
+     "correct": false
+    },
+    {
+     "label": "Maître de nommage",
+     "correct": true
+    },
+    {
+     "label": "Maître RID",
+     "correct": false
+    },
+    {
+     "label": "Maître d'infrastructure",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : commande",
+   "type": "single",
+   "text": "Quelle commande affiche les détenteurs des cinq rôles FSMO ?",
+   "explanation": "netdom query fsmo (ou Get-ADDomain et Get-ADForest) liste les détenteurs. repadmin donne l'état de réplication, gpresult les GPO appliquées, dcdiag /test:dns un contrôle DNS.",
+   "choices": [
+    {
+     "label": "netdom query fsmo",
+     "correct": true
+    },
+    {
+     "label": "dcdiag /test:dns",
+     "correct": false
+    },
+    {
+     "label": "repadmin /replsummary",
+     "correct": false
+    },
+    {
+     "label": "gpresult /r",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Niveaux fonctionnels",
+   "type": "single",
+   "text": "Le domaine est au niveau fonctionnel 2016. On promeut un contrôleur sous Windows Server 2012 R2. Résultat ?",
+   "explanation": "Tous les contrôleurs doivent supporter le niveau fonctionnel en place. Le niveau ne baisse pas tout seul et les rôles FSMO n'y changent rien.",
+   "choices": [
+    {
+     "label": "Acceptée si le rôle PDC lui est confié",
+     "correct": false
+    },
+    {
+     "label": "Le niveau redescend à 2012 R2",
+     "correct": false
+    },
+    {
+     "label": "Promotion refusée",
+     "correct": true
+    },
+    {
+     "label": "Promotion acceptée, mode dégradé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Kerberos : tolérance d'horloge",
+   "type": "single",
+   "text": "L'heure de PC-W10 dérive de 12 minutes par rapport au contrôleur et l'ouverture de session échoue. Quelle est la tolérance Kerberos par défaut ?",
+   "explanation": "Kerberos refuse un ticket au-delà de 5 minutes d'écart. L'heure du domaine est calée sur l'émulateur PDC.",
+   "choices": [
+    {
+     "label": "10 minutes",
+     "correct": false
+    },
+    {
+     "label": "30 minutes",
+     "correct": false
+    },
+    {
+     "label": "5 minutes",
+     "correct": true
+    },
+    {
+     "label": "1 minute",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port LDAP",
+   "type": "single",
+   "text": "Un script interroge l'annuaire en LDAP non chiffré. Quel port ?",
+   "explanation": "LDAP : 389. LDAPS : 636. Catalogue global : 3268 (3269 en TLS). 88 est Kerberos.",
+   "choices": [
+    {
+     "label": "88",
+     "correct": false
+    },
+    {
+     "label": "3268",
+     "correct": false
+    },
+    {
+     "label": "636",
+     "correct": false
+    },
+    {
+     "label": "389",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Port Kerberos",
+   "type": "single",
+   "text": "Quel port utilise l'authentification Kerberos auprès d'un contrôleur ?",
+   "explanation": "Le KDC écoute sur 88. 464 est kpasswd (changement de mot de passe) : leurre classique. 123 est NTP.",
+   "choices": [
+    {
+     "label": "88 TCP et UDP",
+     "correct": true
+    },
+    {
+     "label": "123 UDP",
+     "correct": false
+    },
+    {
+     "label": "464 TCP et UDP",
+     "correct": false
+    },
+    {
+     "label": "389 TCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port NTP",
+   "type": "single",
+   "text": "Quel protocole et quel port synchronisent l'heure d'un poste sur son contrôleur ?",
+   "explanation": "W32Time utilise NTP sur UDP 123. Kerberos dépend de l'heure mais ne la synchronise pas.",
+   "choices": [
+    {
+     "label": "DNS, UDP 53",
+     "correct": false
+    },
+    {
+     "label": "NTP, UDP 123",
+     "correct": true
+    },
+    {
+     "label": "Kerberos, UDP 88",
+     "correct": false
+    },
+    {
+     "label": "NTP, TCP 123",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS : TCP ou UDP",
+   "type": "single",
+   "text": "Une réponse DNS est trop volumineuse (ou c'est un transfert de zone). Quel transport est utilisé ?",
+   "explanation": "Le DNS répond en UDP 53 par défaut et bascule en TCP 53 pour les grosses réponses et les transferts de zone. Ouvrir seulement UDP 53 sur un pare-feu casse ces cas.",
+   "choices": [
+    {
+     "label": "TCP 5353",
+     "correct": false
+    },
+    {
+     "label": "UDP 853",
+     "correct": false
+    },
+    {
+     "label": "TCP 53",
+     "correct": true
+    },
+    {
+     "label": "UDP 53",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port SMB",
+   "type": "single",
+   "text": "Par quel port les postes accèdent-ils au partage \\\\SRV-W2022\\DATA ?",
+   "explanation": "SMB direct : TCP 445. 135 est le mappeur RPC, 3389 le Bureau à distance, 22 SSH.",
+   "choices": [
+    {
+     "label": "445 TCP",
+     "correct": true
+    },
+    {
+     "label": "22 TCP",
+     "correct": false
+    },
+    {
+     "label": "3389 TCP",
+     "correct": false
+    },
+    {
+     "label": "135 TCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Port RPC",
+   "type": "single",
+   "text": "Quel port TCP contacte-t-on d'abord pour joindre un service RPC (réplication AD par exemple) ?",
+   "explanation": "Le mappeur de points de terminaison RPC écoute sur 135 et renvoie un port dynamique haut (49152 à 65535).",
+   "choices": [
+    {
+     "label": "53",
+     "correct": false
+    },
+    {
+     "label": "135",
+     "correct": true
+    },
+    {
+     "label": "389",
+     "correct": false
+    },
+    {
+     "label": "445",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Administration de srv-ubuntu",
+   "type": "single",
+   "text": "Quel port permet d'administrer en ligne de commande le serveur srv-ubuntu à distance ?",
+   "explanation": "SSH : 22. 3389 est RDP (Windows), 23 Telnet (non chiffré), 5985 WinRM (Windows).",
+   "choices": [
+    {
+     "label": "3389 TCP",
+     "correct": false
+    },
+    {
+     "label": "5985 TCP",
+     "correct": false
+    },
+    {
+     "label": "22 TCP (SSH)",
+     "correct": true
+    },
+    {
+     "label": "23 TCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Flux poste vers contrôleur",
+   "type": "multi",
+   "text": "Quels flux faut-il autoriser de PC-W10 vers le contrôleur pour une session de domaine ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Le poste résout le domaine (53), s'authentifie (88) et interroge l'annuaire (389) ; SMB 445 sert aux GPO via SYSVOL. RDP et SSH sont de l'administration à distance.",
+   "choices": [
+    {
+     "label": "DNS 53",
+     "correct": true
+    },
+    {
+     "label": "RDP 3389",
+     "correct": false
+    },
+    {
+     "label": "LDAP 389",
+     "correct": true
+    },
+    {
+     "label": "Kerberos 88",
+     "correct": true
+    },
+    {
+     "label": "SSH 22",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS et jonction",
+   "type": "single",
+   "text": "PC-W10 a pour DNS 192.168.74.2 (la passerelle) et ne trouve pas le domaine. Quelle correction ?",
+   "explanation": "Le poste trouve le domaine via les enregistrements SRV du DNS intégré à AD, que la passerelle n'a pas. Premier réflexe en cas de domaine introuvable.",
+   "choices": [
+    {
+     "label": "Changer le nom NetBIOS du domaine",
+     "correct": false
+    },
+    {
+     "label": "DNS préféré = contrôleur (192.168.74.11)",
+     "correct": true
+    },
+    {
+     "label": "Désactiver le pare-feu du poste",
+     "correct": false
+    },
+    {
+     "label": "Installer WINS",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS : enregistrements SRV",
+   "type": "single",
+   "text": "Quelle commande vérifie que le DNS publie les contrôleurs LDAP de exemple.com ?",
+   "explanation": "Les contrôleurs se déclarent par des enregistrements SRV dans _msdcs. MX concerne le courrier, PTR la résolution inverse.",
+   "choices": [
+    {
+     "label": "nslookup -type=MX exemple.com",
+     "correct": false
+    },
+    {
+     "label": "nslookup -type=PTR exemple.com",
+     "correct": false
+    },
+    {
+     "label": "nslookup -type=SRV _ldap._tcp.dc._msdcs.exemple.com",
+     "correct": true
+    },
+    {
+     "label": "ping -a exemple.com",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "OU : propriétés",
+   "type": "multi",
+   "text": "Quelles affirmations sur une OU sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Une OU est un conteneur d'administration, pas un principal de sécurité : pas de SID, pas d'ACL NTFS, pas d'appartenance à un groupe.",
+   "choices": [
+    {
+     "label": "Elle peut être membre d'un groupe",
+     "correct": false
+    },
+    {
+     "label": "On peut lui donner une permission NTFS",
+     "correct": false
+    },
+    {
+     "label": "On peut y déléguer l'administration",
+     "correct": true
+    },
+    {
+     "label": "Un objet n'est que dans une OU",
+     "correct": true
+    },
+    {
+     "label": "On peut y lier une GPO",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Conteneur CN=Computers",
+   "type": "single",
+   "text": "Un poste joint au domaine apparaît dans CN=Computers et ne reçoit pas les GPO de l'OU Informatique. Pourquoi ?",
+   "explanation": "Il faut déplacer le poste dans la bonne OU (redircmp change l'emplacement par défaut). L'appartenance à un groupe ne déplace pas l'objet.",
+   "choices": [
+    {
+     "label": "Il manque le poste dans GG_Informatique",
+     "correct": false
+    },
+    {
+     "label": "CN=Computers est un conteneur : on ne peut pas y lier de GPO",
+     "correct": true
+    },
+    {
+     "label": "Les GPO ne s'appliquent qu'aux utilisateurs",
+     "correct": false
+    },
+    {
+     "label": "Le DNS est mal réglé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP : ordre",
+   "type": "single",
+   "text": "Quelle chaîne respecte AGDLP pour donner un droit sur un dossier ?",
+   "explanation": "Le groupe global dit qui est dans le service, le groupe de domaine local dit qui peut quoi sur la ressource ; seul ce dernier porte la permission NTFS.",
+   "choices": [
+    {
+     "label": "Groupe global, compte, permission",
+     "correct": false
+    },
+    {
+     "label": "Compte, groupe de domaine local, groupe global, permission",
+     "correct": false
+    },
+    {
+     "label": "Compte, permission directe",
+     "correct": false
+    },
+    {
+     "label": "Compte, groupe global, groupe de domaine local, permission",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Droits : changement de service",
+   "type": "single",
+   "text": "Camille passe de Comptabilité à RH. Quelle opération suffit ?",
+   "explanation": "Les droits sont portés par les groupes de domaine local : changer de groupe global (et d'OU pour les GPO) suffit. Recréer le compte crée un nouveau SID.",
+   "choices": [
+    {
+     "label": "Modifier l'ACL de chaque dossier",
+     "correct": false
+    },
+    {
+     "label": "Recréer le compte dans l'OU RH",
+     "correct": false
+    },
+    {
+     "label": "L'ajouter à Domain Admins",
+     "correct": false
+    },
+    {
+     "label": "Changer de groupe global et d'OU",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "SID orphelin",
+   "type": "single",
+   "text": "Un droit NTFS est donné directement à julien.moreau, dont le compte est supprimé puis recréé. Que voit-on ?",
+   "explanation": "Les ACL stockent le SID, pas le nom. Le compte recréé a un nouveau SID : d'où l'intérêt de donner les droits à des groupes.",
+   "choices": [
+    {
+     "label": "Lecture seule par défaut",
+     "correct": false
+    },
+    {
+     "label": "Un SID brut S-1-5-21-... et pas d'accès pour le nouveau compte",
+     "correct": true
+    },
+    {
+     "label": "Le nouveau compte récupère les droits",
+     "correct": false
+    },
+    {
+     "label": "Le droit disparaît de l'ACL",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Partage et NTFS",
+   "type": "single",
+   "text": "Partage DATA : Modification pour Utilisateurs authentifiés. Paul n'est que dans GDL_Compta_Lecture. Droit effectif ?",
+   "tableMd": "| Couche | Entité | Permission |\n|---|---|---|\n| Partage SMB | Utilisateurs authentifiés | Modification |\n| NTFS | GDL_Compta_Lecture | Lecture |\n| NTFS | GDL_Compta_Modification | Modification |",
+   "explanation": "Le droit effectif à distance est le plus restrictif entre partage (Modification) et NTFS (Lecture) : Lecture.",
+   "choices": [
+    {
+     "label": "Lecture",
+     "correct": true
+    },
+    {
+     "label": "Modification",
+     "correct": false
+    },
+    {
+     "label": "Aucun accès",
+     "correct": false
+    },
+    {
+     "label": "Contrôle total",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO : ordre d'application",
+   "type": "single",
+   "text": "Un utilisateur de l'OU Direction reçoit les deux GPO ci-dessous, sans application forcée. Quel verrouillage d'écran obtient-il ?",
+   "tableMd": "| Lien | Réglage |\n|---|---|\n| Domaine exemple.com | Verrouillage après 5 min |\n| OU Direction | Verrouillage après 10 min |",
+   "explanation": "Ordre LSDOU : la dernière GPO appliquée l'emporte, ici celle de l'OU. Exception : une liaison Appliquée (Enforced) du niveau supérieur gagnerait.",
+   "choices": [
+    {
+     "label": "Les deux, 15 minutes",
+     "correct": false
+    },
+    {
+     "label": "5 minutes",
+     "correct": false
+    },
+    {
+     "label": "Aucun",
+     "correct": false
+    },
+    {
+     "label": "10 minutes",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "GPO : ordinateur ou utilisateur",
+   "type": "multi",
+   "text": "claire.dubois (OU Direction) ouvre une session sur PC-W10 (OU Informatique). Quelles affirmations sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "tableMd": "| GPO | Liée à | Configuration |\n|---|---|---|\n| GPO_IT_Blocage_USB | OU Informatique | Ordinateur |\n| GPO_IT_Blocage_CMD | OU Informatique | Utilisateur |\n| GPO_Admin_Verrouillage | OU Direction | Utilisateur |",
+   "explanation": "La configuration ordinateur suit l'objet ordinateur, la configuration utilisateur suit l'objet utilisateur. Sans bouclage (loopback), une GPO utilisateur liée à l'OU Informatique ne touche pas claire.",
+   "choices": [
+    {
+     "label": "GPO_IT_Blocage_CMD s'applique à claire",
+     "correct": false
+    },
+    {
+     "label": "GPO_IT_Blocage_USB s'applique",
+     "correct": true
+    },
+    {
+     "label": "GPO_Admin_Verrouillage s'applique au poste",
+     "correct": false
+    },
+    {
+     "label": "GPO_Admin_Verrouillage s'applique à claire",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "GPO : délai d'application",
+   "type": "single",
+   "text": "Actualisation par défaut d'un poste membre : 90 minutes plus un décalage aléatoire de 0 à 30. Quel est le délai maximal sans gpupdate ?",
+   "explanation": "90 + 30 = 120 minutes. 5 minutes est l'intervalle des contrôleurs de domaine.",
+   "choices": [
+    {
+     "label": "5 minutes",
+     "correct": false
+    },
+    {
+     "label": "120 minutes",
+     "correct": true
+    },
+    {
+     "label": "30 minutes",
+     "correct": false
+    },
+    {
+     "label": "90 minutes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO : diagnostic",
+   "type": "multi",
+   "text": "Quelles commandes ou outils affichent les GPO appliquées à un poste ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "gpresult rapporte le résultat des stratégies (texte ou HTML). gpupdate /force relance le traitement sans rapport, netdom liste les FSMO et auditpol l'audit.",
+   "choices": [
+    {
+     "label": "auditpol /get /category:*",
+     "correct": false
+    },
+    {
+     "label": "gpresult /h rapport.html",
+     "correct": true
+    },
+    {
+     "label": "gpresult /r",
+     "correct": true
+    },
+    {
+     "label": "gpupdate /force",
+     "correct": false
+    },
+    {
+     "label": "netdom query fsmo",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO : restreindre à un groupe",
+   "type": "single",
+   "text": "Comment limiter une GPO aux membres de GG_Informatique ?",
+   "explanation": "On ne lie une GPO qu'à un site, un domaine ou une OU. Le groupe reçoit Lire et Appliquer dans le filtrage de sécurité.",
+   "choices": [
+    {
+     "label": "Délégation de contrôle",
+     "correct": false
+    },
+    {
+     "label": "Filtrage de sécurité",
+     "correct": true
+    },
+    {
+     "label": "Lier la GPO au groupe",
+     "correct": false
+    },
+    {
+     "label": "Blocage d'héritage",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO : lecteur réseau ciblé",
+   "type": "single",
+   "text": "Un lecteur réseau doit apparaître seulement pour GG_Comptabilite. Quel mécanisme ?",
+   "explanation": "Les préférences GPO déploient lecteurs et raccourcis et ciblent un groupe. L'accès réel reste sécurisé par NTFS (AGDLP), pas par l'invisibilité du lecteur.",
+   "choices": [
+    {
+     "label": "Stratégie de mot de passe",
+     "correct": false
+    },
+    {
+     "label": "PSO",
+     "correct": false
+    },
+    {
+     "label": "Script .bat copié sur chaque poste",
+     "correct": false
+    },
+    {
+     "label": "Préférence GPO Lecteur mappé avec ciblage",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Sites : réplication",
+   "type": "single",
+   "text": "Lien de sites ci-dessous. Un compte créé sur le site Siège doit arriver sur Atelier en 15 minutes, sans notification de changement. Que régler ?",
+   "tableMd": "| Lien | Sites | Coût | Intervalle |\n|---|---|---|---|\n| DEFAULTIPSITELINK | Siège, Atelier | 100 | 180 min |",
+   "explanation": "Entre sites, l'intervalle par défaut est de 180 minutes et le minimum de 15 minutes (multiple de 15), donc 1 minute est impossible. La notification de changement inter-sites est désactivée par défaut : l'activer rapproche la réplication de celle d'un même site. Les OU n'influencent pas la réplication.",
+   "choices": [
+    {
+     "label": "Intervalle du lien à 15 minutes",
+     "correct": true
+    },
+    {
+     "label": "Déplacer SRVDC2 dans l'OU de SRV-W2022",
+     "correct": false
+    },
+    {
+     "label": "Intervalle du lien à 1 minute",
+     "correct": false
+    },
+    {
+     "label": "Supprimer le sous-réseau 192.168.75.0/24",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Panne du premier contrôleur",
+   "type": "multi",
+   "text": "SRV-W2022 (cinq rôles FSMO) tombe. SRVDC2 est contrôleur, DNS et catalogue global. Quelles affirmations sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "SRVDC2 a déjà annuaire, DNS, catalogue global et SYSVOL. Les rôles FSMO ne basculent pas seuls : saisie manuelle si la panne est définitive.",
+   "choices": [
+    {
+     "label": "Les GPO ne s'appliquent plus (SYSVOL absent)",
+     "correct": false
+    },
+    {
+     "label": "Les sessions du domaine continuent via SRVDC2",
+     "correct": true
+    },
+    {
+     "label": "Modifier le schéma est impossible",
+     "correct": true
+    },
+    {
+     "label": "SRVDC2 prend seul les rôles FSMO",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Clonage d'un contrôleur",
+   "type": "single",
+   "text": "SRVDC2 est un clone de SRV-W2022 et la promotion est refusée. Quelle étape manquait avant la promotion pour supprimer le SID machine dupliqué ?",
+   "explanation": "sysprep /generalize supprime le SID machine : il se lance avant la capture du clone et avant la promotion, avec un nom et une IP distincts. Piège : Microsoft ne prend pas en charge sysprep sur un contrôleur déjà en service.",
+   "choices": [
+    {
+     "label": "dcdiag /fix",
+     "correct": false
+    },
+    {
+     "label": "gpupdate /force",
+     "correct": false
+    },
+    {
+     "label": "sysprep /generalize",
+     "correct": true
+    },
+    {
+     "label": "netdom renamecomputer",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DHCP Windows",
+   "type": "single",
+   "text": "Un serveur DHCP Windows membre du domaine ne distribue rien, les postes prennent du 169.254.x.x. Que faire ?",
+   "explanation": "Un DHCP Windows non autorisé reste muet. 169.254.0.0/16 est l'adressage APIPA pris sans réponse DHCP.",
+   "choices": [
+    {
+     "label": "L'ajouter à Domain Admins",
+     "correct": false
+    },
+    {
+     "label": "Activer l'audit d'annuaire",
+     "correct": false
+    },
+    {
+     "label": "L'autoriser dans Active Directory",
+     "correct": true
+    },
+    {
+     "label": "Ouvrir le port 389",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Délégation de contrôle",
+   "type": "single",
+   "text": "claire.dubois doit réinitialiser les mots de passe de l'OU Direction uniquement. Quelle méthode ?",
+   "explanation": "La délégation accorde des droits précis sur une OU précise (moindre privilège). Les deux groupes proposés donnent des droits bien plus larges ; NTFS concerne les fichiers.",
+   "choices": [
+    {
+     "label": "Contrôle total NTFS sur DATA",
+     "correct": false
+    },
+    {
+     "label": "Délégation de contrôle sur l'OU, à un groupe",
+     "correct": true
+    },
+    {
+     "label": "L'ajouter à Domain Admins",
+     "correct": false
+    },
+    {
+     "label": "L'ajouter à Opérateurs de compte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : inactifs",
+   "type": "single",
+   "text": "Quelle commande liste les comptes inactifs depuis 90 jours ?",
+   "explanation": "Search-ADAccount avec -AccountInactive et -TimeSpan est la cmdlet standard. Les trois autres n'existent pas.",
+   "choices": [
+    {
+     "label": "Get-ADUser -Filter * -Days 90",
+     "correct": false
+    },
+    {
+     "label": "Get-ADInactiveAccount -Days 90",
+     "correct": false
+    },
+    {
+     "label": "Get-ADUser -Inactive 90",
+     "correct": false
+    },
+    {
+     "label": "Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "FSRM : quota",
+   "type": "single",
+   "text": "Quota strict de 1 Go sur DATA-IT, plein. Que se passe-t-il à l'écriture suivante ?",
+   "explanation": "Un quota strict bloque l'écriture ; un quota souple notifie seulement. FSRM ne supprime jamais de fichiers de lui-même.",
+   "choices": [
+    {
+     "label": "Écriture refusée",
+     "correct": true
+    },
+    {
+     "label": "Quota relevé de 10 %",
+     "correct": false
+    },
+    {
+     "label": "Suppression des plus anciens fichiers",
+     "correct": false
+    },
+    {
+     "label": "Simple notification",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Partage et NTFS",
+   "type": "single",
+   "text": "Partage : Lecture. NTFS : Modification. Quel droit a l'utilisateur via le réseau ?",
+   "explanation": "Par le réseau, on retient la plus restrictive des deux couches. Piège : croire que le NTFS gagne toujours.",
+   "choices": [
+    {
+     "label": "Lecture",
+     "correct": true
+    },
+    {
+     "label": "Modification",
+     "correct": false
+    },
+    {
+     "label": "Aucun accès",
+     "correct": false
+    },
+    {
+     "label": "Contrôle total",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Partage et NTFS",
+   "type": "multi",
+   "text": "Quels cas permettent à Alice de créer un fichier via \\\\serveur\\partage ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "tableMd": "| Cas | Partage | NTFS d'Alice |\n|---|---|---|\n| 1 | Full Control | Modify |\n| 2 | Full Control | Read & execute |\n| 3 | Read | Modify |\n| 4 | Change | Modify |",
+   "explanation": "Il faut que les deux couches autorisent l'écriture. Cas 2 : NTFS en lecture. Cas 3 : partage en lecture. Cas 1 et 4 : Modify + (Full Control ou Change).",
+   "choices": [
+    {
+     "label": "Cas 1",
+     "correct": true
+    },
+    {
+     "label": "Cas 3",
+     "correct": false
+    },
+    {
+     "label": "Cas 4",
+     "correct": true
+    },
+    {
+     "label": "Cas 2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Partage et NTFS",
+   "type": "single",
+   "text": "L'onglet Effective Access indique Modify pour lucas.bernard, mais l'écriture via le partage échoue. Cause probable ?",
+   "explanation": "Effective Access évalue d'abord le NTFS ; les permissions de partage ne sont prises en compte que sous conditions et un avertissement l'indique sinon. Il faut les lire dans l'onglet Partage. Un port 445 fermé ou un compte désactivé bloquerait tout, pas seulement l'écriture.",
+   "choices": [
+    {
+     "label": "Permission de partage en lecture",
+     "correct": true
+    },
+    {
+     "label": "Port 445 fermé",
+     "correct": false
+    },
+    {
+     "label": "Héritage rétabli",
+     "correct": false
+    },
+    {
+     "label": "Compte désactivé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Partage et NTFS",
+   "type": "single",
+   "text": "Quelle configuration retient NeoLink pour ses partages NL_<Dossier> ?",
+   "explanation": "Une seule couche à administrer : le NTFS, qui vaut en local comme par le réseau. Deux listes à synchroniser sont source d'erreurs.",
+   "choices": [
+    {
+     "label": "Mêmes droits sur les deux couches",
+     "correct": false
+    },
+    {
+     "label": "Partage ouvert, NTFS décide",
+     "correct": true
+    },
+    {
+     "label": "Partage restrictif, NTFS ouvert",
+     "correct": false
+    },
+    {
+     "label": "Partage seul, sans NTFS",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "Quel port TCP utilise SMB pour l'accès à \\\\SRV-W2022\\NL_RH ?",
+   "explanation": "SMB sur TCP 445. 3389 = RDP, 389 = LDAP, 135 = mappeur RPC.",
+   "choices": [
+    {
+     "label": "135",
+     "correct": false
+    },
+    {
+     "label": "389",
+     "correct": false
+    },
+    {
+     "label": "3389",
+     "correct": false
+    },
+    {
+     "label": "445",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "Quel est le port par défaut de LDAP non chiffré ?",
+   "explanation": "LDAP : 389 (636 pour LDAPS). 88 est Kerberos, 445 est SMB. Piège : confondre Kerberos (authentifie) et LDAP (interroge l'annuaire).",
+   "choices": [
+    {
+     "label": "445",
+     "correct": false
+    },
+    {
+     "label": "389",
+     "correct": true
+    },
+    {
+     "label": "88",
+     "correct": false
+    },
+    {
+     "label": "636",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "multi",
+   "text": "Un poste du domaine ouvre \\\\exemple.com\\NeoLink. Quels flux interviennent ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Résolution du nom par DNS, authentification Kerberos (NTLM en secours), puis session SMB 445 vers la cible. RDP et SMTP n'interviennent pas.",
+   "choices": [
+    {
+     "label": "Kerberos (88)",
+     "correct": true
+    },
+    {
+     "label": "DNS (53)",
+     "correct": true
+    },
+    {
+     "label": "SMTP (25)",
+     "correct": false
+    },
+    {
+     "label": "RDP (3389)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "DFS-R réplique Modeles entre SRV-W2022 et SRVDC2. Quelle technologie de communication utilise-t-il ?",
+   "explanation": "DFS-R repose sur RPC : mappeur TCP 135 puis port dynamique 49152-65535 (ou port statique configuré). À ouvrir sur un pare-feu entre sites.",
+   "choices": [
+    {
+     "label": "RPC (TCP 135 + ports dynamiques)",
+     "correct": true
+    },
+    {
+     "label": "SSH (TCP 22)",
+     "correct": false
+    },
+    {
+     "label": "NFS (TCP 2049)",
+     "correct": false
+    },
+    {
+     "label": "FTP (TCP 21)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Accès distant",
+   "type": "single",
+   "text": "Un commercial en télétravail doit accéder à \\\\exemple.com\\NeoLink. Que mettre en place ?",
+   "explanation": "SMB 445 ne doit jamais être exposé sur Internet. Le VPN fait entrer le poste dans le réseau interne (option du pare-feu).",
+   "choices": [
+    {
+     "label": "Un VPN sur le pare-feu",
+     "correct": true
+    },
+    {
+     "label": "Redirection du port 445 depuis Internet",
+     "correct": false
+    },
+    {
+     "label": "Redirection du port 3389 depuis Internet",
+     "correct": false
+    },
+    {
+     "label": "Désactivation du pare-feu du serveur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Protocole SMB",
+   "type": "multi",
+   "text": "Quelles affirmations sur SMB sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "DFS n'est pas un protocole : c'est une couche d'adresses au-dessus de SMB. Le port 445 ne doit pas être exposé (WannaCry). Microsoft déconseille fortement SMB 1.",
+   "choices": [
+    {
+     "label": "SMB utilise le port TCP 445",
+     "correct": true
+    },
+    {
+     "label": "DFS remplace SMB comme protocole de transfert",
+     "correct": false
+    },
+    {
+     "label": "Le port 445 peut être ouvert sur Internet sans risque",
+     "correct": false
+    },
+    {
+     "label": "SMB 1 est obsolète et dangereux",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Droits cumulés",
+   "type": "single",
+   "text": "sophie.martin (GG_RH) accède à Commun. Quel est son droit effectif ?",
+   "tableMd": "| GDL | Membres | Droit sur Commun |\n|---|---|---|\n| GDL_Commun_Lecture | Domain Users | Lecture |\n| GDL_Commun_Modification | GG_RH | Modification |",
+   "explanation": "Les permissions Allow de groupes différents se cumulent : Lecture (Domain Users) + Modification (via GG_RH) = Modification. Seul un Deny explicite l'emporterait. Piège : appliquer 'le plus restrictif' entre groupes, règle valable seulement partage + NTFS.",
+   "choices": [
+    {
+     "label": "Lecture",
+     "correct": false
+    },
+    {
+     "label": "Contrôle total",
+     "correct": false
+    },
+    {
+     "label": "Modification",
+     "correct": true
+    },
+    {
+     "label": "Aucun accès",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Lecture de droits",
+   "type": "single",
+   "text": "thomas.perrin est membre de GG_Bureau_Etudes uniquement. Quels sont ses droits ?",
+   "tableMd": "| GDL | Membres | Dossier | Droit |\n|---|---|---|---|\n| GDL_Atelier_Modification | GG_Atelier | Atelier | Modification |\n| GDL_Atelier_Lecture | GG_Direction, GG_Bureau_Etudes | Atelier | Lecture |\n| GDL_Bureau_Etudes_Modification | GG_Bureau_Etudes | Bureau_Etudes | Modification |\n| GDL_Bureau_Etudes_Lecture | GG_Direction | Bureau_Etudes | Lecture |",
+   "explanation": "GG_Bureau_Etudes est dans GDL_Atelier_Lecture et dans GDL_Bureau_Etudes_Modification. Piège : inverser Lecture et Modification.",
+   "choices": [
+    {
+     "label": "Atelier : aucun. Bureau_Etudes : modification",
+     "correct": false
+    },
+    {
+     "label": "Atelier : modification. Bureau_Etudes : lecture",
+     "correct": false
+    },
+    {
+     "label": "Modification sur les deux dossiers",
+     "correct": false
+    },
+    {
+     "label": "Atelier : lecture. Bureau_Etudes : modification",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Lecture de droits",
+   "type": "multi",
+   "text": "D'après la matrice, quelles affirmations sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "tableMd": "| Dossier | Direction | Compta | Bureau d'Études | Informatique |\n|---|---|---|---|---|\n| Support_Technique | R | aucun | aucun | R |\n| Atelier | R | aucun | R | aucun |\n| Echanges | R | R | aucun | aucun |\n| Modeles | R | R | R | RW |",
+   "explanation": "Dans cet extrait, la Direction n'a que R sur chaque dossier, donc pas Modeles en modification. Le Bureau d'Études n'a que R sur Atelier.",
+   "choices": [
+    {
+     "label": "Direction lit Support_Technique",
+     "correct": true
+    },
+    {
+     "label": "Comptabilité lit Echanges",
+     "correct": true
+    },
+    {
+     "label": "Bureau d'Études modifie Atelier",
+     "correct": false
+    },
+    {
+     "label": "Direction modifie Modeles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Lecture de droits",
+   "type": "single",
+   "text": "paul.lambert (GG_Direction) fait un clic droit, Nouveau fichier, dans Atelier. Que se passe-t-il ?",
+   "tableMd": "| Dossier | Direction | Bureau d'Études |\n|---|---|---|\n| Atelier | R | R |\n| Bureau_Etudes | R | RW |\n| Support_Technique | R | aucun |",
+   "explanation": "Sur Atelier, la Direction n'a que la lecture dans la matrice : la création est refusée. Seul le droit de la matrice compte, pas le titre du service.",
+   "choices": [
+    {
+     "label": "Refusé : lecture seule",
+     "correct": true
+    },
+    {
+     "label": "Autorisé : la Direction est administratrice",
+     "correct": false
+    },
+    {
+     "label": "Autorisé si le partage est en Full Control",
+     "correct": false
+    },
+    {
+     "label": "Refusé : le dossier est masqué",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "ABE",
+   "type": "single",
+   "text": "Le professeur conseille d'afficher tous les dossiers à tout le monde. Quel problème cela évite-t-il ?",
+   "explanation": "Sans masquage, la liste des dossiers est la même pour tous : rien n'apparaît ni ne disparaît selon les droits. Le NTFS continue de refuser l'ouverture.",
+   "choices": [
+    {
+     "label": "Des dossiers qui apparaissent ou disparaissent selon l'utilisateur",
+     "correct": true
+    },
+    {
+     "label": "L'ouverture de dossiers sans droit NTFS",
+     "correct": false
+    },
+    {
+     "label": "La réplication DFS-R des dossiers",
+     "correct": false
+    },
+    {
+     "label": "Le cumul des droits de groupes différents",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Héritage",
+   "type": "single",
+   "text": "Droit posé sur la racine en « This folder and subfolders ». Quel objet n'est PAS concerné ?",
+   "explanation": "Cette option couvre dossiers et sous-dossiers, pas les fichiers. Pour les fichiers : « This folder, subfolders and files » (défaut).",
+   "choices": [
+    {
+     "label": "Un sous-sous-dossier",
+     "correct": false
+    },
+    {
+     "label": "Un fichier d'un sous-dossier",
+     "correct": true
+    },
+    {
+     "label": "La racine",
+     "correct": false
+    },
+    {
+     "label": "Un sous-dossier",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Héritage",
+   "type": "multi",
+   "text": "Un droit est posé sur la racine en « Subfolders and files only ». Quels objets le reçoivent ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Cette option exclut le dossier courant et descend sur tout ce qu'il contient. « This folder only » ne concernerait que la racine.",
+   "choices": [
+    {
+     "label": "La racine",
+     "correct": false
+    },
+    {
+     "label": "Un fichier d'un sous-dossier",
+     "correct": true
+    },
+    {
+     "label": "Aucun objet",
+     "correct": false
+    },
+    {
+     "label": "Un sous-dossier",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Héritage",
+   "type": "single",
+   "text": "Quelle option de « Disable inheritance » garde les droits actuels comme droits propres ?",
+   "explanation": "Convert transforme les droits hérités en explicites. Remove supprime tout, au risque d'un dossier sans aucun droit.",
+   "choices": [
+    {
+     "label": "Convert inherited permissions into explicit permissions",
+     "correct": true
+    },
+    {
+     "label": "Enable inheritance",
+     "correct": false
+    },
+    {
+     "label": "Remove all inherited permissions",
+     "correct": false
+    },
+    {
+     "label": "Replace all child object permissions",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Héritage",
+   "type": "single",
+   "text": "Sur RH\\Dossiers_Personnel, l'héritage est coupé. Quel est l'effet ?",
+   "explanation": "Un dossier à héritage coupé n'a plus que ses droits propres. Ceux posés sur le parent (RH) ne descendent plus : la Direction doit y figurer explicitement (lecture).",
+   "choices": [
+    {
+     "label": "Seules les entrées propres au dossier s'appliquent",
+     "correct": true
+    },
+    {
+     "label": "Les droits du parent s'appliquent toujours",
+     "correct": false
+    },
+    {
+     "label": "Le partage est supprimé",
+     "correct": false
+    },
+    {
+     "label": "Les GDL sont ignorés",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Copie et déplacement",
+   "type": "single",
+   "text": "Un fichier de RH\\Dossiers_Personnel est copié dans Commun. Quels droits a la copie ?",
+   "explanation": "Une copie hérite des droits de la destination. Un déplacement sur le même volume garde en revanche les droits d'origine (MS KB 310316).",
+   "choices": [
+    {
+     "label": "Ceux du dossier de destination",
+     "correct": true
+    },
+    {
+     "label": "Ceux de l'utilisateur seul",
+     "correct": false
+    },
+    {
+     "label": "Ceux du dossier d'origine",
+     "correct": false
+    },
+    {
+     "label": "Aucun droit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP",
+   "type": "single",
+   "text": "Quel est l'ordre de la méthode AGDLP ?",
+   "explanation": "Les comptes entrent dans un GG (qui), le GG dans un GDL (quoi), le GDL reçoit la permission.",
+   "choices": [
+    {
+     "label": "GG, comptes, permissions, GDL",
+     "correct": false
+    },
+    {
+     "label": "Comptes, GG, GDL, permissions",
+     "correct": true
+    },
+    {
+     "label": "Comptes, GDL, GG, permissions",
+     "correct": false
+    },
+    {
+     "label": "Comptes, permissions, GG, GDL",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP",
+   "type": "single",
+   "text": "Sur le dossier Commerce, à qui pose-t-on la permission NTFS Modify ?",
+   "explanation": "Les permissions ne sont posées que sur les GDL. Un GG ou un compte dans la liste NTFS casse la méthode ; Domain Users ouvrirait à tous.",
+   "choices": [
+    {
+     "label": "Chaque compte du service",
+     "correct": false
+    },
+    {
+     "label": "GG_Commerce",
+     "correct": false
+    },
+    {
+     "label": "Domain Users",
+     "correct": false
+    },
+    {
+     "label": "GDL_Commerce_Modification",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP",
+   "type": "single",
+   "text": "Un employé arrive aux RH. Quelle est l'action minimale ?",
+   "explanation": "Les GDL contiennent déjà le GG : aucun dossier n'est touché. Ajouter le compte au GDL contourne la méthode.",
+   "choices": [
+    {
+     "label": "Ajouter son compte à la liste NTFS de chaque dossier",
+     "correct": false
+    },
+    {
+     "label": "L'ajouter directement à GDL_RH_Modification",
+     "correct": false
+    },
+    {
+     "label": "Créer un partage dédié",
+     "correct": false
+    },
+    {
+     "label": "Compte dans l'OU RH, ajouté à GG_RH",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP",
+   "type": "single",
+   "text": "bruno.studio est ajouté à GG_Compta, mais son accès à Compta est refusé, sa session étant ouverte. Que faire ?",
+   "explanation": "Les groupes sont inscrits dans le jeton d'accès à l'ouverture de session. Vérification : whoami /groups.",
+   "choices": [
+    {
+     "label": "Couper l'héritage sur Compta",
+     "correct": false
+    },
+    {
+     "label": "Fermer puis rouvrir sa session",
+     "correct": true
+    },
+    {
+     "label": "Répliquer le GDL avec DFS-R",
+     "correct": false
+    },
+    {
+     "label": "Recréer le partage",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "AGDLP",
+   "type": "single",
+   "text": "La Direction doit avoir la lecture sur tout, y compris un dossier à héritage coupé. Quelle correction respecte AGDLP ?",
+   "explanation": "Le GG va dans le GDL de lecture du dossier : lecture seule, sans toucher à la modification. Un droit posé sur le parent ne descend pas sur un héritage coupé.",
+   "choices": [
+    {
+     "label": "GG_Direction dans le GDL_<Dossier>_Lecture de ce dossier",
+     "correct": true
+    },
+    {
+     "label": "GG_Direction dans GDL_<Dossier>_Modification",
+     "correct": false
+    },
+    {
+     "label": "Contrôle total à paul.lambert sur la racine",
+     "correct": false
+    },
+    {
+     "label": "Un partage Full Control pour la Direction",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Lecteurs réseau",
+   "type": "single",
+   "text": "Pour un seul site, quelle organisation de lecteurs réseau le professeur recommande-t-il ?",
+   "explanation": "Plusieurs lecteurs ne se justifient que pour plusieurs sites ou branches. La maquette déploie toutefois un Z: ciblé par service (GPO).",
+   "choices": [
+    {
+     "label": "Un lecteur par utilisateur",
+     "correct": false
+    },
+    {
+     "label": "Un seul lecteur vers l'espace de noms",
+     "correct": true
+    },
+    {
+     "label": "Un lecteur par service",
+     "correct": false
+    },
+    {
+     "label": "Aucun lecteur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DFS-N et DFS-R",
+   "type": "single",
+   "text": "Alice voit Direction dans l'espace de noms DFS mais ne peut pas l'ouvrir. Qui décide de l'accès ?",
+   "explanation": "DFS-N fournit le chemin, pas les droits. Un dossier DFS visible ne s'ouvre que si le partage et le NTFS de la cible l'autorisent.",
+   "choices": [
+    {
+     "label": "Le NTFS de la cible",
+     "correct": true
+    },
+    {
+     "label": "Le partage de l'espace de noms",
+     "correct": false
+    },
+    {
+     "label": "DFS-R",
+     "correct": false
+    },
+    {
+     "label": "DFS-N",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DFS-R",
+   "type": "single",
+   "text": "Un fichier est supprimé sur SRV-W2022. Que devient sa copie sur SRVDC2, avec DFS-R ?",
+   "explanation": "La réplication copie aussi les suppressions : réplication n'est pas sauvegarde.",
+   "choices": [
+    {
+     "label": "Supprimée aussi",
+     "correct": true
+    },
+    {
+     "label": "Passée en lecture seule",
+     "correct": false
+    },
+    {
+     "label": "Restaurée sur SRV-W2022",
+     "correct": false
+    },
+    {
+     "label": "Intacte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DFS-R",
+   "type": "single",
+   "text": "Un même fichier est modifié sur deux serveurs pendant une coupure de réplication. Que fait DFS-R ?",
+   "explanation": "La version perdante va dans DfsrPrivate\\ConflictAndDeleted. Pas de verrou entre serveurs. Le membre principal ne fait foi qu'à la première synchronisation.",
+   "choices": [
+    {
+     "label": "Le membre principal gagne toujours",
+     "correct": false
+    },
+    {
+     "label": "La seconde écriture est bloquée par un verrou",
+     "correct": false
+    },
+    {
+     "label": "La dernière modification gagne, l'autre est mise de côté",
+     "correct": true
+    },
+    {
+     "label": "Fusion automatique des deux versions",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DFS-N",
+   "type": "single",
+   "text": "SRV-W2022 est arrêté. SRVDC2 héberge Atelier et sert l'espace de noms ; Modeles a deux cibles. Que reste-t-il accessible ?",
+   "explanation": "Deux serveurs d'espace de noms protègent le chemin, pas les données à cible unique. Raisonnement déduit de l'architecture, non testé en vraie panne.",
+   "choices": [
+    {
+     "label": "Seulement Modeles",
+     "correct": false
+    },
+    {
+     "label": "Atelier et Modeles",
+     "correct": true
+    },
+    {
+     "label": "Aucun dossier",
+     "correct": false
+    },
+    {
+     "label": "Tous les dossiers",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DFS-N",
+   "type": "single",
+   "text": "Durée par défaut du cache de référence d'un dossier DFS sur un poste ?",
+   "explanation": "1800 s par défaut pour un dossier (300 s pour la racine de l'espace de noms). Pour retester : réduire la durée ou lancer net use * /delete /y.",
+   "choices": [
+    {
+     "label": "5 heures",
+     "correct": false
+    },
+    {
+     "label": "30 minutes",
+     "correct": true
+    },
+    {
+     "label": "24 heures",
+     "correct": false
+    },
+    {
+     "label": "30 secondes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Haute disponibilité",
+   "type": "single",
+   "text": "DFS-R sur Modeles répond à quel objectif de protection des données ?",
+   "explanation": "Le dossier reste accessible si un serveur tombe. Piège : le prendre pour une sauvegarde, alors qu'une suppression est répliquée.",
+   "choices": [
+    {
+     "label": "Sauvegarde",
+     "correct": false
+    },
+    {
+     "label": "Disponibilité",
+     "correct": true
+    },
+    {
+     "label": "Intégrité",
+     "correct": false
+    },
+    {
+     "label": "Confidentialité",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Commandes de diagnostic",
+   "type": "single",
+   "text": "Quelle commande vide les connexions réseau d'un poste avant de retester un partage ?",
+   "explanation": "Les permissions de partage sont lues à l'ouverture de la connexion. dfsrdiag pollad force DFS-R à relire AD ; repadmin synchronise les contrôleurs.",
+   "choices": [
+    {
+     "label": "dfsrdiag pollad",
+     "correct": false
+    },
+    {
+     "label": "gpupdate /force",
+     "correct": false
+    },
+    {
+     "label": "repadmin /syncall",
+     "correct": false
+    },
+    {
+     "label": "net use * /delete /y",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Commandes de diagnostic",
+   "type": "single",
+   "text": "Quelle commande affiche les groupes du jeton d'accès de l'utilisateur connecté ?",
+   "explanation": "whoami /groups lit le jeton. gpresult /r liste les GPO appliquées, net use les lecteurs connectés.",
+   "choices": [
+    {
+     "label": "gpupdate /force",
+     "correct": false
+    },
+    {
+     "label": "gpresult /r",
+     "correct": false
+    },
+    {
+     "label": "net use",
+     "correct": false
+    },
+    {
+     "label": "whoami /groups",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Commandes de diagnostic",
+   "type": "multi",
+   "text": "Un utilisateur ne peut plus ouvrir le dossier RH. Quelles vérifications sont pertinentes ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Chaîne de diagnostic : groupe, jeton (nouvelle session), droits effectifs, cache DFS. Le port RDP n'a aucun rapport.",
+   "choices": [
+    {
+     "label": "Ouvrir le port 3389",
+     "correct": false
+    },
+    {
+     "label": "Fermer et rouvrir sa session",
+     "correct": true
+    },
+    {
+     "label": "Son appartenance à GG_RH",
+     "correct": true
+    },
+    {
+     "label": "Réinstaller DFS-N",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Scripts PowerShell",
+   "type": "single",
+   "text": "Que fait $acl.SetAccessRuleProtection($true, $false) puis Set-Acl ?",
+   "explanation": "SetAccessRuleProtection(isProtected, preserveInheritance) : $true protège, $false ne conserve pas les droits hérités. Avec $true, $true, on les convertirait en explicites.",
+   "choices": [
+    {
+     "label": "Donne Contrôle total à Everyone",
+     "correct": false
+    },
+    {
+     "label": "Rétablit l'héritage",
+     "correct": false
+    },
+    {
+     "label": "Coupe l'héritage, retire les droits hérités",
+     "correct": true
+    },
+    {
+     "label": "Coupe l'héritage et copie les droits hérités",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Scripts PowerShell",
+   "type": "multi",
+   "text": "Quelles associations commande et rôle sont exactes ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "New-ADGroup crée un groupe AD (New-GPO crée une GPO). New-SmbShare publie un partage (-FolderEnumerationMode AccessBased pour l'ABE) ; les droits NTFS passent par Set-Acl ou icacls.",
+   "choices": [
+    {
+     "label": "New-DfsReplicationGroup : réplication",
+     "correct": true
+    },
+    {
+     "label": "New-ADGroup : crée une GPO",
+     "correct": false
+    },
+    {
+     "label": "New-DfsnRoot : espace de noms",
+     "correct": true
+    },
+    {
+     "label": "New-SmbShare : pose des droits NTFS",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Quotas FSRM",
+   "type": "single",
+   "text": "Un quota strict de 1 Go est posé sur Informatique. Que se passe-t-il au dépassement ?",
+   "explanation": "Quota strict (hard) bloque ; quota souple (soft) notifie seulement.",
+   "choices": [
+    {
+     "label": "L'écriture est refusée",
+     "correct": true
+    },
+    {
+     "label": "Le dossier est répliqué",
+     "correct": false
+    },
+    {
+     "label": "Une simple alerte",
+     "correct": false
+    },
+    {
+     "label": "Le partage est supprimé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO",
+   "type": "single",
+   "text": "Pourquoi la bannière légale est-elle une GPO ordinateur et le lecteur réseau une GPO utilisateur ?",
+   "explanation": "La GPO ordinateur suit le poste au démarrage, la GPO utilisateur suit le compte à l'ouverture de session.",
+   "choices": [
+    {
+     "label": "La bannière s'affiche avant de connaître l'utilisateur",
+     "correct": true
+    },
+    {
+     "label": "Le lecteur est répliqué par DFS-R",
+     "correct": false
+    },
+    {
+     "label": "Une GPO ordinateur ne cible que les GDL",
+     "correct": false
+    },
+    {
+     "label": "Une GPO utilisateur ne s'applique qu'aux contrôleurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO",
+   "type": "single",
+   "text": "Une préférence « Files » copie des modèles mais échoue en accès refusé. Cause classique ?",
+   "explanation": "Par défaut, un élément utilisateur est traité sous SYSTEM. Il faut cocher « Run in logged-on user's context » : le compte machine n'a pas de droit NTFS sur le partage.",
+   "choices": [
+    {
+     "label": "Le partage utilise SMB 1",
+     "correct": false
+    },
+    {
+     "label": "La GPO est liée à l'OU",
+     "correct": false
+    },
+    {
+     "label": "Elle s'exécute sous l'identité du poste",
+     "correct": true
+    },
+    {
+     "label": "L'héritage est coupé sur le Bureau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GPO",
+   "type": "multi",
+   "text": "Quelles affirmations sur les GPO de la maquette sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Seul GG_Informatique est administrateur local. SERVICE n'est vue qu'après une nouvelle ouverture de session. Lier au domaine toucherait aussi les contrôleurs.",
+   "choices": [
+    {
+     "label": "Liées aux OU de service, pas au domaine",
+     "correct": true
+    },
+    {
+     "label": "La variable SERVICE est visible dès la première ouverture de session",
+     "correct": false
+    },
+    {
+     "label": "La Direction est administrateur local de PC-W10",
+     "correct": false
+    },
+    {
+     "label": "Jamais de GPO d'administration locale sur un contrôleur de domaine",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RAID : capacité utile",
+   "type": "single",
+   "text": "Un volume RAID 6 est formé de 6 disques de 4 To. Quelle est sa capacité utile ?",
+   "explanation": "RAID 6 : (n - 2) x taille = 4 x 4 = 16 To. Pièges : 20 To = calcul RAID 5, 12 To = RAID 10, 24 To = capacité brute.",
+   "choices": [
+    {
+     "label": "20 To",
+     "correct": false
+    },
+    {
+     "label": "16 To",
+     "correct": true
+    },
+    {
+     "label": "12 To",
+     "correct": false
+    },
+    {
+     "label": "24 To",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RAID : capacité utile",
+   "type": "multi",
+   "text": "Quels volumes offrent 8 To utiles ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "RAID 5 : 4 x 2 = 8 To. RAID 6 : 4 x 2 = 8 To. RAID 10 : 6 / 2 x 2 = 6 To. RAID 1 : un seul disque utile = 4 To.",
+   "choices": [
+    {
+     "label": "RAID 10, 6 disques de 2 To",
+     "correct": false
+    },
+    {
+     "label": "RAID 5, 5 disques de 2 To",
+     "correct": true
+    },
+    {
+     "label": "RAID 1, 2 disques de 4 To",
+     "correct": false
+    },
+    {
+     "label": "RAID 6, 6 disques de 2 To",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RAID : capacité utile",
+   "type": "single",
+   "text": "Un RAID 10 doit offrir 8 To utiles avec des disques de 2 To. Combien de disques faut-il ?",
+   "explanation": "RAID 10 : la moitié du brut est utile, donc 16 To bruts, soit 8 disques. 4 disques ne donnent que 4 To utiles.",
+   "choices": [
+    {
+     "label": "6",
+     "correct": false
+    },
+    {
+     "label": "10",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": false
+    },
+    {
+     "label": "8",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RAID : capacité utile",
+   "type": "single",
+   "text": "Lire le tableau : quelle est la capacité utile totale des trois volumes ?",
+   "tableMd": "| Volume | RAID | Disques | Taille d'un disque |\n|---|---|---|---|\n| SRV données | RAID 10 | 4 | 2 To |\n| NAS-SIEGE | RAID 6 | 4 | 4 To |\n| SRVDC2 | RAID 1 | 2 | 1 To |",
+   "explanation": "RAID 10 : 4 x 2 / 2 = 4 To. RAID 6 : (4 - 2) x 4 = 8 To. RAID 1 : 1 To. Total 13 To. Piège : 26 To est la capacité brute.",
+   "choices": [
+    {
+     "label": "15 To",
+     "correct": false
+    },
+    {
+     "label": "26 To",
+     "correct": false
+    },
+    {
+     "label": "17 To",
+     "correct": false
+    },
+    {
+     "label": "13 To",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RAID : tolérance aux pannes",
+   "type": "multi",
+   "text": "Quels niveaux de RAID survivent à la panne d'un disque ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Le RAID 0 répartit sans aucune redondance : un disque perdu fait tout perdre. RAID 1, 5 et 10 tolèrent au moins une panne.",
+   "choices": [
+    {
+     "label": "RAID 5",
+     "correct": true
+    },
+    {
+     "label": "RAID 1",
+     "correct": true
+    },
+    {
+     "label": "RAID 10",
+     "correct": true
+    },
+    {
+     "label": "RAID 0",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RAID : tolérance aux pannes",
+   "type": "multi",
+   "text": "RAID 10 de 4 disques : miroir A (A1, A2) et miroir B (B1, B2). Quelles pannes doubles détruisent le volume ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Perdre les deux disques d'un même miroir supprime la moitié des données. Un disque par miroir : chaque moitié reste lisible. Piège : croire que RAID 10 supporte toujours deux pannes.",
+   "choices": [
+    {
+     "label": "A1 et A2",
+     "correct": true
+    },
+    {
+     "label": "A1 et B1",
+     "correct": false
+    },
+    {
+     "label": "B1 et B2",
+     "correct": true
+    },
+    {
+     "label": "A2 et B2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RAID : choix",
+   "type": "single",
+   "text": "Un NAS de 4 disques doit survivre à la perte de deux disques quelconques. Quel niveau ?",
+   "explanation": "RAID 6 (double parité). RAID 5 : une panne. RAID 10 : deux seulement si elles touchent des miroirs différents.",
+   "choices": [
+    {
+     "label": "RAID 1",
+     "correct": false
+    },
+    {
+     "label": "RAID 5",
+     "correct": false
+    },
+    {
+     "label": "RAID 10",
+     "correct": false
+    },
+    {
+     "label": "RAID 6",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RAID : choix",
+   "type": "single",
+   "text": "Pourquoi préférer RAID 10 à RAID 5 pour un volume aux écritures fréquentes ?",
+   "explanation": "Pas de parité donc pas de pénalité d'écriture. La capacité utile du RAID 10 (n / 2) est inférieure à celle du RAID 5 (n - 1).",
+   "choices": [
+    {
+     "label": "Il remplace la sauvegarde",
+     "correct": false
+    },
+    {
+     "label": "Plus de capacité utile",
+     "correct": false
+    },
+    {
+     "label": "Tolère toujours deux pannes",
+     "correct": false
+    },
+    {
+     "label": "Pas de calcul de parité : écritures rapides, reconstruction courte",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Dimensionnement du NAS",
+   "type": "single",
+   "text": "4 sauvegardes complètes de 1,5 To doivent tenir sur un NAS de 4 disques de 3 To en RAID 6. Quelle place reste-t-il ?",
+   "explanation": "Utile : (4 - 2) x 3 = 6 To. Les complètes occupent 4 x 1,5 = 6 To : plus de place pour les incrémentales. Piège : 12 To est le brut.",
+   "choices": [
+    {
+     "label": "12 To",
+     "correct": false
+    },
+    {
+     "label": "3 To",
+     "correct": false
+    },
+    {
+     "label": "6 To",
+     "correct": false
+    },
+    {
+     "label": "0 To",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "Quel port TCP utilise NFS (v4) ?",
+   "explanation": "NFS : 2049. SMB : 445. iSCSI : 3260. SSH/SFTP : 22.",
+   "choices": [
+    {
+     "label": "22",
+     "correct": false
+    },
+    {
+     "label": "2049",
+     "correct": true
+    },
+    {
+     "label": "3260",
+     "correct": false
+    },
+    {
+     "label": "445",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "Un serveur Windows veut un volume du NAS vu comme un disque local. Quel protocole, et quel port ?",
+   "explanation": "iSCSI présente un volume au niveau bloc (LUN). SMB et NFS partagent des fichiers.",
+   "choices": [
+    {
+     "label": "SFTP, 22",
+     "correct": false
+    },
+    {
+     "label": "iSCSI, 3260",
+     "correct": true
+    },
+    {
+     "label": "NFS, 2049",
+     "correct": false
+    },
+    {
+     "label": "SMB, 445",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "single",
+   "text": "NAS-SIEGE envoie ses sauvegardes à NAS-ATELIER par rsync à travers SSH. Quel port ouvrir entre les sites ?",
+   "explanation": "rsync via SSH passe sur le port 22. Le 873 est celui du démon rsync natif, sans chiffrement.",
+   "choices": [
+    {
+     "label": "873",
+     "correct": false
+    },
+    {
+     "label": "445",
+     "correct": false
+    },
+    {
+     "label": "22",
+     "correct": true
+    },
+    {
+     "label": "21",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "multi",
+   "text": "Quelles associations protocole / port par défaut sont correctes ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "SMB 445, iSCSI 3260, NFS 2049. SFTP utilise 22 (SSH), le 21 est celui du FTP.",
+   "choices": [
+    {
+     "label": "SFTP : 21",
+     "correct": false
+    },
+    {
+     "label": "iSCSI : 3260",
+     "correct": true
+    },
+    {
+     "label": "NFS : 2049",
+     "correct": true
+    },
+    {
+     "label": "SMB : 445",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Windows Server Backup",
+   "type": "single",
+   "text": "Windows Server Backup sauvegarde vers un partage réseau. Combien de versions sont conservées ?",
+   "explanation": "Vers un dossier partagé, une nouvelle sauvegarde de la même machine écrase la précédente (doc wbadmin). Piège : croire qu'un historique s'accumule sur le partage.",
+   "choices": [
+    {
+     "label": "30",
+     "correct": false
+    },
+    {
+     "label": "Autant que d'espace libre",
+     "correct": false
+    },
+    {
+     "label": "7",
+     "correct": false
+    },
+    {
+     "label": "1 : chaque sauvegarde remplace la précédente",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Complète le dimanche, incrémentales du lundi au samedi (22 h). Panne jeudi 9 h. Combien de jeux restaurer ?",
+   "explanation": "Complète + incrémentales de lundi, mardi, mercredi = 4 jeux. Piège : oublier la complète ou une incrémentale de la chaîne.",
+   "choices": [
+    {
+     "label": "3",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Complète le dimanche, différentielles du lundi au samedi (22 h). Panne jeudi 9 h. Combien de jeux restaurer ?",
+   "explanation": "Complète + dernière différentielle (mercredi) = 2 jeux. Piège : croire qu'il faut toutes les différentielles.",
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": true
+    },
+    {
+     "label": "3",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Complète de 600 Go le dimanche. 20 Go de fichiers différents modifiés par jour. Quel espace occupent les six différentielles (lundi à samedi) ?",
+   "explanation": "Différentielles cumulatives : 20 + 40 + 60 + 80 + 100 + 120 = 420 Go. 120 Go serait celui de six incrémentales.",
+   "choices": [
+    {
+     "label": "360 Go",
+     "correct": false
+    },
+    {
+     "label": "720 Go",
+     "correct": false
+    },
+    {
+     "label": "420 Go",
+     "correct": true
+    },
+    {
+     "label": "120 Go",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Même situation (complète 600 Go, 20 Go modifiés par jour). Quel volume restaurer mercredi soir avec la différentielle ?",
+   "explanation": "Complète 600 + différentielle de mercredi (3 x 20 = 60) = 660 Go. Avec incrémentales : même volume, mais 4 jeux au lieu de 2.",
+   "choices": [
+    {
+     "label": "640 Go",
+     "correct": false
+    },
+    {
+     "label": "660 Go",
+     "correct": true
+    },
+    {
+     "label": "680 Go",
+     "correct": false
+    },
+    {
+     "label": "620 Go",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Pour des dossiers dont le RTO est de 8 h, quelle stratégie réduit le plus le nombre d'étapes de restauration ?",
+   "explanation": "Différentielle : complète + une seule différentielle à restaurer. Les incrémentales allongent la chaîne. Sans complète, il n'y a pas de base.",
+   "choices": [
+    {
+     "label": "Une incrémentale toutes les heures sans complète",
+     "correct": false
+    },
+    {
+     "label": "Complète hebdomadaire + différentielle nocturne",
+     "correct": true
+    },
+    {
+     "label": "Complète mensuelle + incrémentale nocturne",
+     "correct": false
+    },
+    {
+     "label": "Un instantané sur le même volume",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "single",
+   "text": "Quel type de sauvegarde convient à l'état système d'un contrôleur de domaine ?",
+   "explanation": "L'état système se sauvegarde en entier. La réplication AD ne protège pas d'une corruption répliquée.",
+   "choices": [
+    {
+     "label": "Incrémentale",
+     "correct": false
+    },
+    {
+     "label": "Différentielle",
+     "correct": false
+    },
+    {
+     "label": "Complète",
+     "correct": true
+    },
+    {
+     "label": "Aucune : la réplication AD suffit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Types de sauvegarde",
+   "type": "multi",
+   "text": "Quelles affirmations sur les types de sauvegarde sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Différentielle : depuis la dernière complète, taille croissante. Incrémentale : depuis la sauvegarde précédente, donc chaîne fragile. Les deux autres propositions confondent les définitions.",
+   "choices": [
+    {
+     "label": "L'incrémentale copie les changements depuis la dernière complète",
+     "correct": false
+    },
+    {
+     "label": "Restaurer une différentielle exige toutes les précédentes",
+     "correct": false
+    },
+    {
+     "label": "La différentielle grossit chaque jour jusqu'à la prochaine complète",
+     "correct": true
+    },
+    {
+     "label": "Une incrémentale manquante casse la restauration de la chaîne",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Instantanés et réplication",
+   "type": "single",
+   "text": "Un rançongiciel chiffre un dossier répliqué par DFS-R vers un second serveur. Que contient la copie ?",
+   "explanation": "La réplication copie tout changement, y compris le chiffrement et les suppressions. Ce n'est pas une sauvegarde.",
+   "choices": [
+    {
+     "label": "Rien",
+     "correct": false
+    },
+    {
+     "label": "Les fichiers sains, car le site est distant",
+     "correct": false
+    },
+    {
+     "label": "Les fichiers chiffrés aussi",
+     "correct": true
+    },
+    {
+     "label": "Les fichiers sains",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Instantanés et réplication",
+   "type": "single",
+   "text": "Un utilisateur écrase un fichier à 14 h 40. Le RPO est de 1 h. Quel mécanisme retrouve la version de 14 h ?",
+   "explanation": "Il faut un point de restauration par heure : instantané horaire. La réplication a déjà copié l'écrasement.",
+   "choices": [
+    {
+     "label": "Différentielle nocturne",
+     "correct": false
+    },
+    {
+     "label": "Réplication DFS-R",
+     "correct": false
+    },
+    {
+     "label": "Complète hebdomadaire",
+     "correct": false
+    },
+    {
+     "label": "Instantané horaire",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "RPO et RTO : calcul",
+   "type": "single",
+   "text": "Sauvegarde chaque soir à 22 h. Panne à 15 h le lendemain. Quelle perte de données, et le RPO de 24 h est-il respecté ?",
+   "explanation": "De 22 h à 15 h : 17 h < 24 h. Piège : confondre avec 7 h (22 h - 15 h).",
+   "choices": [
+    {
+     "label": "17 h, respecté",
+     "correct": true
+    },
+    {
+     "label": "7 h, respecté",
+     "correct": false
+    },
+    {
+     "label": "24 h, non respecté",
+     "correct": false
+    },
+    {
+     "label": "17 h, non respecté",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RPO et RTO : calcul",
+   "type": "single",
+   "text": "Restauration de 1,2 To (1 To = 1000 Go) par un lien de 1 Gbit/s utilisé à 100 %. Durée minimale ?",
+   "explanation": "1200 Go x 8 = 9600 Gbit, soit 9600 s = 2 h 40. Piège : oublier le facteur 8 (20 min). 26 h 40 correspond à 100 Mbit/s.",
+   "choices": [
+    {
+     "label": "2 h 40",
+     "correct": true
+    },
+    {
+     "label": "20 min",
+     "correct": false
+    },
+    {
+     "label": "1 h 20",
+     "correct": false
+    },
+    {
+     "label": "26 h 40",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RPO et RTO : calcul",
+   "type": "single",
+   "text": "Restauration de 500 Go par un lien de 100 Mbit/s utilisé à 100 %. Durée minimale ?",
+   "explanation": "500 Go x 8 = 4000 Gbit = 4 000 000 Mbit ; / 100 = 40 000 s, soit 11 h 07. Piège : oublier le facteur 8 donnerait 5 000 s, soit 1 h 23.",
+   "choices": [
+    {
+     "label": "environ 11 h 07",
+     "correct": true
+    },
+    {
+     "label": "environ 44 h",
+     "correct": false
+    },
+    {
+     "label": "environ 1 h 07",
+     "correct": false
+    },
+    {
+     "label": "environ 5 h 33",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RPO et RTO : lecture",
+   "type": "multi",
+   "text": "Lire le tableau. Quels énoncés sont vrais ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "tableMd": "| Niveau | RTO | RPO |\n|---|---|---|\n| N1 | 4 h | 1 h |\n| N2 | 8 h | 24 h |\n| N3 | 48 h | 24 h |\n| N4 | 5 j | 7 j |",
+   "explanation": "RTO = durée d'interruption admise, RPO = perte de données admise. Les 8 h de N2 sont un RTO. N3 (48 h) est moins urgent que N2 (8 h).",
+   "choices": [
+    {
+     "label": "N2 perd au plus 8 h de données",
+     "correct": false
+    },
+    {
+     "label": "Le RTO de N1 est plus court que celui de N2",
+     "correct": true
+    },
+    {
+     "label": "N2 et N3 ont le même RPO",
+     "correct": true
+    },
+    {
+     "label": "N3 doit être restauré avant N2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "RPO et RTO : lecture",
+   "type": "single",
+   "text": "Un service tolère 5 j d'arrêt et 7 j de perte de données. Quel niveau du tableau ?",
+   "tableMd": "| Niveau | RTO | RPO |\n|---|---|---|\n| N1 | 4 h | 1 h |\n| N2 | 8 h | 24 h |\n| N3 | 48 h | 24 h |\n| N4 | 5 j | 7 j |",
+   "explanation": "N4 : RTO 5 j, RPO 7 j. Piège : lire RTO et RPO dans le mauvais ordre.",
+   "choices": [
+    {
+     "label": "N1",
+     "correct": false
+    },
+    {
+     "label": "N2",
+     "correct": false
+    },
+    {
+     "label": "N4",
+     "correct": true
+    },
+    {
+     "label": "N3",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ordre de restauration",
+   "type": "single",
+   "text": "Après le réseau, que restaurer en premier ?",
+   "explanation": "Sans annuaire, personne ne s'authentifie : même restaurés, les dossiers N1 resteraient inaccessibles.",
+   "choices": [
+    {
+     "label": "Dossiers N1",
+     "correct": false
+    },
+    {
+     "label": "Documents personnels",
+     "correct": false
+    },
+    {
+     "label": "Annuaire AD, DNS, DHCP",
+     "correct": true
+    },
+    {
+     "label": "Postes de travail",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Stockage et sauvegarde",
+   "type": "single",
+   "text": "RAID et réplication vers un autre serveur : peut-on dire que les données sont sauvegardées ?",
+   "explanation": "RAID et réplication assurent la disponibilité face à une panne, mais reproduisent les erreurs. La sauvegarde garde des états passés.",
+   "choices": [
+    {
+     "label": "Non : le RAID est inutile",
+     "correct": false
+    },
+    {
+     "label": "Non : ni suppression, ni erreur, ni rançongiciel ne sont couverts",
+     "correct": true
+    },
+    {
+     "label": "Oui, si le serveur est distant",
+     "correct": false
+    },
+    {
+     "label": "Oui",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Réplication",
+   "type": "single",
+   "text": "NAS-SIEGE est répliqué chaque nuit vers NAS-ATELIER. De quel type est cette réplication, et quelle perte maximale ?",
+   "explanation": "Asynchrone : la copie suit avec retard (jusqu'à 24 h). Synchrone : écriture validée sur les deux sites, RPO proche de 0 mais latence et distance limitées.",
+   "choices": [
+    {
+     "label": "Synchrone, 1 h",
+     "correct": false
+    },
+    {
+     "label": "Asynchrone, environ 24 h",
+     "correct": true
+    },
+    {
+     "label": "Synchrone, 0",
+     "correct": false
+    },
+    {
+     "label": "Asynchrone, 0",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS CNAME",
+   "type": "single",
+   "text": "Dans une zone, on lit « intranet IN CNAME srv-web1.neolink.local. ». Que signifie cette ligne ?",
+   "explanation": "Un CNAME fait de intranet un alias du nom canonique srv-web1 : le résolveur suit l'alias puis cherche l'adresse (A ou AAAA) de srv-web1. Piège : confondre avec un A, qui donne directement une adresse IP.",
+   "choices": [
+    {
+     "label": "intranet est un alias de srv-web1.neolink.local",
+     "correct": true
+    },
+    {
+     "label": "intranet pointe directement vers une adresse IPv4",
+     "correct": false
+    },
+    {
+     "label": "intranet est un serveur de messagerie",
+     "correct": false
+    },
+    {
+     "label": "intranet délègue la zone à srv-web1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DNS CNAME",
+   "type": "multi",
+   "text": "Quelles affirmations sur les enregistrements DNS sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "A = nom vers IPv4, AAAA = nom vers IPv6, CNAME = nom vers un autre nom. Un nom qui porte un CNAME ne peut porter aucune autre donnée (RFC 1034 §3.6.2, RFC 2181 §10.1), sauf RRSIG/NSEC en DNSSEC (RFC 4035 §2.5) : pas à l'apex, qui a déjà SOA et NS. Les cibles de MX et NS ne doivent pas être des alias (RFC 2181 §10.3).",
+   "choices": [
+    {
+     "label": "Un AAAA associe un nom à une adresse IPv6",
+     "correct": true
+    },
+    {
+     "label": "Un CNAME peut coexister avec un MX sur le même nom",
+     "correct": false
+    },
+    {
+     "label": "Un CNAME ne se place pas à l'apex de la zone (SOA et NS déjà présents)",
+     "correct": true
+    },
+    {
+     "label": "La cible d'un MX ne doit pas être un CNAME",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "DNS CNAME",
+   "type": "single",
+   "text": "Le service « fichiers.neolink.local » est un CNAME vers SRV-W2022. SRV-W2022 tombe en panne. Quelle modification suffit pour rediriger les clients vers SRV-W2022-B ?",
+   "explanation": "Les clients utilisent l'alias : on change seulement la cible du CNAME (le TTL conditionne la rapidité de bascule). Piège : modifier chaque poste, alors que le nom de service reste le même.",
+   "choices": [
+    {
+     "label": "Faire pointer le CNAME vers SRV-W2022-B",
+     "correct": true
+    },
+    {
+     "label": "Reconfigurer le chemin sur chaque poste client",
+     "correct": false
+    },
+    {
+     "label": "Renommer la zone DNS",
+     "correct": false
+    },
+    {
+     "label": "Ajouter un MX vers SRV-W2022-B",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Adressage",
+   "type": "single",
+   "text": "Combien d'hôtes utilisables dans 192.168.74.0/24 ?",
+   "explanation": "2^8 - 2 = 254 (on retire l'adresse réseau et le broadcast).",
+   "choices": [
+    {
+     "label": "253",
+     "correct": false
+    },
+    {
+     "label": "256",
+     "correct": false
+    },
+    {
+     "label": "255",
+     "correct": false
+    },
+    {
+     "label": "254",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Adressage",
+   "type": "single",
+   "text": "Adresse réseau de 192.168.74.130/25 ?",
+   "explanation": "Bloc de 128 : 130 est dans la tranche 128 à 255, donc réseau 192.168.74.128.",
+   "choices": [
+    {
+     "label": "192.168.74.130",
+     "correct": false
+    },
+    {
+     "label": "192.168.74.0",
+     "correct": false
+    },
+    {
+     "label": "192.168.74.192",
+     "correct": false
+    },
+    {
+     "label": "192.168.74.128",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Adressage",
+   "type": "multi",
+   "text": "Quelles adresses sont privées (RFC 1918) ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "10.0.0.0/8, 172.16.0.0/12 (172.16 à 172.31) et 192.168.0.0/16. 172.32.x et 192.169.x sont publiques.",
+   "choices": [
+    {
+     "label": "192.169.1.1",
+     "correct": false
+    },
+    {
+     "label": "172.20.5.9",
+     "correct": true
+    },
+    {
+     "label": "10.4.2.1",
+     "correct": true
+    },
+    {
+     "label": "192.168.200.3",
+     "correct": true
+    },
+    {
+     "label": "172.32.0.1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "VLAN 802.1Q",
+   "type": "single",
+   "text": "Plage des VLAN ID utilisables ?",
+   "explanation": "VID sur 12 bits : 4096 valeurs, 0 et 4095 réservées. Plage utilisable : 1 à 4094.",
+   "choices": [
+    {
+     "label": "1 à 1024",
+     "correct": false
+    },
+    {
+     "label": "1 à 4094",
+     "correct": true
+    },
+    {
+     "label": "1 à 255",
+     "correct": false
+    },
+    {
+     "label": "0 à 4096",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "VLAN 802.1Q",
+   "type": "single",
+   "text": "Lien entre deux commutateurs transportant les VLAN 10, 20 et 30. Quel type de port ?",
+   "explanation": "Le trunk 802.1Q transporte plusieurs VLAN étiquetés. Un port d'accès n'appartient qu'à un VLAN.",
+   "choices": [
+    {
+     "label": "Trunk",
+     "correct": true
+    },
+    {
+     "label": "Accès VLAN 10",
+     "correct": false
+    },
+    {
+     "label": "Accès VLAN 1",
+     "correct": false
+    },
+    {
+     "label": "Port désactivé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "VLAN 802.1Q",
+   "type": "single",
+   "text": "Des postes sont dans le VLAN 10 et le VLAN 20. Quel équipement permet le trafic de l'un à l'autre ?",
+   "explanation": "Entre VLAN, il faut du routage (niveau 3) : routeur, pare-feu ou commutateur de niveau 3 avec une interface VLAN (SVI) par VLAN. Un commutateur de niveau 2 seul ne peut pas.",
+   "choices": [
+    {
+     "label": "Directement entre les ports d'accès",
+     "correct": false
+    },
+    {
+     "label": "Par un commutateur de niveau 2 seul",
+     "correct": false
+    },
+    {
+     "label": "Par un équipement de niveau 3",
+     "correct": true
+    },
+    {
+     "label": "Par le DNS",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports : DNS",
+   "type": "single",
+   "text": "DNS : port et transport ?",
+   "explanation": "Port 53, UDP pour les requêtes courantes et TCP pour les grosses réponses et transferts de zone. D'où des règles TCP et UDP 53.",
+   "choices": [
+    {
+     "label": "443, TCP",
+     "correct": false
+    },
+    {
+     "label": "67, UDP",
+     "correct": false
+    },
+    {
+     "label": "53, UDP et TCP",
+     "correct": true
+    },
+    {
+     "label": "53, TCP uniquement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports : DHCP",
+   "type": "single",
+   "text": "Port UDP du serveur DHCP ?",
+   "explanation": "Serveur UDP 67, client UDP 68. Un relais est nécessaire pour traverser un routeur.",
+   "choices": [
+    {
+     "label": "UDP 53",
+     "correct": false
+    },
+    {
+     "label": "UDP 67",
+     "correct": true
+    },
+    {
+     "label": "UDP 68",
+     "correct": false
+    },
+    {
+     "label": "TCP 67",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports : partage",
+   "type": "single",
+   "text": "Port du partage de fichiers Windows (SMB) ?",
+   "explanation": "SMB : TCP 445. Il doit rester interne : vecteur de propagation de ransomware.",
+   "choices": [
+    {
+     "label": "TCP 3389",
+     "correct": false
+    },
+    {
+     "label": "TCP 135 seul",
+     "correct": false
+    },
+    {
+     "label": "UDP 137 seul",
+     "correct": false
+    },
+    {
+     "label": "TCP 445",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports : supervision",
+   "type": "single",
+   "text": "Port des traps SNMP envoyés par un équipement ?",
+   "explanation": "Les traps vont vers le superviseur en UDP 162. Les requêtes de polling sont en UDP 161.",
+   "choices": [
+    {
+     "label": "TCP 161",
+     "correct": false
+    },
+    {
+     "label": "UDP 162",
+     "correct": true
+    },
+    {
+     "label": "UDP 514",
+     "correct": false
+    },
+    {
+     "label": "UDP 161",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Ports : supervision",
+   "type": "single",
+   "text": "Port classique de Syslog ?",
+   "explanation": "Syslog : UDP 514 par défaut (RFC 5426). Piège : 161 et 162 sont réservés à SNMP.",
+   "choices": [
+    {
+     "label": "TCP 25",
+     "correct": false
+    },
+    {
+     "label": "UDP 123",
+     "correct": false
+    },
+    {
+     "label": "UDP 161",
+     "correct": false
+    },
+    {
+     "label": "UDP 514",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports : temps",
+   "type": "single",
+   "text": "Le DC n'a pas de source de temps externe. Quel flux sortant ouvrir ?",
+   "explanation": "NTP : UDP 123. Une heure exacte sert aux journaux et à Kerberos. Ce n'est pas dans la maquette : ajout possible.",
+   "choices": [
+    {
+     "label": "TCP 123",
+     "correct": false
+    },
+    {
+     "label": "TCP 80",
+     "correct": false
+    },
+    {
+     "label": "UDP 123",
+     "correct": true
+    },
+    {
+     "label": "UDP 514",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : ports",
+   "type": "single",
+   "text": "Un manager interroge un agent SNMP (GET). Quel port de destination ?",
+   "explanation": "Les requêtes du manager vont vers l'agent sur 161/UDP. Piège : 162 est le port d'écoute du manager pour les traps.",
+   "choices": [
+    {
+     "label": "161/UDP",
+     "correct": true
+    },
+    {
+     "label": "162/UDP",
+     "correct": false
+    },
+    {
+     "label": "161/TCP",
+     "correct": false
+    },
+    {
+     "label": "10050/TCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : ports",
+   "type": "single",
+   "text": "Un commutateur envoie un trap au serveur de supervision. Quel flux faut-il autoriser sur ce serveur ?",
+   "explanation": "Un trap est émis par l'agent vers le manager sur 162/UDP. 161 est le port de l'agent, 10051/TCP celui du trapper Zabbix, 514/UDP celui de syslog.",
+   "choices": [
+    {
+     "label": "UDP entrant 161",
+     "correct": false
+    },
+    {
+     "label": "UDP entrant 162",
+     "correct": true
+    },
+    {
+     "label": "TCP entrant 10051",
+     "correct": false
+    },
+    {
+     "label": "UDP entrant 514",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : ports",
+   "type": "single",
+   "text": "Un agent Zabbix actif est derrière un NAT. Quel flux doit être autorisé vers le serveur ?",
+   "explanation": "En mode actif, l'agent initie la connexion vers le trapper du serveur : TCP sortant sur 10051. Aucune ouverture entrante vers l'agent n'est nécessaire.",
+   "choices": [
+    {
+     "label": "UDP sortant 162",
+     "correct": false
+    },
+    {
+     "label": "UDP entrant 161",
+     "correct": false
+    },
+    {
+     "label": "TCP sortant 10051",
+     "correct": true
+    },
+    {
+     "label": "TCP entrant 10050",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Syslog",
+   "type": "single",
+   "text": "Sur quel port et quel transport arrivent par défaut les messages syslog classiques ?",
+   "explanation": "Syslog classique : 514/UDP (variantes TCP ou TLS possibles, mais non par défaut). 162/UDP est celui des traps SNMP.",
+   "choices": [
+    {
+     "label": "162/UDP",
+     "correct": false
+    },
+    {
+     "label": "10051/TCP",
+     "correct": false
+    },
+    {
+     "label": "514/UDP",
+     "correct": true
+    },
+    {
+     "label": "514/TCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Alerting : SMTP",
+   "type": "single",
+   "text": "Zabbix envoie ses mails d'alerte vers Office 365 avec STARTTLS. Quel port de soumission utiliser ?",
+   "explanation": "La soumission authentifiée avec STARTTLS se fait sur 587/TCP. 110 (POP3) et 143 (IMAP) servent à lire une boîte, pas à envoyer ; 161/UDP est SNMP.",
+   "choices": [
+    {
+     "label": "161/UDP",
+     "correct": false
+    },
+    {
+     "label": "143/TCP",
+     "correct": false
+    },
+    {
+     "label": "110/TCP",
+     "correct": false
+    },
+    {
+     "label": "587/TCP",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "ICMP",
+   "type": "single",
+   "text": "Quel protocole de la liste n'utilise aucun numéro de port ?",
+   "explanation": "ICMP (le ping) est un protocole de couche réseau, sans port. SNMP, syslog et SMTP reposent sur UDP ou TCP.",
+   "choices": [
+    {
+     "label": "SNMP",
+     "correct": false
+    },
+    {
+     "label": "ICMP",
+     "correct": true
+    },
+    {
+     "label": "Syslog",
+     "correct": false
+    },
+    {
+     "label": "SMTP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : versions",
+   "type": "single",
+   "text": "Quel niveau de sécurité SNMPv3 offre l'authentification et le chiffrement ?",
+   "explanation": "authPriv = authentification + confidentialité. authNoPriv n'authentifie que, noAuthNoPriv ne fait ni l'un ni l'autre.",
+   "choices": [
+    {
+     "label": "authNoPriv",
+     "correct": false
+    },
+    {
+     "label": "v2c avec une longue communauté",
+     "correct": false
+    },
+    {
+     "label": "noAuthNoPriv",
+     "correct": false
+    },
+    {
+     "label": "authPriv",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "OID et MIB",
+   "type": "single",
+   "text": "Sortie de snmpwalk ci-dessous. Quel OID est sysName ?",
+   "tableMd": "| OID | Type | Valeur |\n|---|---|---|\n| .1.3.6.1.2.1.1.1.0 | STRING | Linux srv2 6.8.0 x86_64 |\n| .1.3.6.1.2.1.1.3.0 | Timeticks | (207880) 0:34:38.80 |\n| .1.3.6.1.2.1.1.5.0 | STRING | srv2 |\n| .1.3.6.1.2.1.1.6.0 | STRING | Salle serveurs |",
+   "explanation": "sysName est le nom d'hôte : .5.0 (valeur srv2). .1.0 est sysDescr, .3.0 sysUpTime, .6.0 sysLocation.",
+   "choices": [
+    {
+     "label": ".1.3.6.1.2.1.1.1.0",
+     "correct": false
+    },
+    {
+     "label": ".1.3.6.1.2.1.1.3.0",
+     "correct": false
+    },
+    {
+     "label": ".1.3.6.1.2.1.1.6.0",
+     "correct": false
+    },
+    {
+     "label": ".1.3.6.1.2.1.1.5.0",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "OID et MIB",
+   "type": "single",
+   "text": "Dans la sortie de snmpwalk, sysUpTime vaut (207880) Timeticks. Quelle durée cela représente-t-il ?",
+   "tableMd": "| OID | Type | Valeur |\n|---|---|---|\n| .1.3.6.1.2.1.1.1.0 | STRING | Linux srv2 6.8.0 x86_64 |\n| .1.3.6.1.2.1.1.3.0 | Timeticks | (207880) 0:34:38.80 |\n| .1.3.6.1.2.1.1.5.0 | STRING | srv2 |\n| .1.3.6.1.2.1.1.6.0 | STRING | Salle serveurs |",
+   "explanation": "Un TimeTick vaut 1/100 s : 207 880 / 100 = 2 078,8 s, soit environ 35 min. Piège : lire des secondes donne 58 h, des millisecondes 3,5 min.",
+   "choices": [
+    {
+     "label": "Environ 2 h",
+     "correct": false
+    },
+    {
+     "label": "Environ 35 min",
+     "correct": true
+    },
+    {
+     "label": "Environ 3,5 min",
+     "correct": false
+    },
+    {
+     "label": "Environ 58 h",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Métriques",
+   "type": "single",
+   "text": "Sur un lien de 100 Mbit/s, ifInOctets passe de 1 000 000 000 à 1 750 000 000 en 60 s. Quelle utilisation du lien ?",
+   "explanation": "750 000 000 octets x 8 = 6 Gbit, divisés par 60 s = 100 Mbit/s, soit 100 %. Piège : oublier x8 donne 12,5 %.",
+   "choices": [
+    {
+     "label": "100 %",
+     "correct": true
+    },
+    {
+     "label": "75 %",
+     "correct": false
+    },
+    {
+     "label": "12,5 %",
+     "correct": false
+    },
+    {
+     "label": "10 %",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Métriques",
+   "type": "single",
+   "text": "Un compteur ifInOctets (32 bits) déborde à 2^32 octets. Combien de temps faut-il à 1 Gbit/s ?",
+   "explanation": "2^32 octets = 4,29 Go ; à 125 Mo/s (1 Gbit/s) cela fait environ 34 s (la RFC 2863 donne 34 s au minimum). Piège : oublier la conversion bits/octets donne 4,3 s. D'où l'intérêt d'un compteur 64 bits.",
+   "choices": [
+    {
+     "label": "Environ 34 min",
+     "correct": false
+    },
+    {
+     "label": "Environ 34 s",
+     "correct": true
+    },
+    {
+     "label": "Environ 4,3 s",
+     "correct": false
+    },
+    {
+     "label": "Environ 3 min",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Configuration SNMP",
+   "type": "single",
+   "text": "Le serveur Zabbix (192.168.74.22) n'obtient aucune réponse SNMP de cette machine, alors que snmpwalk marche en local. Quelle ligne est en cause ?",
+   "tableMd": "| Ligne de snmpd.conf |\n|---|\n| agentaddress 127.0.0.1,[::1] |\n| rocommunity workshop default |\n| view systemonly included .1.3.6.1 |",
+   "explanation": "snmpd n'écoute que la boucle locale (agentaddress 127.0.0.1,[::1]) : les requêtes distantes n'arrivent jamais. rocommunity avec « default » accepte déjà toute source et la vue ne restreint rien sans -V : ce ne sont pas les causes.",
+   "choices": [
+    {
+     "label": "Aucune, c'est un problème de MIB",
+     "correct": false
+    },
+    {
+     "label": "agentaddress 127.0.0.1,[::1]",
+     "correct": true
+    },
+    {
+     "label": "rocommunity workshop default",
+     "correct": false
+    },
+    {
+     "label": "view systemonly included .1.3.6.1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Configuration SNMP",
+   "type": "single",
+   "text": "Que permet la ligne : rocommunity workshop 192.168.74.22/32 ?",
+   "explanation": "ro = lecture seule ; /32 limite la source à l'IP du superviseur. Piège : « default » aurait accepté toute adresse, rwcommunity aurait autorisé l'écriture.",
+   "choices": [
+    {
+     "label": "Lecture et écriture, depuis le réseau 192.168.74.0/24",
+     "correct": false
+    },
+    {
+     "label": "Lecture et écriture, depuis 192.168.74.22",
+     "correct": false
+    },
+    {
+     "label": "Lecture seule, depuis toute adresse",
+     "correct": false
+    },
+    {
+     "label": "Lecture seule, depuis 192.168.74.22 uniquement",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Configuration SNMP",
+   "type": "single",
+   "text": "Voici le snmpd.conf. Le modèle Linux by SNMP ne remonte pas les disques ni les interfaces. Pourquoi ?",
+   "explanation": "La communauté est liée à la vue par -V systemonly, limitée à la branche system (.1.3.6.1.2.1.1) : interfaces (.2) et stockage (hrStorage, .25) sont masqués. Une vue n'agit que si elle est référencée par -V. Il faut l'élargir, par exemple à .1.3.6.1.",
+   "choices": [
+    {
+     "label": "La communauté est en écriture",
+     "correct": false
+    },
+    {
+     "label": "La vue est limitée à la branche system",
+     "correct": true
+    },
+    {
+     "label": "Le port 162 est fermé",
+     "correct": false
+    },
+    {
+     "label": "L'agent est en SNMPv3",
+     "correct": false
+    }
+   ],
+   "tableMd": "| Ligne de snmpd.conf |\n|---|\n| view systemonly included .1.3.6.1.2.1.1 |\n| rocommunity workshop 192.168.74.22/32 -V systemonly |"
+  },
+  {
+   "topic": "SNMP : notifications",
+   "type": "single",
+   "text": "Quelle notification SNMP est acquittée par le manager ?",
+   "explanation": "L'INFORM (apparu en v2c) est acquitté et renvoyé si besoin. Le TRAP part sans accusé de réception, en UDP.",
+   "choices": [
+    {
+     "label": "SET",
+     "correct": false
+    },
+    {
+     "label": "INFORM",
+     "correct": true
+    },
+    {
+     "label": "TRAP",
+     "correct": false
+    },
+    {
+     "label": "GETNEXT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Polling et traps",
+   "type": "single",
+   "text": "Quel mode de collecte peut manquer un incident survenu entre deux relevés ?",
+   "explanation": "Le polling interroge à intervalle fixe : un événement bref entre deux relevés échappe. Le trap, lui, est envoyé immédiatement par l'agent (mais sans acquittement).",
+   "choices": [
+    {
+     "label": "Le trap",
+     "correct": false
+    },
+    {
+     "label": "Aucun des deux",
+     "correct": false
+    },
+    {
+     "label": "Le polling",
+     "correct": true
+    },
+    {
+     "label": "Les deux, de la même façon",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : objets",
+   "type": "single",
+   "text": "Dans last(/SRV1/vfs.fs.size[C:,pused])>80, que désigne vfs.fs.size[C:,pused] ?",
+   "explanation": "C'est la clé de l'item (pourcentage utilisé de C:). last() est la fonction, >80 le seuil, et l'ensemble forme l'expression d'un trigger.",
+   "choices": [
+    {
+     "label": "Une action",
+     "correct": false
+    },
+    {
+     "label": "Une macro",
+     "correct": false
+    },
+    {
+     "label": "Un trigger",
+     "correct": false
+    },
+    {
+     "label": "Une clé d'item",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : triggers",
+   "type": "single",
+   "text": "Un pic de CPU de quelques secondes ne doit pas alerter. Quelle expression convient ?",
+   "explanation": "avg(...,5m)>90 évalue la moyenne sur 5 min. last()>90 réagit à chaque pic ; <90 est inversé ; nodata() détecte l'absence de données.",
+   "choices": [
+    {
+     "label": "nodata(/SRV1/system.cpu.util,5m)=1",
+     "correct": false
+    },
+    {
+     "label": "avg(/SRV1/system.cpu.util,5m)>90",
+     "correct": true
+    },
+    {
+     "label": "last(/SRV1/system.cpu.util)>90",
+     "correct": false
+    },
+    {
+     "label": "last(/SRV1/system.cpu.util)<90",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : objets",
+   "type": "single",
+   "text": "Dans quel ordre créer les objets Zabbix pour recevoir un mail sur CPU élevé ?",
+   "explanation": "Hôte (la cible), item (la mesure), trigger (le seuil), puis action (le mail). Chaque objet dépend du précédent.",
+   "choices": [
+    {
+     "label": "Item, hôte, action, trigger",
+     "correct": false
+    },
+    {
+     "label": "Action, hôte, item, trigger",
+     "correct": false
+    },
+    {
+     "label": "Trigger, item, hôte, action",
+     "correct": false
+    },
+    {
+     "label": "Hôte, item, trigger, action",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : sévérités",
+   "type": "single",
+   "text": "Une action notifie les sévérités Warning, Average et High. Quelle sévérité plus grave n'envoie aucun mail ?",
+   "explanation": "Ordre Zabbix : Not classified, Information, Warning, Average, High, Disaster. Disaster n'est pas dans le filtre. « Critical » n'existe pas dans Zabbix.",
+   "choices": [
+    {
+     "label": "Average",
+     "correct": false
+    },
+    {
+     "label": "Information",
+     "correct": false
+    },
+    {
+     "label": "Disaster",
+     "correct": true
+    },
+    {
+     "label": "Critical",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : agent actif",
+   "type": "single",
+   "text": "Un agent actif ne remonte aucune donnée. Les deux noms sont dans le tableau. Quelle est la cause ?",
+   "tableMd": "| Source | Valeur |\n|---|---|\n| Hostname (zabbix_agentd.conf) | srv-linux |\n| Nom de l'hôte dans le frontend | SRV2 |",
+   "explanation": "Pour les checks actifs, Hostname doit être identique au nom de l'hôte dans le frontend, caractère pour caractère. Le serveur ne trouve ici aucun hôte srv-linux.",
+   "choices": [
+    {
+     "label": "Hostname différent du nom de l'hôte",
+     "correct": true
+    },
+    {
+     "label": "Server et ServerActive identiques",
+     "correct": false
+    },
+    {
+     "label": "Port 162/UDP fermé",
+     "correct": false
+    },
+    {
+     "label": "Agent en SNMPv3",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : hôtes",
+   "type": "single",
+   "text": "Un commutateur ne peut pas recevoir d'agent. Quelle interface choisir pour son hôte Zabbix ?",
+   "explanation": "Un équipement réseau se supervise en SNMP : interface SNMP avec un template SNMP et la bonne communauté. L'interface Agent exige un agent installé.",
+   "choices": [
+    {
+     "label": "IPMI",
+     "correct": false
+    },
+    {
+     "label": "SNMP",
+     "correct": true
+    },
+    {
+     "label": "Agent",
+     "correct": false
+    },
+    {
+     "label": "JMX",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : macros",
+   "type": "single",
+   "text": "Les hôtes SNMP ont la communauté « workshop » et Zabbix n'obtient rien. Quelle macro modifier ?",
+   "explanation": "{$SNMP_COMMUNITY} contient la communauté utilisée par les hôtes SNMP (« public » par défaut), dans Administration > Macros.",
+   "choices": [
+    {
+     "label": "{$CPU.UTIL.CRIT}",
+     "correct": false
+    },
+    {
+     "label": "{HOST.NAME}",
+     "correct": false
+    },
+    {
+     "label": "{$SNMP_COMMUNITY}",
+     "correct": true
+    },
+    {
+     "label": "{$SNMP_PORT}",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "ICMP",
+   "type": "single",
+   "text": "Un serveur web répond au ping mais le portail est inaccessible (service arrêté). Quel contrôle le détecte ?",
+   "explanation": "Le ping ne prouve que la joignabilité réseau. Un scénario web ou un test du port 80/443 contrôle le service lui-même.",
+   "choices": [
+    {
+     "label": "Lecture de sysUpTime",
+     "correct": false
+    },
+    {
+     "label": "Scénario web ou test du port 80/443",
+     "correct": true
+    },
+    {
+     "label": "Trap coldStart",
+     "correct": false
+    },
+    {
+     "label": "Ping plus fréquent",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Monitoring et supervision",
+   "type": "single",
+   "text": "Définir un seuil à 80 % de disque et envoyer un mail au franchissement : monitoring ou supervision ?",
+   "explanation": "Le monitoring collecte les données, la supervision les exploite et les analyse (seuils, alertes, tableaux de bord). Seuil et alerte relèvent de la supervision.",
+   "choices": [
+    {
+     "label": "Les deux, sans différence",
+     "correct": false
+    },
+    {
+     "label": "Monitoring",
+     "correct": false
+    },
+    {
+     "label": "Ni l'un ni l'autre",
+     "correct": false
+    },
+    {
+     "label": "Supervision",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Syslog",
+   "type": "single",
+   "text": "Quel niveau de gravité syslog est le plus critique ?",
+   "explanation": "0 Emergency est le plus grave, 7 Debug le moins. Piège : croire que la valeur la plus haute est la plus grave.",
+   "choices": [
+    {
+     "label": "7 (Debug)",
+     "correct": false
+    },
+    {
+     "label": "0 (Emergency)",
+     "correct": true
+    },
+    {
+     "label": "4 (Warning)",
+     "correct": false
+    },
+    {
+     "label": "6 (Informational)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SLA",
+   "type": "single",
+   "text": "Un SLA annonce 99,9 % de disponibilité sur l'année. Quelle indisponibilité cumulée maximale ?",
+   "explanation": "0,1 % de 8 760 h = 8,76 h, soit environ 8 h 45. 99 % donnerait 87,6 h, et 99,99 % environ 52 min.",
+   "choices": [
+    {
+     "label": "Environ 43 min",
+     "correct": false
+    },
+    {
+     "label": "Environ 52 min",
+     "correct": false
+    },
+    {
+     "label": "Environ 87 h",
+     "correct": false
+    },
+    {
+     "label": "Environ 8 h 45",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "SLA",
+   "type": "single",
+   "text": "Un serveur est indisponible 2 h sur un mois de 30 jours. Quelle disponibilité mensuelle ?",
+   "explanation": "(720 - 2) / 720 = 99,72 %. Piège : 99,28 % vient d'un retrait de 0,72 au lieu de 0,28.",
+   "choices": [
+    {
+     "label": "97,2 %",
+     "correct": false
+    },
+    {
+     "label": "99,97 %",
+     "correct": false
+    },
+    {
+     "label": "99,72 %",
+     "correct": true
+    },
+    {
+     "label": "99,28 %",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : opérations",
+   "type": "multi",
+   "text": "Quelles opérations SNMP sont initiées par le manager ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "GET et SET partent du manager vers l'agent. TRAP et INFORM sont émis par l'agent quand un événement survient.",
+   "choices": [
+    {
+     "label": "SET",
+     "correct": true
+    },
+    {
+     "label": "INFORM",
+     "correct": false
+    },
+    {
+     "label": "GET",
+     "correct": true
+    },
+    {
+     "label": "TRAP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : versions",
+   "type": "multi",
+   "text": "Quelles propriétés sont vraies pour SNMPv3 ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "SNMPv3 repose sur des utilisateurs (USM), une authentification et un chiffrement possible. Il n'y a plus de communauté en clair, et il reste en UDP 161/162 par défaut.",
+   "choices": [
+    {
+     "label": "Communauté transmise en clair",
+     "correct": false
+    },
+    {
+     "label": "Authentification par utilisateur",
+     "correct": true
+    },
+    {
+     "label": "TCP 443 obligatoire",
+     "correct": false
+    },
+    {
+     "label": "Chiffrement possible (AES)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Ports et protocoles",
+   "type": "multi",
+   "text": "Quels services utilisent UDP par défaut ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "SNMP (161, 162) et syslog (514) sont en UDP. Agent Zabbix (10050, 10051) et SMTP sont en TCP.",
+   "choices": [
+    {
+     "label": "Syslog",
+     "correct": true
+    },
+    {
+     "label": "Agent Zabbix",
+     "correct": false
+    },
+    {
+     "label": "SMTP",
+     "correct": false
+    },
+    {
+     "label": "SNMP",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : ports",
+   "type": "multi",
+   "text": "Quels ports par défaut sont utilisés par les composants Zabbix ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "10050/TCP pour l'agent passif, 10051/TCP pour le trapper du serveur. 161 et 162 sont des ports SNMP, pas des ports Zabbix.",
+   "choices": [
+    {
+     "label": "161/UDP",
+     "correct": false
+    },
+    {
+     "label": "10050/TCP",
+     "correct": true
+    },
+    {
+     "label": "10051/TCP",
+     "correct": true
+    },
+    {
+     "label": "162/UDP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : agent actif",
+   "type": "multi",
+   "text": "Quelles affirmations sont vraies pour un agent Zabbix actif ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "L'agent se connecte au port 10051 du serveur, dont l'adresse est dans ServerActive, et Hostname doit correspondre à l'hôte. Le serveur n'ouvre pas de connexion vers 10050 pour ces checks.",
+   "choices": [
+    {
+     "label": "Il se connecte au port 10051 du serveur",
+     "correct": true
+    },
+    {
+     "label": "Hostname peut différer du nom de l'hôte",
+     "correct": false
+    },
+    {
+     "label": "L'adresse du serveur est dans ServerActive",
+     "correct": true
+    },
+    {
+     "label": "Le serveur ouvre 10050 vers l'agent",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Monitoring et supervision",
+   "type": "multi",
+   "text": "Quelles tâches relèvent de la supervision (exploitation) et non de la simple collecte ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Alerter sur un seuil et présenter un tableau de bord exploitent les données. Un GET SNMP et un relevé d'agent ne font que collecter.",
+   "choices": [
+    {
+     "label": "Afficher un tableau de bord des problèmes",
+     "correct": true
+    },
+    {
+     "label": "GET SNMP sur sysUpTime",
+     "correct": false
+    },
+    {
+     "label": "Relevé mémoire par l'agent",
+     "correct": false
+    },
+    {
+     "label": "Envoyer un mail à 80 % de disque",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : templates",
+   "type": "multi",
+   "text": "Quelles affirmations sur les templates Zabbix sont vraies ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Un template regroupe items, triggers, graphiques et règles de découverte ; ses seuils sont des macros (par exemple {$CPU.UTIL.CRIT}). Il évite de recréer les objets sur chaque hôte.",
+   "choices": [
+    {
+     "label": "Il remplace le serveur Zabbix",
+     "correct": false
+    },
+    {
+     "label": "Il regroupe items et triggers réutilisables",
+     "correct": true
+    },
+    {
+     "label": "Il se recrée à la main sur chaque hôte",
+     "correct": false
+    },
+    {
+     "label": "Ses seuils sont modifiables par macros",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : architecture",
+   "type": "multi",
+   "text": "Quels éléments font partie de l'architecture Zabbix du workshop ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Serveur, frontend web (Nginx + PHP) et base de données (MySQL) forment l'appliance ; un proxy permet une collecte distante. Active Directory est supervisable mais n'est pas un composant Zabbix.",
+   "choices": [
+    {
+     "label": "Active Directory",
+     "correct": false
+    },
+    {
+     "label": "Frontend web",
+     "correct": true
+    },
+    {
+     "label": "Base MySQL",
+     "correct": true
+    },
+    {
+     "label": "Serveur Zabbix",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Zabbix : agent ou SNMP",
+   "type": "multi",
+   "text": "Quels avantages l'agent Zabbix a-t-il sur SNMPv2c pour un serveur ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "L'agent offre TLS-PSK, le mode actif et des scripts personnalisés. SNMP garde l'avantage de fonctionner sur switchs et imprimantes sans installation.",
+   "choices": [
+    {
+     "label": "Chiffrement TLS avec PSK",
+     "correct": true
+    },
+    {
+     "label": "Mode actif possible",
+     "correct": true
+    },
+    {
+     "label": "Aucun port à ouvrir",
+     "correct": false
+    },
+    {
+     "label": "Fonctionne sur les switchs sans installation",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Import-Csv",
+   "type": "single",
+   "text": "Que renvoie ce code sur le fichier du tableau ?\n```powershell\n(Import-Csv .\\utilisateurs.csv)[1].Login\n```",
+   "tableMd": "| Prenom | Nom | Login | Service |\n|---|---|---|---|\n| Jean | Dupont | jdupont | RH |\n| Marie | Martin | mmartin | Commerce |",
+   "explanation": "Import-Csv donne un objet par ligne et l'index commence à 0 : [1] est Marie Martin. Piège : prendre [1] pour la première ligne (jdupont).",
+   "choices": [
+    {
+     "label": "jdupont",
+     "correct": false
+    },
+    {
+     "label": "Marie",
+     "correct": false
+    },
+    {
+     "label": "mmartin",
+     "correct": true
+    },
+    {
+     "label": "Login",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Import-Csv : séparateur",
+   "type": "single",
+   "text": "Le CSV est séparé par des points-virgules. Que donne Import-Csv .\\u.csv sans autre paramètre ?",
+   "explanation": "Le séparateur par défaut est la virgule : sans -Delimiter ';', chaque ligne devient un objet à une seule propriété, sans erreur. $u.Login est alors vide.",
+   "choices": [
+    {
+     "label": "Les 4 colonnes, détectées seules",
+     "correct": false
+    },
+    {
+     "label": "Une seule colonne, $u.Login est vide",
+     "correct": true
+    },
+    {
+     "label": "Une erreur de syntaxe",
+     "correct": false
+    },
+    {
+     "label": "Les colonnes sans les accents",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Import-Csv : -Delimiter",
+   "type": "single",
+   "text": "Quelle ligne lit un CSV séparé par des points-virgules ?",
+   "explanation": "Le paramètre est -Delimiter avec une chaîne entre apostrophes. -Separator n'existe pas, et un ; non quoté sépare les instructions.",
+   "choices": [
+    {
+     "label": "Get-Csv $Csv -Delimiter ';'",
+     "correct": false
+    },
+    {
+     "label": "Import-Csv $Csv -Delimiter ;",
+     "correct": false
+    },
+    {
+     "label": "Import-Csv $Csv -Separator ';'",
+     "correct": false
+    },
+    {
+     "label": "Import-Csv $Csv -Delimiter ';'",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "CSV : choix du séparateur",
+   "type": "single",
+   "text": "En France, Excel enregistre un CSV avec le séparateur :",
+   "explanation": "La virgule est le séparateur décimal en français, Excel utilise donc le point-virgule (virgule aux USA). Il faut s'accorder sur le séparateur avant d'écrire le script.",
+   "choices": [
+    {
+     "label": "Tabulation",
+     "correct": false
+    },
+    {
+     "label": "Barre verticale",
+     "correct": false
+    },
+    {
+     "label": "Point-virgule",
+     "correct": true
+    },
+    {
+     "label": "Virgule",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Création relançable",
+   "type": "single",
+   "text": "Quel extrait crée le dossier seulement s'il manque ?",
+   "explanation": "Il faut nier le test avec -not (Test-Path ...), parenthèses comprises : sans elles, PowerShell lève une erreur de syntaxe. Sans -not, le dossier serait créé quand il existe déjà.",
+   "choices": [
+    {
+     "label": "New-Item -ItemType File $d",
+     "correct": false
+    },
+    {
+     "label": "if (Test-Path $d) { New-Item -ItemType Directory $d }",
+     "correct": false
+    },
+    {
+     "label": "if (-not Test-Path $d) { New-Item -ItemType Directory $d }",
+     "correct": false
+    },
+    {
+     "label": "if (-not (Test-Path $d)) { New-Item -ItemType Directory $d }",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Out-Null",
+   "type": "single",
+   "text": "Pourquoi écrire New-Item ... | Out-Null dans une fonction ?",
+   "explanation": "Une fonction renvoie tout ce qu'elle émet, pas seulement return. Out-Null écarte la sortie normale, pas les erreurs.",
+   "choices": [
+    {
+     "label": "Pour supprimer les erreurs",
+     "correct": false
+    },
+    {
+     "label": "Sa sortie s'ajouterait à la valeur renvoyée",
+     "correct": true
+    },
+    {
+     "label": "Pour créer le dossier en silence sans droits",
+     "correct": false
+    },
+    {
+     "label": "Pour activer -WhatIf",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "New-ADUser : paramètres",
+   "type": "multi",
+   "text": "Quels paramètres de New-ADUser placent le compte dans une OU, forcent le changement de mot de passe à la 1re connexion et l'activent ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "-Path reçoit l'OU, -ChangePasswordAtLogon impose le changement et -Enabled $true active le compte (sans lui il reste désactivé). -Members n'existe pas sur New-ADUser : il appartient à Add-ADGroupMember.",
+   "choices": [
+    {
+     "label": "-Members",
+     "correct": false
+    },
+    {
+     "label": "-Path",
+     "correct": true
+    },
+    {
+     "label": "-ChangePasswordAtLogon",
+     "correct": true
+    },
+    {
+     "label": "-Enabled $true",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Add-ADGroupMember",
+   "type": "single",
+   "text": "Quelle ligne est erronée ?\n```powershell\nforeach ($u in $liste) {\n  Add-ADGroupMember -Identity $u.Login -Members \"GG_$($u.Service)\"\n}\n```",
+   "explanation": "-Identity est le groupe, -Members les membres à ajouter. Ici on ajouterait le groupe comme membre de l'utilisateur.",
+   "choices": [
+    {
+     "label": "Les guillemets autour de GG_",
+     "correct": false
+    },
+    {
+     "label": "Le 2e argument : Identity et Members sont inversés",
+     "correct": true
+    },
+    {
+     "label": "foreach : incompatible avec Import-Csv",
+     "correct": false
+    },
+    {
+     "label": "L'absence de Import-Module",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Get-Date : format",
+   "type": "single",
+   "text": "Quel format donne 2026-06-15 10:42 ?",
+   "explanation": "MM = mois, mm = minutes, HH = heures sur 24 h, hh = 12 h. Piège : inverser MM et mm.",
+   "choices": [
+    {
+     "label": "yyyy-mm-dd HH:MM",
+     "correct": false
+    },
+    {
+     "label": "yyyy-MM-dd HH:mm",
+     "correct": true
+    },
+    {
+     "label": "YYYY-MM-DD hh:mm",
+     "correct": false
+    },
+    {
+     "label": "yyyy-MM-dd hh:MM",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Add-Content",
+   "type": "single",
+   "text": "Quelle cmdlet ajoute une ligne à la fin du journal sans l'écraser ?",
+   "explanation": "Add-Content ajoute en fin de fichier ; Set-Content remplace tout le contenu.",
+   "choices": [
+    {
+     "label": "Out-Null",
+     "correct": false
+    },
+    {
+     "label": "Add-Content",
+     "correct": true
+    },
+    {
+     "label": "Set-Content",
+     "correct": false
+    },
+    {
+     "label": "New-Item -Value",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Journalisation",
+   "type": "multi",
+   "text": "Que doit contenir (ou non) le journal d'un script de création de comptes ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Un journal est daté, classé (OK, INFO, ERREUR) et conservé. Il ne contient jamais de secret.",
+   "choices": [
+    {
+     "label": "Les erreurs et les comptes ignorés",
+     "correct": true
+    },
+    {
+     "label": "Rien : il est réécrit à chaque exécution",
+     "correct": false
+    },
+    {
+     "label": "Date et niveau sur chaque ligne",
+     "correct": true
+    },
+    {
+     "label": "Le mot de passe temporaire",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "try / catch : portée",
+   "type": "single",
+   "text": "Le script doit continuer après une ligne CSV en erreur. Quelle structure ?",
+   "explanation": "try/catch dans la boucle capture l'erreur par ligne. Autour de la boucle, la 1re erreur arrête tout.",
+   "choices": [
+    {
+     "label": "foreach { ... } puis un seul catch",
+     "correct": false
+    },
+    {
+     "label": "catch { ... } try { ... }",
+     "correct": false
+    },
+    {
+     "label": "try { foreach { ... } } catch { ... }",
+     "correct": false
+    },
+    {
+     "label": "foreach { try { ... } catch { ... } }",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "try / catch : erreur non terminante",
+   "type": "single",
+   "text": "catch ne s'exécute pas alors que la cmdlet échoue. Cause probable ?",
+   "explanation": "Par défaut les cmdlets continuent après erreur sans lever d'exception. -ErrorAction Stop ou $ErrorActionPreference = 'Stop' la rend capturable.",
+   "choices": [
+    {
+     "label": "Le script n'est pas en .psm1",
+     "correct": false
+    },
+    {
+     "label": "Erreur non terminante : -ErrorAction Stop manquant",
+     "correct": true
+    },
+    {
+     "label": "catch exige finally",
+     "correct": false
+    },
+    {
+     "label": "-WhatIf est actif",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "-WhatIf",
+   "type": "multi",
+   "text": "Que fait -WhatIf ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "-WhatIf est un simulateur (dry-run), pas un rollback. Les cmdlets AD qui modifient l'annuaire l'acceptent.",
+   "choices": [
+    {
+     "label": "Annule les actions déjà faites",
+     "correct": false
+    },
+    {
+     "label": "Affiche l'action prévue sans l'exécuter",
+     "correct": true
+    },
+    {
+     "label": "Chiffre le journal",
+     "correct": false
+    },
+    {
+     "label": "Existe sur New-ADUser et Add-ADGroupMember",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Code de sortie",
+   "type": "single",
+   "text": "Comment lire le code d'un script terminé par exit 1 ?",
+   "explanation": "exit N fixe le code, lu dans $LASTEXITCODE. 0 = succès. $# est du Bash (nombre d'arguments).",
+   "choices": [
+    {
+     "label": "$PSVersionTable",
+     "correct": false
+    },
+    {
+     "label": "$#",
+     "correct": false
+    },
+    {
+     "label": "$LASTEXITCODE",
+     "correct": true
+    },
+    {
+     "label": "$Error.Count",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Fichier de configuration",
+   "type": "single",
+   "text": "Pourquoi sortir chemins et seuils des scripts vers un fichier de réglages ?",
+   "explanation": "Variables en dur dans un fichier de configuration : script plus générique et réutilisable. Pas de chiffrement ni de gain de vitesse.",
+   "choices": [
+    {
+     "label": "Accélérer l'exécution",
+     "correct": false
+    },
+    {
+     "label": "Chiffrer les valeurs",
+     "correct": false
+    },
+    {
+     "label": "Changer une valeur à un seul endroit",
+     "correct": true
+    },
+    {
+     "label": "PowerShell interdit les valeurs en dur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Export-Csv",
+   "type": "single",
+   "text": "À quoi sert -NoTypeInformation d'Export-Csv sous Windows PowerShell 5.1 ?",
+   "explanation": "Sans lui, Windows PowerShell 5.1 écrit en 1re ligne #TYPE System.Management.Automation.PSCustomObject. Depuis PowerShell 6, c'est le comportement par défaut. Pour ne pas écraser le fichier : -NoClobber ou -Append.",
+   "choices": [
+    {
+     "label": "Supprimer l'en-tête",
+     "correct": false
+    },
+    {
+     "label": "Éviter l'écrasement du fichier",
+     "correct": false
+    },
+    {
+     "label": "Supprimer la ligne #TYPE avant l'en-tête",
+     "correct": true
+    },
+    {
+     "label": "Écrire en binaire",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Comptes inactifs",
+   "type": "single",
+   "text": "Quelle cmdlet liste les comptes sans connexion depuis 90 jours ?",
+   "explanation": "Seul Search-ADAccount offre -AccountInactive (avec -TimeSpan ou -DateTime). Limite : lastLogonTimestamp n'est répliqué qu'avec un retard de 9 à 14 jours.",
+   "choices": [
+    {
+     "label": "Find-ADAccount -Days 90",
+     "correct": false
+    },
+    {
+     "label": "Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00",
+     "correct": true
+    },
+    {
+     "label": "Get-ADUser -Inactive 90",
+     "correct": false
+    },
+    {
+     "label": "Get-LocalUser -LastLogon 90",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Départ d'un collaborateur",
+   "type": "multi",
+   "text": "Que fait-on pour le départ d'un collaborateur ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Le script 11 désactive le compte et le retire des groupes, sans rien supprimer : c'est réversible. Action sensible, donc -WhatIf d'abord.",
+   "choices": [
+    {
+     "label": "Remove-ADUser immédiat",
+     "correct": false
+    },
+    {
+     "label": "Désactiver le compte",
+     "correct": true
+    },
+    {
+     "label": "Le retirer des groupes",
+     "correct": true
+    },
+    {
+     "label": "Tester d'abord avec -WhatIf",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Filtre AD",
+   "type": "single",
+   "text": "Pourquoi valider le login par regex avant Get-ADUser -Filter \"SamAccountName -eq '$login'\" ?",
+   "explanation": "La valeur est insérée en texte dans le filtre : même risque qu'une injection SQL.",
+   "choices": [
+    {
+     "label": "Le login doit faire 3 caractères",
+     "correct": false
+    },
+    {
+     "label": "Une apostrophe injectée casserait le filtre",
+     "correct": true
+    },
+    {
+     "label": "Les majuscules provoquent une erreur",
+     "correct": false
+    },
+    {
+     "label": "-Filter refuse les variables",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Module ActiveDirectory",
+   "type": "single",
+   "text": "Get-ADUser n'est pas reconnu sur un poste Windows 11. Solution ?",
+   "explanation": "Le module vient des outils RSAT (ou d'un contrôleur de domaine). Get-LocalUser ne voit que les comptes locaux.",
+   "choices": [
+    {
+     "label": "Lancer PowerShell en 32 bits",
+     "correct": false
+    },
+    {
+     "label": "Promouvoir le poste en contrôleur de domaine",
+     "correct": false
+    },
+    {
+     "label": "Utiliser Get-LocalUser",
+     "correct": false
+    },
+    {
+     "label": "Installer RSAT puis Import-Module ActiveDirectory",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Pester",
+   "type": "single",
+   "text": "Quel outil teste des fonctions PowerShell avec des blocs Describe, It et Should ?",
+   "explanation": "Pester est le framework de tests PowerShell : un Describe par fonction, un It par cas, Should pour comparer. Il répond au besoin « tests unitaires » du prosit.",
+   "choices": [
+    {
+     "label": "Add-Content",
+     "correct": false
+    },
+    {
+     "label": "Pester",
+     "correct": true
+    },
+    {
+     "label": "ShouldProcess",
+     "correct": false
+    },
+    {
+     "label": "Import-Csv",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Bash : ${var%motif}",
+   "type": "single",
+   "text": "Si pourcent='42%', que vaut utilise ?\n```bash\nutilise=${pourcent%\\%}\n```",
+   "explanation": "${var%motif} retire le motif en fin de chaîne : le % disparaît, ce qui permet une comparaison numérique.",
+   "choices": [
+    {
+     "label": "42%",
+     "correct": false
+    },
+    {
+     "label": "%",
+     "correct": false
+    },
+    {
+     "label": "42",
+     "correct": true
+    },
+    {
+     "label": "0",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Commandes de lecture",
+   "type": "multi",
+   "text": "Quelles commandes lisent l'état sans rien modifier ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "df, free et systemctl --failed sont en lecture seule. apt upgrade installe des paquets.",
+   "choices": [
+    {
+     "label": "systemctl --failed",
+     "correct": true
+    },
+    {
+     "label": "free -m",
+     "correct": true
+    },
+    {
+     "label": "apt upgrade -y",
+     "correct": false
+    },
+    {
+     "label": "df -h",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Variables : Write-Host",
+   "type": "single",
+   "text": "Qu'affiche ce script ?\n```powershell\n$prenom = 'Jean'\n$nom = 'Dupont'\n$login = 'jdupont'\n$service = 'RH'\nWrite-Host \"Compte à créer : $prenom $nom / $login / $service\"\n```",
+   "explanation": "Les guillemets doubles remplacent chaque variable par sa valeur. Avec des guillemets simples, les noms de variables resteraient tels quels.",
+   "choices": [
+    {
+     "label": "Compte à créer : $prenom $nom / $login / $service",
+     "correct": false
+    },
+    {
+     "label": "Compte à créer : Jean / Dupont / jdupont / RH",
+     "correct": false
+    },
+    {
+     "label": "Une erreur, car $nom est réservé",
+     "correct": false
+    },
+    {
+     "label": "Compte à créer : Jean Dupont / jdupont / RH",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "foreach sur Import-Csv",
+   "type": "single",
+   "text": "Un fichier CSV contient une ligne d'en-tête et 3 lignes de données. Combien de fois ce corps de boucle s'exécute-t-il ?\n```powershell\nforeach ($u in Import-Csv .\\utilisateurs.csv) { Write-Host $u.Login }\n```",
+   "explanation": "Import-Csv utilise la première ligne comme noms de colonnes : elle ne produit pas d'objet. La boucle passe donc 3 fois.",
+   "choices": [
+    {
+     "label": "4",
+     "correct": false
+    },
+    {
+     "label": "3",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Dossier personnel : sous-expression",
+   "type": "single",
+   "text": "Avec $u.Login = 'jdupont', quel chemin est correct pour créer D:\\Profils\\jdupont ?",
+   "explanation": "Dans une chaîne, \"$u.Login\" insère l'objet entier suivi du texte « .Login ». Pour une propriété, il faut la sous-expression $().",
+   "choices": [
+    {
+     "label": "\"D:\\Profils\\$u.Login\"",
+     "correct": false
+    },
+    {
+     "label": "'D:\\Profils\\$($u.Login)'",
+     "correct": false
+    },
+    {
+     "label": "\"D:\\Profils\\$($u.Login)\"",
+     "correct": true
+    },
+    {
+     "label": "\"D:\\Profils\\{$u.Login}\"",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Script relançable",
+   "type": "multi",
+   "text": "Quelles lignes ne provoquent pas d'erreur quand le dossier C:\\NeoLink existe déjà ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Test-Path avant New-Item évite l'erreur. Sans test, New-Item échoue si le dossier existe (« already exists »), sauf avec -Force qui renvoie alors le dossier existant. Test-Path n'a pas de -ItemType (c'est -PathType).",
+   "choices": [
+    {
+     "label": "if (-not (Test-Path 'C:\\NeoLink')) { New-Item 'C:\\NeoLink' -ItemType Directory }",
+     "correct": true
+    },
+    {
+     "label": "New-Item 'C:\\NeoLink' -ItemType Directory -Force",
+     "correct": true
+    },
+    {
+     "label": "New-Item 'C:\\NeoLink' -ItemType Directory",
+     "correct": false
+    },
+    {
+     "label": "Test-Path 'C:\\NeoLink' -ItemType Directory",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Doublon de compte",
+   "type": "single",
+   "text": "Comment éviter l'erreur « le compte existe déjà » avant New-ADUser ?",
+   "explanation": "Un test préalable avec Get-ADUser permet de journaliser et de passer au suivant. Le -WhatIf ne vérifie pas l'existence.",
+   "choices": [
+    {
+     "label": "Chercher le login avec Get-ADUser avant de créer",
+     "correct": true
+    },
+    {
+     "label": "Ajouter -WhatIf à New-ADUser",
+     "correct": false
+    },
+    {
+     "label": "Supprimer la colonne Login du CSV",
+     "correct": false
+    },
+    {
+     "label": "Utiliser Write-Host à la place de New-ADUser",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Nom de groupe par service",
+   "type": "single",
+   "text": "Avec $u.Service = 'Commerce', que vaut \"GG_$($u.Service)\" ?",
+   "explanation": "La sous-expression insère la valeur de la propriété après le préfixe GG_.",
+   "choices": [
+    {
+     "label": "GG_Commerce",
+     "correct": true
+    },
+    {
+     "label": "GG_$($u.Service)",
+     "correct": false
+    },
+    {
+     "label": "GG_ Commerce",
+     "correct": false
+    },
+    {
+     "label": "Commerce_GG",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Interpolation",
+   "type": "multi",
+   "text": "Avec $u.Prenom = Jean et $u.Nom = Dupont, quelles expressions donnent « Jean Dupont » ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Une propriété demande la sous-expression $( ) dans des guillemets doubles. \"$u.Prenom\" affiche l'objet entier suivi de .Prenom, et les apostrophes n'interprètent rien. L'opérateur -f formate aussi.",
+   "choices": [
+    {
+     "label": "\"$($u.Prenom) $($u.Nom)\"",
+     "correct": true
+    },
+    {
+     "label": "\"$u.Prenom $u.Nom\"",
+     "correct": false
+    },
+    {
+     "label": "'$($u.Prenom) $($u.Nom)'",
+     "correct": false
+    },
+    {
+     "label": "'{0} {1}' -f $u.Prenom, $u.Nom",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Export-Csv : écrasement",
+   "type": "multi",
+   "text": "Quels paramètres d'Export-Csv évitent d'écraser un rapport existant ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "Par défaut Export-Csv remplace le fichier sans prévenir. -NoClobber refuse d'écraser, -Append ajoute à la suite. -Force écrase même un fichier en lecture seule.",
+   "choices": [
+    {
+     "label": "-Force",
+     "correct": false
+    },
+    {
+     "label": "-NoClobber",
+     "correct": true
+    },
+    {
+     "label": "-NoTypeInformation",
+     "correct": false
+    },
+    {
+     "label": "-Append",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Valeurs fausses",
+   "type": "multi",
+   "text": "Quelles valeurs sont considérées comme fausses dans un if ?",
+   "instruction": "Coche toutes les bonnes réponses.",
+   "explanation": "$null, la chaîne vide, 0 et le tableau vide sont faux. Piège : la chaîne 'false' est non vide, donc vraie.",
+   "choices": [
+    {
+     "label": "$null",
+     "correct": true
+    },
+    {
+     "label": "La chaîne vide",
+     "correct": true
+    },
+    {
+     "label": "La chaîne 'false'",
+     "correct": false
+    },
+    {
+     "label": "Le nombre 0",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Get-ADUser : -Properties",
+   "type": "single",
+   "text": "Comment obtenir LastLogonDate avec Get-ADUser ?",
+   "explanation": "Get-ADUser ne renvoie qu'un jeu de propriétés par défaut. -Properties demande les autres, par exemple LastLogonDate ou Department.",
+   "choices": [
+    {
+     "label": "Get-ADUser -Identity $l -Properties LastLogonDate",
+     "correct": true
+    },
+    {
+     "label": "Get-ADUser -Identity $l -Show LastLogonDate",
+     "correct": false
+    },
+    {
+     "label": "Get-ADUser -Identity $l",
+     "correct": false
+    },
+    {
+     "label": "Get-ADUser -Identity $l -Full",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SID",
+   "type": "single",
+   "text": "Pourquoi les scripts reconnaissent les administrateurs par le SID S-1-5-32-544 et non par le nom ?",
+   "explanation": "Les SID connus sont identiques sur tous les systèmes : S-1-5-32-544 est le groupe Administrateurs intégré, quelle que soit la langue.",
+   "choices": [
+    {
+     "label": "Le nom « Administrateurs » varie selon la langue de Windows",
+     "correct": true
+    },
+    {
+     "label": "Un SID se chiffre alors qu'un nom non",
+     "correct": false
+    },
+    {
+     "label": "Un nom ne peut pas être lu par PowerShell",
+     "correct": false
+    },
+    {
+     "label": "Le SID change à chaque redémarrage",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Script Bash 15 : code de sortie",
+   "type": "single",
+   "text": "./15_etat_serveur.sh se termine avec le code 1. Que cela signifie-t-il ?",
+   "explanation": "Le script renvoie 0 sans alerte, 1 s'il y a au moins une alerte, 2 si les options sont incorrectes. Cela permet à la supervision de réagir.",
+   "choices": [
+    {
+     "label": "Au moins une alerte a été relevée",
+     "correct": true
+    },
+    {
+     "label": "Les options sont incorrectes",
+     "correct": false
+    },
+    {
+     "label": "Tout va bien",
+     "correct": false
+    },
+    {
+     "label": "Le script a été interrompu",
+     "correct": false
+    }
+   ]
+  }
+ ]
+}

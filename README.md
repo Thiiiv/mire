@@ -60,6 +60,10 @@ Banc de performance (dev uniquement) : http://localhost:5173/src/perf/perf-lab.h
 | `WEB_DIST` | `../web/dist` | dossier du front servi par Fastify |
 | `AUTO_SEED` | `1` | remplit une base vide au démarrage |
 
+## Banques de questions
+
+La version en ligne embarque les banques de `banks/` (SI Administration, SI Sécurité) et la banque de culture générale, dans `web/src/api/static-banks.json`. `node scripts/valider-banque.mjs banks/*.json` vérifie leur format.
+
 ## Ajouter une banque de questions
 
 Une banque est un JSON au format `ImportBank` (schéma `ImportBank` dans `shared/src/index.ts`). Importer une banque dont le `slug` existe déjà **la remplace** (transaction).
