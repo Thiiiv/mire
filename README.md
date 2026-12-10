@@ -11,7 +11,9 @@ Monorepo npm workspaces : `shared` (schémas Zod), `server` (Fastify + SQLite + 
 
 ## Jouer en ligne
 
-Une version statique (un seul fichier HTML, banques embarquées, sans serveur) est publiée sur GitHub Pages à chaque push sur `main` (workflow `.github/workflows/pages.yml`). Pour la produire en local : `npm run build:static --workspace web`, puis ouvrir `web/dist-static/index.html`.
+**https://thiiiv.github.io/mire/**
+
+C'est une version statique (un seul fichier HTML, banques embarquées, sans serveur), publiée sur GitHub Pages à chaque push sur `main` (workflow `.github/workflows/pages.yml`). Pour la produire en local : `npm run build:static --workspace web`, puis ouvrir `web/dist-static/index.html`.
 
 ## Démarrage en développement
 
