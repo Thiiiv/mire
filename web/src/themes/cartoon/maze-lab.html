@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr" data-theme="cartoon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banc d'essai labyrinthe cartoon</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#222}canvas{display:block}
+#hud{position:fixed;left:8px;top:8px;color:#fff;font:13px system-ui;background:#000a;padding:6px 8px;border-radius:6px}</style>
+</head>
+<body>
+<div id="hud">Banc d'essai : ?mode=maze (défaut) | ?mode=world · glisser = tourner, ZQSD/WASD = bouger · 1 bon / 2 mauvais (confettis / boing) · T = tension +0,25</div>
+<script type="module">
+import * as THREE from "three";
+import { CARTOON_MAZE as M } from "./maze.ts";
+import { buildCartoonWorld } from "./world.ts";
+import { paintCartoonTarget } from "./paint.ts";
+import { rng } from "./kit.ts";
+import "./theme.css";
+
+const q = new URLSearchParams(location.search), mode = q.get("mode") || "maze", reduced = q.has("reduced");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, .05, 300); camera.rotation.order = "YXZ"; scene.add(camera);
+const tex = (paint, rx, ry = rx) => {
+  const c = document.createElement("canvas"); c.width = c.height = 512; paint(c.getContext("2d"), 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t;
+};
+let world = null, update = () => {};
+const lab = window.lab = { tension: 0 };
+
+function door(state, x, z, ry) {
+  const W = 1.8, H = 2.6, c = document.createElement("canvas"); c.width = 256; c.height = Math.round(256 * H / W);
+  M.paintDoor({ g: c.getContext("2d"), width: c.width, height: c.height, state });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: t, transparent: true }));
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(W + .3, H + .15, .15), new THREE.MeshBasicMaterial({ color: M.doorFrameColor }));
+  const g = new THREE.Group(); frame.position.set(0, H / 2 + .07, -.12); m.position.set(0, H / 2, 0); g.add(frame, m);
+  // Panneau-texte au-dessus
+  const pc = document.createElement("canvas"); pc.width = 1024; pc.height = 320;
+  const lab2 = { closed: "Loi normale", selected: "Loi de Poisson (sélectionnée)", "open-good": "Bonne réponse", "open-bad": "Mauvaise réponse", dim: "Grisée" }[state];
+  paintCartoonTarget({ g: pc.getContext("2d"), width: 1024, height: 320, label: lab2, letter: "A", state: state === "open-good" ? "correct" : state === "open-bad" ? "wrong" : state === "dim" ? "dim" : state === "selected" ? "selected" : "normal" });
+  const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace;
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(3, .94), new THREE.MeshBasicMaterial({ map: pt, transparent: true })); p.position.set(0, H + .55, 0); g.add(p);
+  g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+}
+
+if (mode === "world") {
+  world = buildCartoonWorld({ scene, camera, halfSize: 20, reducedMotion: reduced, quality: "high" });
+  update = (dt, t) => world.update(dt, t);
+  lab.dispose = () => { world.dispose(); return scene.children.length + " enfants de scène restants (caméra comprise)"; };
+  lab.onAnswer = ok => world.onAnswer?.(ok); lab.setTension = v => world.setTension?.(v);
+} else {
+  scene.background = new THREE.Color(M.background); scene.fog = new THREE.Fog(M.fog.color, M.fog.near, M.fog.far);
+  scene.add(new THREE.HemisphereLight(M.ambient.sky, M.ambient.ground, M.ambient.intensity));
+  if (M.playerLight) { const l = new THREE.PointLight(M.playerLight.color, M.playerLight.intensity, M.playerLight.distance); camera.add(l); }
+  const W = 14, D = 14, H = 4;
+  const mk = (geo, map, mat) => new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map }));
+    const floorT = tex(M.paintFloor, 3.5);
+  const ceilT = tex(M.paintCeiling ?? M.paintFloor, 3.5);
+  const fl = mk(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2), floorT); scene.add(fl);
+  const ce = mk(new THREE.PlaneGeometry(W, D).rotateX(Math.PI / 2), ceilT); ce.position.y = H; scene.add(ce);
+  for (const [x, z, ry, w] of [[0, -D / 2, 0, W], [0, D / 2, Math.PI, W], [-W / 2, 0, Math.PI / 2, D], [W / 2, 0, -Math.PI / 2, D]]) {
+    const wm = mk(new THREE.PlaneGeometry(w, H), tex(M.paintWall, w / 3.5, H / 3.5)); wm.position.set(x, H / 2, z); wm.rotation.y = ry; scene.add(wm);
+  }
+  // Les shaders Basic ignorent les lumières : ce banc montre les textures brutes (+ brouillard). Les props utilisent Toon (éclairé).
+  const room = new THREE.Group(); scene.add(room);
+  M.decorateRoom?.(room, rng(+q.get("seed") || 7), { w: W, d: D, h: H });
+  ["closed", "selected", "open-good", "open-bad", "dim"].forEach((s, i) => door(s, -5.5 + i * 2.75, -D / 2 + .1, 0));
+  update = () => {};
+}
+
+let yaw = 0, pitch = 0; const pos = new THREE.Vector3(0, 1.7, mode === "world" ? 9 : 5); const keys = {};
+addEventListener("keydown", e => {
+  keys[e.code] = true;
+  if (e.key === "1") lab.onAnswer?.(true); if (e.key === "2") lab.onAnswer?.(false);
+  if (e.code === "KeyT") { lab.tension = Math.min(1, lab.tension + .25); lab.setTension?.(lab.tension); }
+});
+addEventListener("keyup", e => keys[e.code] = false);
+let drag = false; addEventListener("pointerdown", () => drag = true); addEventListener("pointerup", () => drag = false);
+addEventListener("pointermove", e => { if (!drag) return; yaw -= e.movementX * .004; pitch = Math.max(-1.4, Math.min(1.4, pitch - e.movementY * .004)); });
+lab.look = (y, p, x, z) => { yaw = y; pitch = p; if (x !== undefined) pos.x = x; if (z !== undefined) pos.z = z; };
+const clock = new THREE.Clock();
+(function loop() {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const f = (keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA || keys.KeyQ ? 1 : 0);
+  pos.add(new THREE.Vector3(r, 0, -f).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw).multiplyScalar(6 * dt));
+  camera.position.copy(pos); camera.rotation.set(pitch, yaw, 0);
+  update(dt, t); renderer.render(scene, camera); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

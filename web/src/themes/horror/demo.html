@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr" data-theme="horror">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo CSS — thème Horreur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Creepster&display=swap">
+<link rel="stylesheet" href="./theme.css">
+<style>
+  /* Mise en page minimale qui imite styles/base.css (le thème ne gère que l'apparence). */
+  html, body { margin: 0; min-height: 100%; }
+  .stage { position: relative; height: min(640px, 100dvh); margin: 0 0 24px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #1c2430, #07090b 70%); border-bottom: 1px solid #333; }
+  .stage > h4 { position: absolute; left: 6px; top: 2px; margin: 0; font: 11px monospace; color: #888; z-index: 9; }
+  .screen { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; }
+  .screen .panel { width: min(520px, 100%); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .hud { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  .hud > * { position: absolute; pointer-events: auto; }
+  .hud-question { left: 50%; top: 10px; transform: translateX(-50%); width: min(880px, calc(100% - 20px)); max-height: 38%; overflow: auto; }
+  .hud-question p { margin: 4px 0; }
+  .hud-lives { left: 10px; bottom: 10px; }
+  .hud-progress { left: 10px; right: 10px; bottom: 0; }
+  .hud-stats { position: absolute; right: 10px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .hud-stats .hud-stat { position: static; }
+  .hud-inspect { left: 10px; top: 46%; }
+  .crosshair { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .hud-feedback { left: 50%; top: 52%; transform: translateX(-50%); width: min(720px, calc(100% - 20px)); }
+  .flash { position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .8; }
+  .touch-controls { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .touch-controls > * { position: absolute; pointer-events: auto; display: grid; place-items: center; border-radius: 50%; }
+  .touch-stick { left: 14px; bottom: 56px; width: 96px; height: 96px; }
+  .touch-fire { right: 14px; bottom: 70px; width: 72px; height: 72px; }
+  .touch-validate { right: 100px; bottom: 56px; width: 60px; height: 60px; font-size: 11px; }
+  .touch-look { right: 30px; top: 40%; width: 60px; height: 60px; opacity: .6; }
+</style>
+</head>
+<body>
+
+<section class="stage">
+  <h4>menu</h4>
+  <div class="screen" id="menu">
+    <div class="panel">
+      <h1>MIRE</h1>
+      <p class="tagline">Enquête de nuit au manoir. Réponds juste, ou la nuit t'avalera.</p>
+      <div class="field"><label for="d-bank">Dossier</label>
+        <select class="select" id="d-bank"><option>Complet</option></select></div>
+      <div class="field"><label for="d-n">Nombre de questions</label><input class="input" id="d-n" value="20"></div>
+      <div class="field"><span class="label">Ambiance</span>
+        <div class="segmented" role="group"><button aria-pressed="true">Horreur</button><button aria-pressed="false">Cartoon</button></div></div>
+      <div class="row"><button class="btn btn--primary">Ouvrir le dossier</button><button class="btn btn--ghost">Options</button><button class="btn" disabled>Désactivé</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h4>HUD : question + vies (1 vie restante sur 3) + stats + inspect</h4>
+  <div class="hud">
+    <div class="hud-question">
+      <div class="hud-question__meta">Q 4/20 · Géographie</div>
+      <p class="hud-question__text">La probabilité que H0 soit vraie sachant que l'on a rejeté l'hypothèse nulle au seuil de 5 % sur un échantillon de taille 36 vaut-elle toujours 5 % ?</p>
+      <p class="hud-question__instruction">Une seule réponse possible.</p>
+      <div class="hud-question__table" style="overflow-x:auto"><table><tr><th>x</th><th>P(X=x)</th></tr><tr><td>0</td><td>0,32</td></tr><tr><td>1</td><td>0,68</td></tr></table></div>
+    </div>
+    <div class="hud-inspect">Loi de Poisson, paramètre λ = 3</div>
+    <div class="crosshair"></div>
+    <div class="hud-lives"><span class="life" data-full="true"></span><span class="life" data-full="false"></span><span class="life" data-full="false"></span></div>
+    <div class="hud-stats">
+      <span class="hud-stat" data-kind="score">Preuves 120</span><span class="hud-stat" data-kind="streak">Sang-froid ×3</span><span class="hud-stat" data-kind="remaining">À élucider 16</span>
+    </div>
+    <div class="hud-progress" style="--progress:.2"><div class="hud-progress__fill"></div></div>
+  </div>
+  <div class="touch-controls"><div class="touch-stick"></div><div class="touch-look">VISER</div><div class="touch-validate">VALIDER</div><div class="touch-fire">TIR</div></div>
+</section>
+
+<section class="stage">
+  <h4>HUD : 3 vies pleines + feedback ok</h4>
+  <div class="hud">
+    <div class="hud-lives"><span class="life" data-full="true"></span><span class="life" data-full="true"></span><span class="life" data-full="true"></span></div>
+    <div class="hud-feedback" data-result="ok"><h3>Preuve validée. L'esprit se calme…</h3><p>Réponse : « 0,2109 ». Il s'agit bien d'une loi binomiale B(4 ; 0,25).</p></div>
+    <div class="hud-progress" style="--progress:.55"><div class="hud-progress__fill"></div></div>
+  </div>
+  <div class="flash" data-result="ok"></div>
+</section>
+
+<section class="stage">
+  <h4>feedback ko + flash</h4>
+  <div class="hud">
+    <div class="hud-lives"><span class="life" data-full="true"></span><span class="life" data-full="true"></span><span class="life" data-full="false"></span></div>
+    <div class="hud-feedback" data-result="ko"><h3>Fausse piste… quelque chose se rapproche.</h3><p>Bonne réponse : « Supercalifragilisticexpialidocious_Pneumonoultramicroscopicsilicovolcanoconiosis ». Explication complète du carnet.</p></div>
+  </div>
+  <div class="flash" data-result="ko"></div>
+</section>
+
+<section class="stage">
+  <h4>écran de fin</h4>
+  <div class="screen" id="end">
+    <div class="panel">
+      <h1>Santé mentale épuisée</h1>
+      <p>Le manoir t'a gardé. Score : 120 preuves.</p>
+      <h2>À revoir</h2>
+      <ul><li>La probabilité que H0 soit vraie sachant le rejet…</li><li>Loi de Poisson</li></ul>
+      <div class="row"><button class="btn btn--primary">Retourner enquêter</button><button class="btn btn--ghost">Quitter les lieux</button></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

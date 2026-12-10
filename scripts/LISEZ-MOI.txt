@@ -1,0 +1,45 @@
+MIRE : quiz de révision en jeu 3D
+========================================
+
+LANCER LE JEU
+  Double-clique sur Mire.html. Il s'ouvre dans ton navigateur.
+  Rien à installer, aucun serveur, aucune connexion Internet requise :
+  les polices du jeu sont embarquées dans le fichier.
+
+NAVIGATEUR
+  Chrome ou Edge (recommandés). Firefox et Safari devraient marcher mais
+  n'ont pas été testés. Ordinateur avec clavier et souris obligatoires.
+
+CHOISIR SA PARTIE (menu)
+  - Ambiance : Horreur (manoir hanté) ou Cartoon pastel.
+  - Mode de jeu :
+      Arène           Les réponses flottent devant toi : tire sur la bonne.
+      Labyrinthe      Pas d'arme. Marche dans la porte que tu crois bonne.
+                      Une mauvaise porte mène à un cul-de-sac : tu perds
+                      une vie, tu fais demi-tour et tu essaies une autre
+                      porte. Questions à plusieurs réponses : retiens-les
+                      une par une (entre dans chaque porte), puis passe la
+                      porte « Prochaine question ».
+      Contre-la-montre Comme l'Arène, avec un temps limité par question.
+  - Banque, sujet, nombre de questions, vies et volume.
+  Clique sur le bouton principal (Jouer) : le curseur de la souris est capturé.
+
+CONTRÔLES
+  Z Q S D (ou W A S D) / flèches   se déplacer
+  Souris                           viser
+  Clic gauche                      tirer (Arène et Contre-la-montre)
+  Maj                              courir
+  Espace                           sauter (et passer à la question suivante)
+  E                                valider une réponse à choix multiples
+  R                                relancer la question
+  Échap                            pause
+
+SI LE TIR NE RÉPOND PAS
+  La souris doit être capturée par le jeu : clique dans la fenêtre du jeu,
+  ou utilise « Reprendre » après la pause.
+
+QUESTIONS
+  150 questions de culture générale (géographie, histoire, sciences, arts,
+  sport, cinéma, mythologie, etc.), à choix simple ou multiple.
+
+  Les bonnes réponses sont dans le fichier : ce n'est pas un test équitable.

@@ -1,0 +1,430 @@
+/*
+ * Peau neutre du moteur (contrat d'habillage : docs/ARCHITECTURE.md §5).
+ * Tout est piloté par des variables CSS ; chaque thème les redéfinit sous html[data-theme="<id>"] et peut restyler
+ * n'importe quelle classe. Ici : lisible (contraste >= 4,5:1), focus visible, aucun défilement horizontal.
+ */
+
+:root {
+  --c-bg: #12151c;
+  --c-surface: #1c212b;
+  --c-surface-2: #262d3a;
+  --c-ink: #f1f3f7;
+  --c-ink-dim: #aab2c0;
+  --c-accent: #f2b134;
+  --c-accent-ink: #1a1304;
+  --c-ok: #3fb67a;
+  --c-ko: #e5534b;
+  --c-warn: #e0a526;
+  --c-border: #4a5468;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+  --border-w: 1px;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+  --focus-ring: 0 0 0 2px var(--c-bg), 0 0 0 5px var(--c-accent);
+  /* Marges de sécurité (encoche, barre d'accueil) : toujours >= 8 px. */
+  --sat: max(8px, env(safe-area-inset-top));
+  --sar: max(8px, env(safe-area-inset-right));
+  --sab: max(8px, env(safe-area-inset-bottom));
+  --sal: max(8px, env(safe-area-inset-left));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* repli */
+  overflow: clip;   /* aucune barre de défilement de la page, horizontale ou verticale */
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+[hidden] { display: none !important; }
+
+#app {
+  position: fixed;
+  inset: 0;
+  height: 100vh;  /* repli */
+  height: 100dvh; /* barre d'adresse mobile : suit la hauteur réellement visible */
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- Accessibilité ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Écrans (#menu #pause #end) ---------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto; /* un écran plus haut que la fenêtre défile en interne */
+  overscroll-behavior: contain;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  background: color-mix(in srgb, var(--c-bg) 72%, transparent);
+  user-select: text;
+}
+
+.panel {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.screen__panel {
+  margin: auto; /* centre sans piéger le haut quand le contenu déborde */
+  width: min(100%, 480px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.screen__title {
+  margin: 0;
+  text-wrap: balance; /* évite un « ! » orphelin sur sa propre ligne */
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.screen__tagline, .screen__help { margin: 0; color: var(--c-ink-dim); font-size: 0.9rem; }
+.help-touch { display: none; }
+.is-touch .help-touch { display: block; }
+.is-touch .help-desktop { display: none; }
+
+.screen__status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--c-surface-2);
+  border: var(--border-w) solid var(--c-border);
+}
+.screen__status[data-kind="error"] { border-color: var(--c-ko); }
+.screen__status-text { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Boutons & champs ---------- */
+
+.btn {
+  min-height: 44px; /* cible tactile */
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--c-ink);
+  background: var(--c-surface-2);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:hover:not(:disabled) { border-color: var(--c-accent); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn--primary { background: var(--c-accent); color: var(--c-accent-ink); border-color: var(--c-accent); }
+.btn--ghost { background: transparent; }
+
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field__label { font-size: 0.85rem; color: var(--c-ink-dim); }
+
+.select, .input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px; /* >= 16 px : évite le zoom automatique d'iOS */
+  color: var(--c-ink);
+  background: var(--c-surface-2);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--c-surface-2); border: var(--border-w) solid var(--c-border); border-radius: var(--radius); }
+.segmented__item { min-height: 44px; padding: 8px 10px; font: inherit; font-weight: 700; color: var(--c-ink); background: transparent; border: 0; border-radius: calc(var(--radius) - 2px); cursor: pointer; overflow-wrap: anywhere; }
+/* Modes de jeu : libellés longs (« Contre-la-montre ») → pile verticale sur petits écrans, jamais de mot coupé. */
+@media (max-width: 460px) { .segmented--stack { grid-auto-flow: row; grid-auto-columns: auto; } }
+.field--inline { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.field--inline .field__label { flex: 1 0 100%; }
+.field--inline .input { flex: 1 1 0; min-width: 0; padding: 0; accent-color: var(--c-accent); }
+.field__value { flex: none; min-width: 3.5em; text-align: right; color: var(--c-ink-dim); font-variant-numeric: tabular-nums; }
+.segmented__item[aria-checked="true"] { background: var(--c-accent); color: var(--c-accent-ink); }
+
+/* ---------- Fin de partie ---------- */
+
+.end__score { margin: 0; font-size: 1.6rem; font-weight: 700; color: var(--c-accent); }
+.end__info { margin: 0; color: var(--c-ink-dim); }
+.end__review { max-height: 32dvh; overflow-y: auto; overscroll-behavior: contain; }
+.end__review-title { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+.end__review-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; font-size: 0.9rem; }
+#end[data-result="win"] .end__score { color: var(--c-ok); }
+#end[data-result="lose"] .end__score { color: var(--c-ko); }
+
+/* ---------- HUD ---------- */
+
+/* Petits boutons du HUD (replier la question, pause) : volontairement PAS .btn, car un thème peut donner width:100% aux .btn. */
+.hud-btn { flex: none; width: auto; min-height: 32px; min-width: 32px; padding: 0 10px; font: inherit; font-weight: 700; color: var(--c-ink); background: var(--c-surface-2); border: var(--border-w) solid var(--c-border); border-radius: var(--radius); cursor: pointer; touch-action: manipulation; }
+
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  pointer-events: none; /* seuls les éléments interactifs réactivent les événements */
+}
+
+.hud-question {
+  align-self: center;
+  width: min(900px, 100%);
+  max-height: 30dvh; /* borne dure : la question ne mange jamais l'écran */
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--c-surface) 92%, transparent);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  user-select: text;
+}
+.hud-question__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 0 12px; }
+/* Puces thème / « Question n/N » / type : flex + gap + séparateurs réels. `!important` volontaire : le moteur garantit
+   l'espacement quel que soit le thème (un thème avait réduit le conteneur à un bloc, d'où « GRAPHESQUESTION 1/20QCM »). */
+.hud-question__meta { display: flex !important; flex-wrap: wrap !important; align-items: center; gap: 4px 8px !important; font-size: 0.8rem; color: var(--c-ink-dim); min-width: 0; }
+.hud-question__meta > * { flex: 0 1 auto; min-width: 0; margin-inline: 0; }
+.hud-question__sep { flex: none !important; padding: 0 !important; margin-inline: 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--c-ink-dim); font-weight: 700; opacity: 0.8; }
+.hud-question__topic { color: var(--c-accent); font-weight: 700; overflow-wrap: anywhere; }
+.is-touch .hud-question__toggle { min-height: 44px; min-width: 44px; }
+.hud-question__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px 10px; }
+.hud-question.is-collapsed .hud-question__body { display: none; }
+.hud-question__text { margin: 0; font-size: clamp(0.95rem, 2.4vw + 0.4rem, 1.3rem); line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hud-question__code { margin: 0.3em 0; padding: 0.35em 0.6em; font: 0.8em/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; background: color-mix(in srgb, currentColor 10%, transparent); border-left: 4px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 6px; }
+.hud-code { padding: 0.05em 0.35em; font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: color-mix(in srgb, currentColor 12%, transparent); border-radius: 4px; overflow-wrap: anywhere; }
+.hud-question__instruction { margin: 6px 0 0; color: var(--c-warn); font-size: 0.9rem; overflow-wrap: anywhere; }
+.hud-question__table { margin-top: 8px; max-width: 100%; overflow-x: auto; } /* le tableau défile, pas la page */
+.hud-question__table table { border-collapse: collapse; font-size: 0.9rem; }
+.hud-question__table th, .hud-question__table td { border: var(--border-w) solid var(--c-border); padding: 3px 10px; text-align: center; white-space: nowrap; }
+.hud-question__table th { background: var(--c-surface-2); }
+.hud-question__raw { margin: 0; font-size: 0.85rem; white-space: pre; }
+
+/* Dock du bas : « inspect » PUIS barre vies/progression, en flux normal (aucun chevauchement possible). */
+.hud-dock {
+  order: 3;
+  margin-top: auto;
+  align-self: center;
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.hud-bottom {
+  align-self: center;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.hud-lives { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; }
+.life { width: 18px; height: 18px; border-radius: 50%; background: var(--c-ko); border: 2px solid var(--c-ko); }
+.life[data-full="false"] { background: transparent; border-color: var(--c-ink-dim); }
+.hud-lives__count { font-weight: 700; }
+.hud-progress { height: 8px; border-radius: 99px; background: var(--c-surface-2); border: var(--border-w) solid var(--c-border); overflow: hidden; }
+.hud-progress__fill { height: 100%; width: calc(var(--progress, 0) * 100%); background: var(--c-accent); transition: width 300ms ease-out; }
+.hud-stats { display: flex; justify-content: space-between; gap: 8px; }
+.hud-stat { display: flex; flex-direction: column; align-items: center; min-width: 0; text-shadow: 0 1px 3px #000; }
+.hud-stat__label { font-size: 0.7rem; color: var(--c-ink-dim); text-transform: uppercase; letter-spacing: 0.04em; }
+.hud-stat__value { font-size: 1.15rem; font-weight: 700; }
+.hud-pause { display: none; pointer-events: auto; min-width: 44px; min-height: 44px; }
+.is-touch .hud-pause { display: inline-block; }
+
+.hud-feedback, .hud-error, .hud-inspect {
+  position: absolute;
+  /* Centrage par marges auto (et non par transform) : un thème peut poser son propre transform (inclinaison) sans décaler le panneau. */
+  left: var(--sal);
+  right: var(--sar);
+  margin-inline: auto;
+  width: min(680px, calc(100% - var(--sal) - var(--sar)));
+  background: color-mix(in srgb, var(--c-surface) 94%, transparent);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.hud-inspect { width: 100%; max-height: 20dvh; padding: 8px 12px; display: flex; gap: 10px; pointer-events: auto; user-select: text; }
+.hud-inspect__letter { flex: none; font-weight: 700; color: var(--c-accent); }
+.hud-inspect__text { white-space: pre-wrap; }
+
+.hud-feedback { bottom: calc(var(--sab) + 130px); max-height: 42dvh; padding: 12px 14px; border-left-width: 6px; pointer-events: auto; user-select: text; }
+.hud-feedback[data-result="ok"] { border-left-color: var(--c-ok); }
+.hud-feedback[data-result="ko"] { border-left-color: var(--c-ko); }
+.hud-feedback__title { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.hud-feedback[data-result="ok"] .hud-feedback__title { color: var(--c-ok); }
+.hud-feedback[data-result="ko"] .hud-feedback__title { color: var(--c-ko); }
+.hud-feedback__detail { margin: 2px 0 0; color: var(--c-ink-dim); }
+.hud-feedback__answers { margin: 8px 0 0; padding-left: 1.2em; }
+.hud-feedback__answers li { margin: 2px 0; }
+.hud-feedback__explanation { margin: 8px 0 0; color: var(--c-ink-dim); white-space: pre-wrap; font-size: 0.9rem; }
+.hud-feedback__next { position: sticky; bottom: 0; display: block; margin: 10px 0 0 auto; }
+
+.hud-error { top: 0; bottom: 0; height: fit-content; margin-block: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; border-color: var(--c-ko); pointer-events: auto; }
+.hud-error__text { margin: 0; }
+
+.hud-toast { position: absolute; left: var(--sal); right: var(--sar); margin-inline: auto; width: fit-content; top: 58%; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: var(--radius); background: var(--c-surface-2); border: var(--border-w) solid var(--c-border); transition: opacity 200ms; text-align: center; }
+
+.hud-help { position: absolute; right: var(--sar); bottom: var(--sab); margin: 0; max-width: 28%; text-align: right; font-size: 0.8rem; color: var(--c-ink-dim); text-shadow: 0 1px 3px #000; }
+.hud-help:empty { display: none; }
+
+.crosshair { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); transition: transform 100ms; }
+.crosshair::before, .crosshair::after { content: ""; position: absolute; background: var(--c-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.7); }
+.crosshair::before { left: 10px; top: 0; width: 2px; height: 22px; }
+.crosshair::after { top: 10px; left: 0; height: 2px; width: 22px; }
+.hud.is-unarmed .crosshair { display: none !important; } /* modes sans arme : aucun réticule */
+.crosshair[data-hit="true"] { transform: translate(-50%, -50%) scale(1.5); }
+
+.flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.flash[data-result] { animation: flash 450ms ease-out; }
+.flash[data-result="ok"] { background: var(--c-ok); }
+.flash[data-result="ko"] { background: var(--c-ko); }
+@keyframes flash { from { opacity: 0.35; } to { opacity: 0; } }
+
+/* ---------- Minuteur (Contre-la-montre) et fondu (Labyrinthe) ---------- */
+
+.hud-timer { position: relative; flex: none; height: 18px; margin: 4px 8px 8px; border-radius: 99px; background: var(--c-surface-2); border: var(--border-w) solid var(--c-border); overflow: hidden; }
+.hud-timer__fill { height: 100%; width: calc(var(--timer, 1) * 100%); background: var(--c-ok); transition: width 120ms linear; }
+.hud-timer[data-urgent="true"] .hud-timer__fill { background: var(--c-ko); }
+.hud-timer__label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; line-height: 1; color: var(--c-ink); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.hud-fade { inset: 0; z-index: 5; background: #000; pointer-events: none; opacity: 0; }
+
+/* ---------- Contrôles tactiles ---------- */
+
+.touch-controls { position: absolute; inset: 0; z-index: 20; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+.touch-look { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; pointer-events: auto; touch-action: none; }
+.touch-stick { position: absolute; left: var(--sal); bottom: var(--sab); width: 128px; height: 128px; border-radius: 50%; border: 2px solid var(--c-border); background: color-mix(in srgb, var(--c-surface) 60%, transparent); pointer-events: auto; touch-action: none; }
+.touch-stick__knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--c-accent); opacity: 0.9; pointer-events: none; }
+.touch-fire, .touch-validate { position: absolute; pointer-events: auto; touch-action: none; font: inherit; font-weight: 700; color: var(--c-accent-ink); background: var(--c-accent); border: 2px solid var(--c-ink); }
+.touch-fire { right: var(--sar); bottom: var(--sab); width: 92px; height: 92px; border-radius: 50%; }
+.touch-validate { right: var(--sar); bottom: calc(var(--sab) + 108px); min-height: 48px; padding: 0 18px; border-radius: var(--radius); }
+.touch-fire:active, .touch-validate:active { filter: brightness(0.85); }
+
+/* Tactile : le feedback remonte au-dessus du joystick / bouton TIR ; l'inspect reste dans le dock (sans capter les doigts). */
+.is-touch .hud-feedback { bottom: calc(var(--sab) + 148px); }
+.is-touch .hud-inspect { pointer-events: none; }
+/* Tablette tactile : le dock laisse la place au joystick (gauche) et au bouton TIR (droite). */
+.is-touch .hud-dock { width: min(680px, calc(100% - 300px)); }
+.is-touch .hud-help { display: none; }
+
+/* ---------- Responsive ---------- */
+
+/* Petit écran / portrait : le HUD du bas devient une barre compacte sous la question. */
+@media (max-width: 640px), (max-height: 500px) {
+  .hud-dock, .is-touch .hud-dock { order: 2; margin-top: 6px; width: 100%; flex-direction: column-reverse; gap: 6px; }
+  .hud-bottom { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 8px; border-radius: var(--radius); background: color-mix(in srgb, var(--c-surface) 80%, transparent); }
+  .hud-lives { order: 1; justify-content: flex-start; }
+  .life { width: 14px; height: 14px; }
+  .hud-stats { order: 2; flex: 1; justify-content: flex-start; gap: 12px; }
+  .hud-stat { flex-direction: row; gap: 4px; align-items: baseline; }
+  .hud-stat__value { font-size: 1rem; }
+  .hud-pause { order: 3; margin-left: auto; pointer-events: auto; }
+  .hud-progress { order: 9; flex: 1 1 100%; height: 4px; }
+  .hud-help { display: none; }
+  .hud-inspect { max-height: 16dvh; }
+  .hud-feedback { bottom: var(--sab); max-height: 40dvh; }
+  .screen__panel { padding: 16px; }
+}
+
+/* Paysage téléphone (844x390…) : HUD sur les bords, la zone centrale reste libre. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud-question { align-self: flex-start; width: min(58%, 620px); max-height: 40dvh; }
+  .hud-dock, .is-touch .hud-dock { align-self: flex-start; width: min(58%, 620px); }
+  .hud-bottom { width: 100%; }
+  /* Paysage téléphone : l'inspect passe en haut à droite (colonne libre), toujours hors de la question et du dock. */
+  .hud-inspect { position: absolute !important; left: auto; margin-inline: 0; top: var(--sat); bottom: auto; width: min(34%, 360px); max-height: 38dvh; }
+  .hud-feedback { width: min(46%, 480px); bottom: var(--sab); max-height: calc(56dvh - 2 * var(--sab)); }
+  .is-touch .hud-feedback { bottom: var(--sab); }
+  .hud-toast { top: 70%; }
+  .screen__panel { padding: 14px; gap: 10px; }
+  .end__review { max-height: 22dvh; }
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* Pas de flash plein écran : un cadre statique indique le résultat (retiré par le JS après 500 ms). */
+  .flash[data-result] { opacity: 1; background: transparent !important; box-shadow: inset 0 0 0 8px var(--c-ok); }
+  .flash[data-result="ko"] { box-shadow: inset 0 0 0 8px var(--c-ko); }
+}
+
+/* ---------- Garde-fou de mise en page ---------- */
+/* Le positionnement des calques du HUD appartient au moteur : un thème peut tout restyler SAUF les sortir du flux/écran
+   (un `position: relative` sur .hud-feedback le faisait chevaucher la question). Le centrage utilise des marges, pas de transform. */
+.hud-feedback, .hud-error, .hud-toast, .hud-help, .crosshair, .flash, .hud-fade,
+.touch-controls, .touch-look, .touch-stick, .touch-fire, .touch-validate { position: absolute !important; }
+/* « inspect » est EN FLUX dans .hud-dock (jamais absolu hors paysage téléphone) : un thème ne peut pas le sortir du dock. */
+.hud-inspect { position: relative !important; }
+@media (max-height: 500px) and (orientation: landscape) { .hud-inspect { position: absolute !important; } }
+
+/* ---------- Menu compact : le bouton principal reste TOUJOURS visible ---------- */
+/* Le panneau ne dépasse jamais la fenêtre : seul le corps (.menu__body) défile, l'en-tête et le pied (bouton) restent fixes. */
+.screen { padding-block: calc(var(--sat) + 14px) calc(var(--sab) + 14px); }
+html body .screen__panel { max-height: 100%; box-sizing: border-box; }
+html body .screen__panel.menu-panel { width: min(100%, 480px); max-width: 100%; gap: 10px; padding: 16px; }
+.menu__head { display: flex; flex-direction: column; gap: 6px; flex: none; }
+/* Logo PNG à fond transparent (non carré) : on borne la hauteur, la largeur suit. */
+.menu__logo { align-self: center; height: clamp(100px, 22vh, 170px); width: auto; object-fit: contain; }
+.menu__logo[hidden] { display: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.menu__body { display: grid; gap: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 2px 2px; margin: -2px -4px -2px -2px; }
+.menu__col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.menu__foot { display: flex; flex-direction: column; gap: 8px; flex: none; padding-bottom: 8px; }
+.menu__foot .btn { width: 100%; }
+html body .menu__head .screen__title { font-size: clamp(1.6rem, 5.5vw, 2.4rem); margin: 0; }
+.menu__body .screen__help { font-size: 0.8rem; }
+.menu__body .field { gap: 4px; }
+@media (min-width: 760px) {
+  html body .screen__panel.menu-panel { width: min(100%, 860px); }
+  .menu__body { grid-template-columns: 1fr 1fr; align-items: start; column-gap: 20px; }
+  .menu__body .screen__help { grid-column: 1 / -1; }
+}
+@media (max-height: 640px) {
+  html body .screen__panel.menu-panel { padding: 12px; gap: 8px; }
+  .menu__col { gap: 8px; }
+  .menu__head .screen__tagline { display: none; }
+}
+/* Pause / fin : les boutons restent visibles, la liste « À revoir » défile. */
+.end__review { flex: 1 1 auto; min-height: 0; max-height: none; }
+html body #end .end__review-list { max-height: none; overflow: visible; }

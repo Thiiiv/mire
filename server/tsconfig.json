@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.base.json", "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler", "noEmit": true, "types": ["node"] }, "include": ["src", "tests", "drizzle.config.ts", "tsup.config.ts"] }

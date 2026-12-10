@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr" data-theme="cartoon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Démo CSS — Cartoon pastel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="./theme.css">
+<style>
+  /* Stand-in minimal de styles/base.css : uniquement la mise en page (le visuel vient de theme.css). */
+  html, body { margin: 0; height: 100%; overflow-x: clip; }
+  .stage { position: fixed; inset: 0; background: linear-gradient(180deg, #a99cf0, #9ccdff 45%, #ffe0cc 62%, #9be3b8 63%, #9be3b8); }
+  .screen { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 16px; overflow-y: auto; text-align: center; }
+  .screen.is-on { display: flex; }
+  .screen .panel { width: min(100%, 520px); display: grid; gap: 1rem; text-align: left; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .hud { position: fixed; inset: 0; pointer-events: none; display: none; padding: max(12px, env(safe-area-inset-top)) 12px 12px; }
+  .hud.is-on { display: block; }
+  .hud > * { pointer-events: auto; }
+  .hud-top { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; }
+  .hud-top .hud-question { max-height: 38vh; }
+  .hud-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hud-bar .hud-progress { flex: 1 1 120px; }
+  .hud-bottom { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .hud-inspect-wrap { position: absolute; left: 50%; bottom: 120px; width: min(92vw, 560px); transform: translateX(-50%); }
+  .hud-feedback-wrap { position: absolute; left: 50%; top: 50%; width: min(92vw, 560px); transform: translate(-50%, -50%); }
+  .crosshair { position: fixed; left: 50%; top: 50%; translate: -50% -50%; box-sizing: border-box; pointer-events: none; }
+  .touch-controls { display: none; }
+  .touch-controls.is-on { display: block; }
+  .touch-controls > * { position: fixed; bottom: 18px; }
+  .touch-stick { left: 18px; }
+  .touch-fire { right: 18px; }
+  .touch-validate { right: 128px; }
+  .flash { position: fixed; inset: 0; pointer-events: none; }
+  nav.demo { position: fixed; top: 6px; right: 6px; z-index: 50; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: 60vw; }
+  nav.demo button { font: 600 12px system-ui; padding: 4px 8px; border: 2px solid #2b2d5b; border-radius: 8px; background: #fff; color: #2b2d5b; cursor: pointer; min-height: 32px; }
+  nav.demo button[aria-pressed="true"] { background: #ffd166; }
+  .hud-lives-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"></div>
+
+<nav class="demo" aria-label="Vues de démonstration">
+  <button data-v="menu" aria-pressed="true">Menu</button>
+  <button data-v="pause">Pause</button>
+  <button data-v="hud">HUD</button>
+  <button data-v="hud-long">HUD long</button>
+  <button data-v="ok">Feedback OK</button>
+  <button data-v="ko">Feedback KO</button>
+  <button data-v="end-win">Fin : victoire</button>
+  <button data-v="end-lose">Fin : défaite</button>
+  <button data-v="touch">Tactile</button>
+</nav>
+
+<!-- MENU -->
+<main class="screen is-on" id="menu" data-view="menu">
+  <h1>MIRE</h1>
+  <p class="tagline">Atterris, vise juste et décroche la couronne !</p>
+  <section class="panel">
+    <div class="field"><label for="bank">Banque de questions</label>
+      <select class="select" id="bank"><option>Culture générale (150 questions)</option><option>Géographie</option></select></div>
+    <div class="field"><label for="topic">Sujet</label>
+      <select class="select" id="topic"><option>Tous les sujets</option><option>Loi de Poisson</option></select></div>
+    <div class="field"><span>Nombre de questions</span>
+      <div class="segmented" role="radiogroup">
+        <button type="button" role="radio" aria-checked="false">10</button><button type="button" role="radio" aria-checked="true">20</button><button type="button" role="radio" aria-checked="false">50</button>
+      </div></div>
+    <div class="field"><span>Vies</span>
+      <div class="segmented" role="radiogroup"><button type="button" role="radio" aria-checked="false">3</button><button type="button" role="radio" aria-checked="true">5</button><button type="button" role="radio" aria-checked="false">10</button></div></div>
+    <div class="field"><span>Ambiance</span>
+      <div class="segmented"><button type="button" class="is-active">Cartoon pastel</button><button type="button">Horreur</button></div></div>
+    <div class="row"><button class="btn btn--primary" type="button">C'est parti !</button><button class="btn btn--ghost" type="button">Options</button></div>
+  </section>
+</main>
+
+<!-- PAUSE -->
+<main class="screen" id="pause" data-view="pause">
+  <section class="panel" style="text-align:center">
+    <h2>Pause</h2>
+    <div class="row"><button class="btn btn--primary" type="button">Reprendre</button><button class="btn btn--ghost" type="button">Retour au lobby</button><button class="btn" type="button" disabled>Indisponible</button></div>
+  </section>
+</main>
+
+<!-- HUD -->
+<div class="hud" id="hud" data-view="hud">
+  <div class="hud-top">
+    <div class="hud-bar">
+      <div class="hud-lives" aria-label="Santé"><span class="life" data-full="true"></span><span class="life" data-full="true"></span><span class="life" data-full="true"></span><span class="life" data-full="false"></span><span class="life" data-full="false"></span></div>
+      <div class="hud-stat" data-kind="score"><span>Butin 1 240</span></div>
+      <div class="hud-stat" data-kind="streak"><span>Combo ×3</span></div>
+      <div class="hud-stat" data-kind="remaining"><span>Restantes 12</span></div>
+    </div>
+    <div class="hud-progress" style="--progress:.4"><span class="hud-progress__fill"></span></div>
+    <div class="hud-question">
+      <span class="hud-question__meta">Question 8 / 20 · Géographie</span>
+      <p class="hud-question__text" id="qtext">Quelle est la probabilité P(X = 2) pour une loi binomiale B(4 ; 0,25) ?</p>
+      <p class="hud-question__instruction">Une seule réponse possible.</p>
+      <div class="hud-question__table"><table><thead><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>P(X=k)</td><td>0,316</td><td>0,422</td><td>0,211</td><td>0,047</td><td>0,004</td></tr></tbody></table></div>
+    </div>
+  </div>
+  <div class="hud-inspect-wrap"><div class="hud-inspect">C — P(X = 2) vaut 0,2109 car il s'agit d'une loi binomiale B(4 ; 0,25) avec 2 succès parmi 4 essais.</div></div>
+  <div class="crosshair"></div>
+  <div class="hud-bottom"><span class="hud-toast">Série de 3 !</span></div>
+</div>
+
+<!-- FEEDBACK -->
+<div class="hud" id="fb" data-view="ok">
+  <div class="hud-feedback-wrap"><div class="hud-feedback" id="fbbox" data-result="ok">
+    <h3>Bien joué, champion !</h3>
+    <p>Bonne réponse : « 0,2109 ». Avec B(4 ; 0,25), P(X=2) = C(4,2) × 0,25² × 0,75² = 0,2109.</p>
+    <p><button class="btn btn--primary" type="button">Suivante</button></p>
+  </div></div>
+  <div class="flash" id="flash" data-result="ok"></div>
+</div>
+
+<!-- FIN -->
+<main class="screen" id="end" data-view="end-win">
+  <h1>Victoire ! Couronne dorée !</h1>
+  <section class="panel">
+    <p class="score"><strong>Butin : 1 840 · Meilleur combo : ×7</strong></p>
+    <h2>À revoir</h2>
+    <ul><li>Quelle est la probabilité que H0 soit vraie sachant que l'on a rejeté l'hypothèse nulle au seuil de 5 % ?</li><li>Loi de Poisson</li><li>Supercalifragilisticexpialidocious_Pneumonoultramicroscopicsilicovolcanoconiosis</li></ul>
+    <div class="row"><button class="btn btn--primary" type="button">Rejouer</button><button class="btn btn--ghost" type="button">Retour au lobby</button></div>
+  </section>
+</main>
+
+<!-- TACTILE -->
+<div class="hud" id="touchhud" data-view="touch">
+  <div class="crosshair"></div>
+  <div class="touch-controls is-on"><div class="touch-stick"></div><div class="touch-look"></div><button class="touch-validate" type="button">VALIDER</button><button class="touch-fire" type="button">TIR</button></div>
+</div>
+
+<script>
+  // Navigation de démo : ?v=<vue> ou boutons. Ne reproduit aucune logique du moteur.
+  const views = {
+    menu: ["menu"], pause: ["pause"], hud: ["hud"], "hud-long": ["hud"], ok: ["hud", "fb"], ko: ["hud", "fb"],
+    "end-win": ["end"], "end-lose": ["end"], touch: ["touchhud"],
+  };
+  const all = [...document.querySelectorAll("[data-view]")];
+  function show(v) {
+    all.forEach(el => el.classList.remove("is-on"));
+    (views[v] || []).forEach(id => document.getElementById(id).classList.add("is-on"));
+    document.querySelectorAll("nav.demo button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    const long = "Une question volontairement très longue pour tester le défilement interne : ".repeat(8) + "Supercalifragilisticexpialidocious_Pneumonoultramicroscopicsilicovolcanoconiosis ?";
+    document.getElementById("qtext").textContent = v === "hud-long" ? long : "Quelle est la probabilité P(X = 2) pour une loi binomiale B(4 ; 0,25) ?";
+    const ko = v === "ko", box = document.getElementById("fbbox");
+    box.dataset.result = ko ? "ko" : "ok"; document.getElementById("flash").dataset.result = ko ? "ko" : "ok";
+    box.querySelector("h3").textContent = ko ? "Oups, raté !" : "Bien joué, champion !";
+    box.querySelector("p").textContent = ko ? "Bonne réponse : « 0,2109 ». Avec B(4 ; 0,25), P(X=2) = C(4,2) × 0,25² × 0,75² = 0,2109." : "Bonne réponse : « 0,2109 ». Avec B(4 ; 0,25), P(X=2) = C(4,2) × 0,25² × 0,75² = 0,2109.";
+    document.querySelector(".touch-controls").classList.toggle("is-on", v === "touch");
+    if (v === "touch") document.querySelector(".touch-controls").classList.add("is-on");
+  }
+  document.querySelectorAll("nav.demo button").forEach(b => b.addEventListener("click", () => show(b.dataset.v)));
+  document.querySelectorAll(".segmented > [role=radio]").forEach(b => b.addEventListener("click", () => { b.parentElement.querySelectorAll("[role=radio]").forEach(x => x.setAttribute("aria-checked", String(x === b))); }));
+  show(new URLSearchParams(location.search).get("v") || "menu");
+</script>
+</body>
+</html>

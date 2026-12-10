@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Lab</title>
+<style>
+  body{margin:0;padding:16px;background:#101114;color:#e8e8ea;font:13px/1.4 system-ui,sans-serif}
+  h1{font-size:16px;margin:0 0 8px} h2{font-size:14px;margin:18px 0 6px}
+  button{background:#2a2d36;color:#fff;border:1px solid #444;border-radius:6px;padding:6px 10px;margin:2px;cursor:pointer}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,td{border:1px solid #333;padding:3px 6px;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left} .bad{color:#ff6b6b;font-weight:700} .ok{color:#7ee787}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0} #status{color:#9aa}
+  .scroll{overflow-x:auto}
+</style></head>
+<body>
+<h1>Audio Lab — mesures (OfflineAudioContext) et écoute</h1>
+<div class="row"><button id="run">Mesurer tout (musique 60 s × 4 scénarios + effets)</button><span id="status">prêt</span></div>
+<h2>Musique (rendu hors-ligne 60 s, 44,1 kHz stéréo, chaîne maître complète)</h2>
+<div class="scroll"><table id="music"></table></div>
+<h2>Effets (3 s)</h2>
+<div class="scroll"><table id="sfx"></table></div>
+<h2>Événements horreur isolés (contribution exacte, tension 0,5)</h2>
+<div class="scroll"><table id="events"></table></div>
+<h2>Écoute en direct</h2>
+<div class="row" id="live"></div>
+<script type="module" src="./audio-lab.ts"></script>
+</body></html>

@@ -1,0 +1,269 @@
+import type { BankSummary } from "@mire/shared";
+import type { Theme, ThemeId, ThemeLabels } from "../themes/types";
+import { h } from "./hud";
+import { DEFAULT_MODE, MODE_IDS, MODES, type ModeId } from "./modes";
+
+export interface MenuSettings { bank: string; topic: string | null; count: number; lives: number; mode: ModeId }
+export interface EndSummary { win: boolean; score: number; right: number; asked: number; bestStreak: number; review: string[] }
+
+const COUNTS = [10, 20, 30, 50];
+const ALL = 0; // « toutes » : valeur sentinelle de l'option, résolue en nombre au moment de jouer
+
+let uid = 0;
+function field(label: string, control: HTMLElement): HTMLElement {
+  const id = `f${++uid}`;
+  control.id = id;
+  const wrap = h("div", "field");
+  wrap.append(h("label", "field__label", label, { for: id }), control);
+  return wrap;
+}
+
+const VOLUME_KEY = "mire:volume";
+const DEFAULT_VOLUME = 0.7;
+
+function readVolume(): number {
+  try {
+    const v = Number(localStorage.getItem(VOLUME_KEY));
+    if (localStorage.getItem(VOLUME_KEY) !== null && Number.isFinite(v)) return Math.max(0, Math.min(1, v));
+  } catch { /* stockage bloqué : volume par défaut */ }
+  return DEFAULT_VOLUME;
+}
+
+function readStored(): Partial<MenuSettings> {
+  try { return JSON.parse(localStorage.getItem("mire:settings") ?? "{}") as Partial<MenuSettings>; } catch { return {}; }
+}
+function writeStored(s: MenuSettings) {
+  try { localStorage.setItem("mire:settings", JSON.stringify(s)); } catch { /* stockage indisponible : on s'en passe */ }
+}
+
+/** Menu, pause, fin de partie. Les écrans sont des <section class="screen"> exclusifs (un seul visible à la fois). */
+export class Screens {
+  readonly menuEl = h("section", "screen", undefined, { id: "menu", "aria-labelledby": "menu-title" });
+  readonly pauseEl = h("section", "screen", undefined, { id: "pause", "aria-labelledby": "pause-title" });
+  readonly endEl = h("section", "screen", undefined, { id: "end", "aria-labelledby": "end-title" });
+
+  private logo = h("img", "menu__logo", undefined, { alt: "Mire", hidden: "" });
+  private title = h("h1", "screen__title", undefined, { id: "menu-title" });
+  private tagline = h("p", "screen__tagline");
+  private themeGroup = h("div", "segmented", undefined, { role: "radiogroup", "aria-label": "Ambiance" });
+  private modeGroup = h("div", "segmented segmented--stack", undefined, { role: "radiogroup", "aria-labelledby": "lbl-mode", "aria-describedby": "mode-desc" });
+  private modeDesc = h("p", "screen__help", undefined, { id: "mode-desc" });
+  private modeBtns = new Map<ModeId, HTMLButtonElement>();
+  private mode: ModeId = DEFAULT_MODE;
+  private volumeIn = h("input", "input", undefined, { type: "range", min: "0", max: "100", step: "5", "aria-label": "Volume" });
+  private volumeOut = h("output", "field__value");
+  volume = readVolume();
+  private bankSel = h("select", "select");
+  private topicSel = h("select", "select");
+  private countSel = h("select", "select");
+  private livesIn = h("input", "input", undefined, { type: "number", min: "1", max: "99", inputmode: "numeric" });
+  private status = h("div", "screen__status", undefined, { role: "status", "aria-live": "polite" });
+  private statusText = h("p", "screen__status-text");
+  private retryBtn = h("button", "btn btn--primary", "Réessayer", { type: "button" });
+  readonly playBtn = h("button", "btn btn--primary", "Jouer", { type: "button" });
+  private pauseTitle = h("h2", "screen__title", undefined, { id: "pause-title" });
+  readonly resumeBtn = h("button", "btn btn--primary", "Reprendre", { type: "button" });
+  private pauseMenuBtn = h("button", "btn btn--ghost", "Quitter la partie", { type: "button" });
+  private endTitle = h("h2", "screen__title", undefined, { id: "end-title" });
+  private endScore = h("p", "end__score");
+  private endInfo = h("p", "end__info");
+  private endReview = h("div", "end__review");
+  private replayBtn = h("button", "btn btn--primary", "Rejouer", { type: "button" });
+  private endMenuBtn = h("button", "btn btn--ghost", "Menu", { type: "button" });
+  private banks: BankSummary[] = [];
+  private themeBtns = new Map<ThemeId, HTMLButtonElement>();
+  private stored = readStored();
+
+  onPlay: (s: MenuSettings) => void = () => {};
+  onTheme: (id: ThemeId) => void = () => {};
+  onVolume: (v: number) => void = () => {};
+  onRetryBanks: () => void = () => {};
+  onResume: () => void = () => {};
+  onQuit: () => void = () => {};
+  onReplay: () => void = () => {};
+  onEndMenu: () => void = () => {};
+
+  constructor(host: HTMLElement, themes: Theme[], activeTheme: ThemeId) {
+    for (const t of themes) {
+      const b = h("button", "segmented__item", t.name, { type: "button", role: "radio", "aria-checked": String(t.id === activeTheme), title: t.description });
+      b.addEventListener("click", () => this.onTheme(t.id));
+      this.themeBtns.set(t.id, b);
+      this.themeGroup.append(b);
+    }
+    const storedMode = this.stored.mode;
+    if (storedMode && MODE_IDS.includes(storedMode)) this.mode = storedMode;
+    for (const id of MODE_IDS) {
+      const b = h("button", "segmented__item", MODES[id].name, { type: "button", role: "radio", "aria-checked": String(id === this.mode) });
+      b.addEventListener("click", () => this.setMode(id));
+      this.modeBtns.set(id, b);
+      this.modeGroup.append(b);
+    }
+    this.modeDesc.textContent = MODES[this.mode].description;
+    this.volumeIn.value = String(Math.round(this.volume * 100));
+    this.volumeOut.textContent = `${this.volumeIn.value} %`;
+    this.volumeIn.addEventListener("input", () => {
+      this.volume = Number(this.volumeIn.value) / 100;
+      this.volumeOut.textContent = `${this.volumeIn.value} %`;
+      try { localStorage.setItem(VOLUME_KEY, String(this.volume)); } catch { /* idem */ }
+      this.onVolume(this.volume);
+    });
+    this.bankSel.addEventListener("change", () => { this.fillTopics(); this.fillCounts(); });
+    this.topicSel.addEventListener("change", () => this.fillCounts());
+    this.livesIn.value = String(this.stored.lives ?? 5);
+
+    this.status.append(this.statusText, this.retryBtn);
+    this.status.hidden = true;
+    this.retryBtn.hidden = true;
+    this.retryBtn.addEventListener("click", () => this.onRetryBanks());
+    this.playBtn.disabled = true;
+    this.playBtn.addEventListener("click", () => this.onPlay(this.read()));
+
+    const themeField = h("div", "field");
+    themeField.append(h("span", "field__label", "Ambiance", { id: "lbl-theme" }), this.themeGroup);
+    this.themeGroup.setAttribute("aria-labelledby", "lbl-theme");
+
+    const modeField = h("div", "field");
+    modeField.append(h("span", "field__label", "Mode de jeu", { id: "lbl-mode" }), this.modeGroup, this.modeDesc);
+    const volField = field("Volume", this.volumeIn);
+    volField.append(this.volumeOut);
+    volField.classList.add("field--inline");
+
+    // Trois zones : en-tête fixe, corps (seul à défiler si la fenêtre est basse) et pied fixe avec le bouton principal.
+    const panel = h("div", "panel screen__panel menu-panel");
+    const head = h("div", "menu__head"), body = h("div", "menu__body"), foot = h("div", "menu__foot");
+    const colA = h("div", "menu__col"), colB = h("div", "menu__col");
+    head.append(this.logo, this.title, this.tagline);
+    colA.append(themeField, modeField);
+    colB.append(field("Banque de questions", this.bankSel), field("Sujet", this.topicSel), field("Nombre de questions", this.countSel), field("Vies", this.livesIn), volField);
+    body.append(
+      colA, colB,
+      h("p", "screen__help help-desktop", "Clic pour tirer, ZQSD / WASD / flèches pour bouger, E pour valider, Échap pour la pause."),
+      h("p", "screen__help help-touch", "Joystick à gauche, glisse à droite pour viser, bouton TIR pour tirer."),
+    );
+    foot.append(this.status, this.playBtn);
+    panel.append(head, body, foot);
+    this.menuEl.append(panel);
+
+    this.resumeBtn.addEventListener("click", () => this.onResume());
+    this.pauseMenuBtn.addEventListener("click", () => this.onQuit());
+    const pp = h("div", "panel screen__panel");
+    pp.append(this.pauseTitle, this.resumeBtn, this.pauseMenuBtn);
+    this.pauseEl.append(pp);
+
+    this.replayBtn.addEventListener("click", () => this.onReplay());
+    this.endMenuBtn.addEventListener("click", () => this.onEndMenu());
+    const ep = h("div", "panel screen__panel");
+    ep.append(this.endTitle, this.endScore, this.endInfo, this.endReview, this.replayBtn, this.endMenuBtn);
+    this.endEl.append(ep);
+
+    for (const s of [this.menuEl, this.pauseEl, this.endEl]) { s.hidden = true; host.append(s); }
+  }
+
+  /** Le logo remplace visuellement le titre, qui reste lu par les lecteurs d'écran. */
+  setLogo(src?: string) {
+    this.logo.hidden = !src;
+    if (src) this.logo.src = src;
+    this.title.classList.toggle("sr-only", !!src);
+  }
+
+  setLabels(l: ThemeLabels) {
+    this.title.textContent = l.title;
+    this.tagline.textContent = l.tagline;
+    this.playBtn.textContent = l.play;
+    this.pauseTitle.textContent = l.pause;
+    this.resumeBtn.textContent = l.resume;
+    this.replayBtn.textContent = l.retry;
+    this.endMenuBtn.textContent = l.backToMenu;
+  }
+
+  private setMode(id: ModeId) {
+    this.mode = id;
+    this.modeBtns.forEach((b, k) => b.setAttribute("aria-checked", String(k === id)));
+    this.modeDesc.textContent = MODES[id].description;
+    // Mémorisé dès le choix (pas seulement au clic sur « Jouer »).
+    this.stored = { ...this.stored, mode: id };
+    writeStored(this.stored as MenuSettings);
+  }
+
+  setActiveTheme(id: ThemeId) { this.themeBtns.forEach((b, k) => b.setAttribute("aria-checked", String(k === id))); }
+
+  /** Un seul écran visible : null masque tout. Le focus passe au bouton principal (navigation clavier / lecteur d'écran). */
+  show(which: "menu" | "pause" | "end" | null) {
+    this.menuEl.hidden = which !== "menu";
+    this.pauseEl.hidden = which !== "pause";
+    this.endEl.hidden = which !== "end";
+    const focus = which === "menu" ? (this.playBtn.disabled ? this.bankSel : this.playBtn) : which === "pause" ? this.resumeBtn : which === "end" ? this.replayBtn : null;
+    focus?.focus({ preventScroll: true });
+  }
+
+  /** État de chargement/erreur du menu. Avec `retry`, affiche « Réessayer ». */
+  setStatus(s: { text: string; retry?: boolean } | null) {
+    this.status.hidden = !s;
+    this.statusText.textContent = s?.text ?? "";
+    this.retryBtn.hidden = !s?.retry;
+    this.status.dataset.kind = s?.retry ? "error" : "loading";
+    if (s?.retry) this.retryBtn.focus({ preventScroll: true });
+  }
+
+  setBusy(busy: boolean) { this.playBtn.disabled = busy || this.banks.length === 0; }
+
+  setBanks(banks: BankSummary[]) {
+    this.banks = banks;
+    this.bankSel.replaceChildren(...banks.map(b => h("option", "", `${b.name} (${b.questionCount})`, { value: b.slug })));
+    if (this.stored.bank && banks.some(b => b.slug === this.stored.bank)) this.bankSel.value = this.stored.bank;
+    this.fillTopics();
+    this.fillCounts();
+    this.playBtn.disabled = banks.length === 0;
+    this.setStatus(banks.length ? null : { text: "Aucune banque de questions n'est disponible pour le moment.", retry: true });
+  }
+
+  private currentBank(): BankSummary | undefined { return this.banks.find(b => b.slug === this.bankSel.value); }
+
+  private fillTopics() {
+    const b = this.currentBank();
+    this.topicSel.replaceChildren(h("option", "", "Tous les sujets", { value: "" }), ...(b?.topics ?? []).map(t => h("option", "", `${t.name} (${t.count})`, { value: t.name })));
+    if (this.stored.topic && b?.topics.some(t => t.name === this.stored.topic)) this.topicSel.value = this.stored.topic;
+  }
+
+  private fillCounts() {
+    const b = this.currentBank();
+    const topic = this.topicSel.value;
+    const available = topic ? (b?.topics.find(t => t.name === topic)?.count ?? 0) : (b?.questionCount ?? 0);
+    const opts = COUNTS.filter(c => c < available).map(c => h("option", "", String(c), { value: String(c) }));
+    opts.push(h("option", "", `Toutes (${Math.min(available, 200)})`, { value: String(ALL) }));
+    const prev = this.countSel.value || String(this.stored.count ?? 20);
+    this.countSel.replaceChildren(...opts);
+    this.countSel.value = opts.some(o => o.value === prev) ? prev : (opts.find(o => o.value === "20") ?? opts[opts.length - 1]!).value;
+  }
+
+  private read(): MenuSettings {
+    const b = this.currentBank();
+    const topic = this.topicSel.value || null;
+    const available = topic ? (b?.topics.find(t => t.name === topic)?.count ?? 20) : (b?.questionCount ?? 20);
+    const raw = Number(this.countSel.value);
+    const count = raw === ALL ? Math.min(available, 200) : raw;
+    const lives = Math.max(1, Math.min(99, Math.round(Number(this.livesIn.value) || 5)));
+    this.livesIn.value = String(lives);
+    const s: MenuSettings = { bank: this.bankSel.value, topic, count, lives, mode: this.mode };
+    writeStored({ ...s, count: raw });
+    return s;
+  }
+
+  showPause(label: string) { this.pauseTitle.textContent = label; this.show("pause"); }
+
+  showEnd(l: ThemeLabels, r: EndSummary) {
+    this.endEl.dataset.result = r.win ? "win" : "lose";
+    this.endTitle.textContent = r.win ? l.win : l.lose;
+    this.endScore.textContent = `${l.score} : ${r.score}`;
+    this.endInfo.textContent = `${r.right} bonne${r.right > 1 ? "s" : ""} réponse${r.right > 1 ? "s" : ""} sur ${r.asked} question${r.asked > 1 ? "s" : ""} · meilleure série : ${r.bestStreak}`;
+    this.endReview.replaceChildren();
+    if (r.review.length) {
+      const ul = h("ul", "end__review-list");
+      ul.append(...r.review.map(t => h("li", "", t)));
+      this.endReview.append(h("h3", "end__review-title", "À revoir"), ul);
+    } else {
+      this.endReview.append(h("p", "end__review-title", "Sans-faute !"));
+    }
+    this.show("end");
+  }
+}
