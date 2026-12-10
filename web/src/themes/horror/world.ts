@@ -29,8 +29,8 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   const tex = <T extends THREE.Texture>(t: T): T => (texs.add(t), t);
 
   const prevFog = scene.fog, prevBg = scene.background;
-  const fogColor = new THREE.Color(0x06080b), fogCalm = new THREE.Color(0x06080b), fogBlood = new THREE.Color(0x1d0505);
-  const FOG_BASE = low ? 0.02 : 0.016;
+  const fogColor = new THREE.Color(0x0b0f16), fogCalm = new THREE.Color(0x0b0f16), fogBlood = new THREE.Color(0x1d0505);
+  const FOG_BASE = low ? 0.016 : 0.012;
   const fog = new THREE.FogExp2(fogColor, FOG_BASE);
   scene.fog = fog;
   scene.background = fogColor;
@@ -41,14 +41,14 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   if (!camera.parent) { scene.add(camera); addedCamera = true; }
 
   // ---------- lumières ----------
-  const hemi = new THREE.HemisphereLight(0x5a6e96, 0x241810, low ? 2.4 : 2.1);
+  const hemi = new THREE.HemisphereLight(0x7088b8, 0x4a3626, low ? 5.4 : 5);
   root.add(hemi);
   const torch = new THREE.SpotLight(0xffeccb, 420, 0, 0.44, 0.5, 2);
   torch.position.set(0, 0, 0.1);
   torch.target.position.set(0, 0, -10);
   camera.add(torch, torch.target);
   const TORCH_BASE = 420, HEMI_BASE = hemi.intensity;
-  const hemiSky = new THREE.Color(0x5a6e96), hemiSkyRed = new THREE.Color(0x7a4a5a);
+  const hemiSky = new THREE.Color(0x7088b8), hemiSkyRed = new THREE.Color(0x7a4a5a);
 
   // ---------- matériaux & textures ----------
   const SZ = low ? 256 : 512;

@@ -242,10 +242,10 @@ function decorateRoom(room: THREE.Group, rng: () => number, size: { w: number; d
 }
 
 export const HORROR_MAZE: MazeStyle = {
-  background: 0x040506,
-  fog: { color: 0x060709, near: 1, far: 13 },
-  ambient: { sky: 0x4a5878, ground: 0x1c1410, intensity: 0.5 },
-  playerLight: { color: 0xffe6c0, intensity: 48, distance: 16 },
+  background: 0x080a0e,
+  fog: { color: 0x0a0d12, near: 1, far: 16 },
+  ambient: { sky: 0x6678a4, ground: 0x3c2c22, intensity: 1.7 },
+  playerLight: { color: 0xffe6c0, intensity: 70, distance: 18 },
   paintWall, paintFloor, paintCeiling, paintDoor,
   doorFrameColor: 0x24160c,
   decorateRoom,
