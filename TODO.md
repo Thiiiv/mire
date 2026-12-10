@@ -49,8 +49,9 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 
 ## C. Identité visuelle
 
-- [ ] **P2 [2D]** Logo « Mire » pour chaque thème (aucune image signature aujourd'hui).
-- [ ] **P3 [2D]** Illustration d'affiche / écran-titre par thème.
+- [x] **P2 [2D]** Logo « Mire » : logo mixte, variante Horreur, variante Cartoon, icône simplifiée et favicon (`web/public/brand/`, générés avec Nano Banana). Logo du thème affiché dans le menu. Reste : l'écran de fin n'affiche pas le logo ; le favicon à 32 px distingue mal les deux moitiés.
+- [ ] **P3 [2D]** Illustration d'affiche / écran-titre par thème. (le logo existe, pas encore d'illustration de fond).
+- [x] **P1 [C]** Hébergement : version statique sur GitHub Pages (https://thiiiv.github.io/mire/, workflow `.github/workflows/pages.yml`). Non vérifié : Labyrinthe, Contre-la-montre, tactile sur la version en ligne.
 
 ## D. Assets 3D et décor
 
