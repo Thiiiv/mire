@@ -52,8 +52,8 @@ export function createStage(container: HTMLElement, initial: Theme): Stage {
   const quality = detectQuality();
   const dpr = window.devicePixelRatio || 1;
   const prMax = Math.min(dpr, quality === "low" ? 1.5 : 2);
-  // MSAA coûteux et peu utile à haute densité de pixels (>= 1,75 : les marches d'escalier sont sous le pixel de l'œil).
-  const renderer = new THREE.WebGLRenderer({ antialias: quality === "high" && dpr < 1.75, powerPreference: "high-performance" });
+  // MSAA coûteux et peu utile à haute densité de pixels (ratio réel >= 1,75 : les marches d'escalier sont sous le pixel de l'œil).
+  const renderer = new THREE.WebGLRenderer({ antialias: prMax < 1.75, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
   canvas.className = "stage-canvas";
   container.prepend(canvas);
