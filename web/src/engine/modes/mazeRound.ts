@@ -5,13 +5,15 @@ import { canvasSize } from "../layout";
 import { mergeStatic } from "../../gfx/mergeStatic";
 import { createTarget, paintTargetWith, type Target } from "../targets";
 import {
-  approachPoint, corridorOf, corridorRect, doorContact, DOOR_H, generateRoom, mulberry32, NEXT_LABEL, PLAYER_R, roomBounds, wallOpenings, wallRects,
+  ALCOVE_END_GAP, ALCOVE_PEDESTAL, approachPoint, corridorOf, corridorRect, doorContact, DOOR_H, END_VIEW_DIST, generateRoom, mulberry32, NEXT_LABEL, PLAYER_R, roomBounds, wallOpenings, wallRects,
   type DoorPlacement, type RoomLayout, type WallId,
 } from "./mazeGen";
 import type { PickResult, Round, RoundHost, RoundInit } from "./types";
 
 /** Côté (unités monde) d'une répétition de la texture 512 px des murs/sols. */
 const TILE = 4;
+/** Torche reculée derrière la caméra (qui regarde -z) : à 1 m d'un mur elle n'éblouit plus. */
+const TORCH_BACK = 1.2;
 const CORRIDOR_LEN = { exit: 5, dead: 6, alcove: 3.2 } as const;
 type CorridorKind = keyof typeof CORRIDOR_LEN;
 const OPEN_GOOD = 1.85; // rad : porte vers la salle suivante grande ouverte
@@ -177,7 +179,7 @@ export class MazeRound implements Round {
     const tx = new THREE.CanvasTexture(c);
     tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
     tx.colorSpace = THREE.SRGBColorSpace;
-    tx.anisotropy = this.high ? 4 : 1;
+    tx.anisotropy = this.high ? Math.min(16, this.host.stage.renderer.capabilities.getMaxAnisotropy()) : 1;
     return tx;
   }
 
@@ -306,6 +308,7 @@ export class MazeRound implements Round {
     const pl = this.style.playerLight;
     if (pl) {
       const light = new THREE.PointLight(pl.color, pl.intensity, pl.distance, 2);
+      light.position.z = TORCH_BACK;
       stage.camera.add(light); // la torche suit la tête du joueur
       this.lights.push(light);
     }
@@ -335,12 +338,13 @@ export class MazeRound implements Round {
     const ceil = this.plane(W, L, this.ceilMat);
     ceil.rotation.x = Math.PI / 2;
     ceil.position.set(0, H, -L / 2);
-    const left = this.plane(L, H, this.wallMat);
+    // Murs raccourcis de 0,25 m côté porte : les montants (profondeur 0,5 centrée sur le seuil) les recouvraient en coplanaire.
+    const left = this.plane(L - 0.25, H, this.wallMat);
     left.rotation.y = Math.PI / 2;
-    left.position.set(-W / 2, H / 2, -L / 2);
-    const right = this.plane(L, H, this.wallMat);
+    left.position.set(-W / 2, H / 2, -(L + 0.25) / 2);
+    const right = this.plane(L - 0.25, H, this.wallMat);
     right.rotation.y = -Math.PI / 2;
-    right.position.set(W / 2, H / 2, -L / 2);
+    right.position.set(W / 2, H / 2, -(L + 0.25) / 2);
     g.add(floor, ceil, left, right);
     if (kind === "exit") {
       // Bout du couloir : surface lumineuse (indépendante de l'éclairage) = « la sortie est par là ».
@@ -358,19 +362,19 @@ export class MazeRound implements Round {
       end.position.set(0, H / 2, -L);
       g.add(end);
       if (kind === "alcove") {
-        const pedestal = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), this.edgeMat);
-        pedestal.position.set(0, 0.45, -L + 0.8);
+        const pedestal = new THREE.Mesh(new THREE.BoxGeometry(ALCOVE_PEDESTAL.size, ALCOVE_PEDESTAL.size, ALCOVE_PEDESTAL.size), this.edgeMat);
+        pedestal.position.set(0, ALCOVE_PEDESTAL.size / 2, -L + ALCOVE_PEDESTAL.offset);
         g.add(pedestal);
         if (retained) {
           const mark = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), new THREE.MeshBasicMaterial({ color: 0xffd84a, fog: false }));
-          mark.position.set(0, 1.35, -L + 0.8);
+          mark.position.set(0, 1.35, -L + ALCOVE_PEDESTAL.offset);
           g.add(mark);
         }
       }
     }
     v.group.add(g);
     v.corridor = g;
-    v.corridorRect = corridorRect(this.room, v.pl, L);
+    v.corridorRect = corridorRect(this.room, v.pl, L, PLAYER_R, kind === "exit" ? PLAYER_R : kind === "dead" ? END_VIEW_DIST : ALCOVE_END_GAP);
   }
 
   private disposeCorridor(v: DoorView) {

@@ -21,6 +21,12 @@ export const EDGE = 1.0;
 /** Zone du fond de salle laissée libre de portes latérales (le joueur apparaît là). */
 export const BACK_ZONE = 3.5;
 export const PLAYER_R = 0.45;
+/** Distance caméra / mur du fond d'un cul-de-sac : à 1 m la texture (128 texels/m) est agrandie ×3,9 à 720p (seuil : ≤ 4). */
+export const END_VIEW_DIST = 1.0;
+/** Piédestal de l'alcôve : recul par rapport au fond et côté du cube (partagés par la géométrie et la zone marchable). */
+export const ALCOVE_PEDESTAL = { offset: 0.8, size: 0.9 } as const;
+/** Le cercle du joueur s'arrête contre la face avant du piédestal. */
+export const ALCOVE_END_GAP = ALCOVE_PEDESTAL.offset + ALCOVE_PEDESTAL.size / 2 + PLAYER_R;
 /** Hauteur libre entre le haut de la porte et le bas du panneau, et entre le haut du panneau et le plafond. */
 const PANEL_LIFT = 0.5;
 const CEILING_GAP = 0.6;
@@ -189,8 +195,8 @@ export function corridorOf(room: Pick<RoomLayout, "w" | "d" | "doors">, px: numb
  * Zone où le CENTRE du joueur peut marcher dans le couloir de `door` (longueur `length`). Elle empiète de `r` dans la salle
  * pour que l'union avec la salle soit continue au niveau du seuil ; latéralement elle suit l'encadrement.
  */
-export function corridorRect(room: Pick<RoomLayout, "w" | "d">, door: DoorPlacement, length: number, r = PLAYER_R): Aabb {
-  const hw = door.w / 2 - r, out = length - r, into = r;
+export function corridorRect(room: Pick<RoomLayout, "w" | "d">, door: DoorPlacement, length: number, r = PLAYER_R, endGap = r): Aabb {
+  const hw = door.w / 2 - r, out = length - endGap, into = r;
   switch (door.wall) {
     case "front": return { minX: door.x - hw, maxX: door.x + hw, minZ: -room.d / 2 - out, maxZ: -room.d / 2 + into };
     case "left": return { minX: -room.w / 2 - out, maxX: -room.w / 2 + into, minZ: door.z - hw, maxZ: door.z + hw };
