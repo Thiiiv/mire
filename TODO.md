@@ -67,6 +67,7 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 - [ ] **P2 [2D][C]** Cartoon, Labyrinthe : papier peint répétitif à petite échelle (effet « boutons »), saturé, plafond vide. 4-6 variantes de textures, plafond.
 - [ ] **P2 [C]** Cartoon, Labyrinthe : porte du milieu avec un tuyau noir qui dépasse à droite, panneau D coupé (FOV très large). Revoir FOV/géométrie.
 - [ ] **P2 [C]** Cul-de-sac (les deux thèmes) : mur en gros plan flou/pixelisé (cartoon : franges verticales sur l'ombre = z-fighting/moiré ; horreur : papier peint étiré). Distance mini joueur/mur, mipmaps, anisotropic filtering.
+- [ ] **P3 [C]** Horreur, Labyrinthe : en revenant d'un cul-de-sac, le battant ouvert passe à moins d'un mètre de la caméra et remplit la moitié de l'écran (face intérieure rouge à taches, dos brun avec chant orange lumineux, jusqu'à un aplat blanc éclairé par la torche). Préexistant : reproduit à l'identique sur `c3e5c5e` (avant le lifting) et sur `HEAD`, Chromium 1280×720, rendu logiciel, une salle par version. Pas causé par la torche reculée ni la distance mini. Piste : plafonner l'angle d'ouverture du battant quand le joueur est dans l'encadrement, ou le fondre.
 - [ ] **P3 [2D]** Horreur : textures de papier basse résolution de près.
 
 ## F. Rendu global
