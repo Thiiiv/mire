@@ -448,7 +448,7 @@ html[data-theme="horror"] .crosshair {
 }
 
 /* Contrôles tactiles */
-html[data-theme="horror"] .touch-controls :is(.touch-stick, .touch-look, .touch-fire, .touch-validate) {
+html[data-theme="horror"] .touch-controls :is(.touch-stick, .touch-fire, .touch-validate) {
   box-sizing: border-box;
   color: var(--c-ink);
   font-family: var(--font-body);

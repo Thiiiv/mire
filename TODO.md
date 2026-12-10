@@ -81,3 +81,5 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 2. Section F (post-process, mipmaps) et E (textures, distance mur).
 3. Section C et B (illustrations 2D) avec Nano Banana.
 4. Section D (3D) avec sculta, le plus gros chantier.
+- [x] **P1 [C]** Mobile (Firefox) : curseur de volume qui sortait du panneau (`.field--inline` écrasé par la règle de thème `.field`) et zone de visée tactile en voile gris en Horreur (`.touch-look` stylé comme le joystick). Corrigés, vérifiés dans Firefox et Chromium à 390×844 et 360×640. Non vérifié : vrai Android, glissement tactile réel, bouton VALIDER.
+- [ ] **P1 [C]** Mobile : en portrait, le bandeau de question et le HUD (≈ 270 px) cachent la rangée haute de panneaux (A et B) tant qu'on ne regarde pas vers le haut. À compacter ou à replier par défaut sur écran tactile.
