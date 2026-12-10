@@ -264,7 +264,7 @@ export class MazeRound implements Round {
       m.position.set(x, (pl.h + 0.3) / 2, 0);
       return m;
     };
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(pl.w + 0.9, 0.3, 0.5), this.edgeMat);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(pl.w + 0.6, 0.3, 0.5), this.edgeMat);
     lintel.position.set(0, pl.h + 0.15, 0);
     const frame = new THREE.Group(); // fusionné avec les encadrements des autres portes (cf. constructeur)
     frame.position.copy(group.position); frame.rotation.y = group.rotation.y;
