@@ -7,7 +7,7 @@
  * Chaque mur a une coordonnée `u` croissante dans l'ordre de lecture (gauche : fond → avant ; avant : gauche → droite ;
  * droite : avant → fond), si bien que A, B, C… se lisent en tournant dans le sens horaire.
  */
-import { panelSize, PANEL_WIDTH, type PanelSize } from "../layout";
+import { EYE_Y, fovForAspect, NDC_X_LIMIT, panelSize, PANEL_WIDTH, projectNdc, VIEW_PITCH, type PanelSize } from "../layout";
 import type { Aabb } from "../collision";
 
 export type WallId = "front" | "left" | "right";
@@ -96,6 +96,29 @@ function placeOnWall(k: number, lo: number, hi: number, rng: () => number): numb
 
 export const NEXT_LABEL = "Prochaine question";
 
+/** Ratio de conception 16:10 : la salle n'est pas recalculée au redimensionnement (mazeRound.ts). */
+export const DESIGN_ASPECT = 1.6;
+/** Profondeur maximale (m) à laquelle on accepte d'agrandir une salle pour y faire tenir les panneaux de face. */
+const MAX_D = 40;
+
+/**
+ * Plus grand |x| en NDC des coins des panneaux du mur avant, vus du point d'apparition (yaw 0, pitch initial).
+ * Limites : à 4:3 et en portrait des panneaux de face restent coupés (le joueur tourne la tête) ; les portes des
+ * murs latéraux sont hors champ au spawn par conception ; `fovForAspect` est identique à celle de l'Arène.
+ */
+export function frontPanelsMaxNdcX(room: Pick<RoomLayout, "w" | "d" | "doors" | "spawn">, aspect = DESIGN_ASPECT): number {
+  const cam = { aspect, vfovDeg: fovForAspect(aspect), eyeY: EYE_Y, pitch: VIEW_PITCH };
+  let max = 0;
+  for (const door of room.doors) {
+    if (door.wall !== "front") continue;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const n = projectNdc({ x: door.x + (sx * door.panel.w) / 2 - room.spawn.x, y: door.panelY + (sy * door.panel.h) / 2, z: -room.d / 2 - room.spawn.z }, cam);
+      max = Math.max(max, Math.abs(n.x));
+    }
+  }
+  return max;
+}
+
 /**
  * @param seed graine (entier) : même graine + mêmes textes => même salle.
  * @param chars nombre de caractères de chaque choix (détermine la taille de son panneau).
@@ -120,29 +143,39 @@ export function generateRoom(seed: number, chars: number[], withNext = false): R
 
   const w = roundHalf(Math.max(MIN_W, front * SLOT + 2 * EDGE) + rng() * 5);
   const sideMax = Math.max(left, right);
-  const d = roundHalf(Math.max(MIN_D, sideMax * SLOT + 2 * EDGE + BACK_ZONE) + rng() * 5);
+  const d0 = roundHalf(Math.max(MIN_D, sideMax * SLOT + 2 * EDGE + BACK_ZONE) + rng() * 5);
   const maxPanelH = sizes.length ? Math.max(...sizes.map(s => s.h)) : 3.2;
   const h = Math.ceil((DOOR_H + PANEL_LIFT + maxPanelH + CEILING_GAP) * 2) / 2;
 
-  // Créneaux dans l'ordre de lecture : mur gauche (u = -z, du fond vers l'avant), avant (gauche → droite), droit (avant → fond).
-  const slots: Array<{ wall: WallId; u: number }> = [
-    ...placeOnWall(left, -(d / 2 - BACK_ZONE), d / 2, rng).map(u => ({ wall: "left" as WallId, u })),
-    ...placeOnWall(front, -w / 2, w / 2, rng).map(u => ({ wall: "front" as WallId, u })),
-    ...placeOnWall(right, -d / 2, d / 2 - BACK_ZONE, rng).map(u => ({ wall: "right" as WallId, u })),
-  ];
-  // La porte « Prochaine question » prend le créneau central du mur avant : toujours en face, jamais cachée sur un côté.
-  const nextSlot = withNext ? left + Math.floor(front / 2) : -1;
-  const doors: DoorPlacement[] = [];
-  let answer = 0;
-  slots.forEach(({ wall, u }, k) => {
-    const isNext = k === nextSlot;
-    const index = isNext ? n : answer++;
-    const size = sizes[index]!;
-    const [x, z, rotY] = wall === "front" ? [u, -d / 2, 0] : wall === "left" ? [-w / 2, -u, Math.PI / 2] : [w / 2, u, -Math.PI / 2];
-    doors.push({ index, kind: isNext ? "next" : "answer", letter: isNext ? ">" : (LETTERS[index] ?? String(index + 1)), wall, u, x, z, rotY, w: DOOR_W, h: DOOR_H, panel: size, panelY: DOOR_H + PANEL_LIFT + size.h / 2 });
-  });
-  doors.sort((p, q) => p.index - q.index);
-  return { seed, w, d, h, spawn: { x: 0, z: d / 2 - 1.6, yaw: 0 }, doors };
+  // Les tirages restants sont rejoués à l'identique pour chaque `d` essayé : les `u` des portes ne dépendent pas de `d`.
+  const tape: number[] = [];
+  const build = (d: number): RoomLayout => {
+    let i = 0;
+    const draw = () => (tape[i] ??= rng(), tape[i++]!);
+    // Créneaux dans l'ordre de lecture : mur gauche (u = -z, du fond vers l'avant), avant (gauche → droite), droit (avant → fond).
+    const slots: Array<{ wall: WallId; u: number }> = [
+      ...placeOnWall(left, -(d / 2 - BACK_ZONE), d / 2, draw).map(u => ({ wall: "left" as WallId, u })),
+      ...placeOnWall(front, -w / 2, w / 2, draw).map(u => ({ wall: "front" as WallId, u })),
+      ...placeOnWall(right, -d / 2, d / 2 - BACK_ZONE, draw).map(u => ({ wall: "right" as WallId, u })),
+    ];
+    // La porte « Prochaine question » prend le créneau central du mur avant : toujours en face, jamais cachée sur un côté.
+    const nextSlot = withNext ? left + Math.floor(front / 2) : -1;
+    const doors: DoorPlacement[] = [];
+    let answer = 0;
+    slots.forEach(({ wall, u }, k) => {
+      const isNext = k === nextSlot;
+      const index = isNext ? n : answer++;
+      const size = sizes[index]!;
+      const [x, z, rotY] = wall === "front" ? [u, -d / 2, 0] : wall === "left" ? [-w / 2, -u, Math.PI / 2] : [w / 2, u, -Math.PI / 2];
+      doors.push({ index, kind: isNext ? "next" : "answer", letter: isNext ? ">" : (LETTERS[index] ?? String(index + 1)), wall, u, x, z, rotY, w: DOOR_W, h: DOOR_H, panel: size, panelY: DOOR_H + PANEL_LIFT + size.h / 2 });
+    });
+    doors.sort((p, q) => p.index - q.index);
+    return { seed, w, d, h, spawn: { x: 0, z: d / 2 - 1.6, yaw: 0 }, doors };
+  };
+  // Élargit la salle (pas de 0,5 m) jusqu'à ce que les panneaux de face tiennent dans le champ au ratio de conception.
+  let d = d0, room = build(d);
+  while (frontPanelsMaxNdcX(room) > NDC_X_LIMIT && d < MAX_D) room = build((d += 0.5));
+  return room;
 }
 
 /** Région autorisée pour le CENTRE du joueur. */
