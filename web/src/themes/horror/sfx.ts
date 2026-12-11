@@ -1,6 +1,7 @@
 import type { Sfx } from "../types";
 import { DEFAULT_VOLUME, getBus, noiseBuffer, noiseBurst, reverbIR, tone, type Bus, type Music } from "../../audio/kit";
 import { Rng, clamp, mtof } from "../../audio/theory";
+import { comboLevel } from "../combo";
 import { createHorrorMusic } from "./music";
 
 /**
@@ -33,13 +34,13 @@ export function createHorrorSfx(getAudio: () => AudioContext): Sfx {
     return (cur = { ac, bus, noise: noiseBuffer(ac, 2, "white", rng), out: mk(0.3), air: mk(0.9) });
   };
   /** `trim` : gain propre à l'effet (calibré par mesure dans le labo audio : crêtes finales ≈ 0,5-0,6). */
-  const guard = (trim: number, fn: (c: Ctxt, t: number) => void) => (): void => {
+  const guard = (trim: number, fn: (c: Ctxt, t: number, arg?: number) => void) => (arg?: number): void => {
     try {
       const c = prepare();
       const out = c.ac.createGain(), air = c.ac.createGain();
       out.gain.value = trim; air.gain.value = trim; out.connect(c.out); air.connect(c.air);
       setTimeout(() => { out.disconnect(); air.disconnect(); }, 4000);
-      fn({ ...c, out, air }, c.ac.currentTime + 0.005);
+      fn({ ...c, out, air }, c.ac.currentTime + 0.005, Number.isFinite(arg) ? arg : undefined);
     } catch { /* audio indisponible : silence */ }
   };
 
@@ -49,20 +50,31 @@ export function createHorrorSfx(getAudio: () => AudioContext): Sfx {
       noiseBurst(c.ac, { buf: c.noise, t, atk: 0.002, dur: 0.1, vol: 0.35, dest: c.out, filter: { type: "lowpass", f: 400, q: 0.7 } });
       tone(c.ac, { f: 130, to: 38, t, atk: 0.003, dur: 0.18, vol: 0.5, dest: c.out });
     }),
-    hit: guard(5.9, (c, t) => {
-      noiseBurst(c.ac, { buf: c.noise, t, atk: 0.001, dur: 0.05, vol: 0.25, dest: c.out, filter: { type: "highpass", f: 2500, q: 0.8 } });
-      tone(c.ac, { type: "triangle", f: 220, to: 90, t, atk: 0.002, dur: 0.09, vol: 0.3, dest: c.out });
-      tone(c.ac, { f: 70, to: 40, t, atk: 0.003, dur: 0.22, vol: 0.4, dest: c.out });
+    hit: guard(5.9, (c, t, pan) => {
+      noiseBurst(c.ac, { buf: c.noise, t, atk: 0.001, dur: 0.05, vol: 0.25, dest: c.out, pan, filter: { type: "highpass", f: 2500, q: 0.8 } });
+      tone(c.ac, { type: "triangle", f: 220, to: 90, t, atk: 0.002, dur: 0.09, vol: 0.3, dest: c.out, pan });
+      tone(c.ac, { f: 70, to: 40, t, atk: 0.003, dur: 0.22, vol: 0.4, dest: c.out, pan });
     }),
-    select: guard(11.3, (c, t) => { // toc sur du bois
-      tone(c.ac, { type: "triangle", f: 190, to: 120, t, atk: 0.002, dur: 0.07, vol: 0.35, dest: c.out });
-      noiseBurst(c.ac, { buf: c.noise, t, atk: 0.001, dur: 0.05, vol: 0.14, dest: c.out, filter: { type: "bandpass", f: 900, q: 2 } });
+    select: guard(11.3, (c, t, pan) => { // toc sur du bois
+      tone(c.ac, { type: "triangle", f: 190, to: 120, t, atk: 0.002, dur: 0.07, vol: 0.35, dest: c.out, pan });
+      noiseBurst(c.ac, { buf: c.noise, t, atk: 0.001, dur: 0.05, vol: 0.14, dest: c.out, pan, filter: { type: "bandpass", f: 900, q: 2 } });
     }),
-    correct: guard(1.6, (c, t) => { // accord doux : fondamentale, quinte, sixte, neuvième (attaque lente, longue queue)
-      const f0 = mtof(55);
+    correct: (streak?: number): void => guard(1.6, (c, t) => { // accord doux : fondamentale, quinte, sixte, neuvième (attaque lente, longue queue)
+      const f0 = mtof(55), L = comboLevel(streak ?? 0);
       [[1, 0], [1.5, 0.05], [2, 0.1], [2.25, 0.16], [3, 0.22]].forEach(([r, d], i) =>
-        tone(c.ac, { f: f0 * r!, t: t + d!, atk: 0.22, dur: 1.9 - i * 0.1, vol: i === 0 ? 0.13 : 0.085, dest: c.air, detune: i * 2 - 4 }));
-    }),
+        tone(c.ac, { f: f0 * r!, t: t + d!, atk: 0.22, dur: 1.9 - i * 0.1 + 0.15 * L, vol: i === 0 ? 0.13 : 0.085, dest: c.air, detune: i * 2 - 4 }));
+      // la série ajoute des harmoniques aiguës (niveau 1 à 4), volume décroissant
+      [4, 5, 6, 8].slice(0, L).forEach((h, i) =>
+        tone(c.ac, { f: f0 * h, t: t + 0.08 + 0.04 * i, atk: 0.22, dur: 1.5 + 0.15 * L, vol: 0.05 - 0.008 * i, dest: c.air }));
+    })(),
+    step: (() => { // pas du joueur : bruit sourd + thump, hauteur alternée de ±8 %
+      let flip = 1;
+      return guard(6.5, (c, t) => {
+        const k = (flip = -flip) > 0 ? 1.08 : 0.92;
+        noiseBurst(c.ac, { buf: c.noise, t, atk: 0.004, dur: 0.07, vol: 0.12, dest: c.out, filter: { type: "lowpass", f: 180 * k, q: 0.7 } });
+        tone(c.ac, { f: 70 * k, to: 45 * k, t, atk: 0.004, dur: 0.09, vol: 0.2, dest: c.out });
+      });
+    })(),
     wrong: guard(2.7, (c, t) => { // cluster grave
       for (const [f, d] of [[55, 0], [58.3, 4], [77.8, -5]] as const)
         tone(c.ac, { type: "sawtooth", f, to: f * 0.7, t, atk: 0.14, dur: 1, vol: 0.075, dest: c.out, detune: d, filter: { type: "lowpass", f: 420, q: 1.2 } });
