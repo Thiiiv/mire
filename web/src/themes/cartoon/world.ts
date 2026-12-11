@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { WorldCtx, WorldHandle } from "../types";
 import { INK, Kit, mat4, rng } from "./kit";
+import { createReactions } from "./reactions";
 
 // Palette pastel
 const MINT = 0x9be3c4, MINT_D = 0x7fd3a8, PEACH = 0xffc9a8, LAV = 0xcdb8ff, SKY = 0xa8d8ff,
@@ -257,20 +258,9 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
   // --- Ombres blob
   add(kit.instanced(new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2), kit.basic(0x5fb08a, { transparent: true, opacity: 0.35, depthWrite: false }), shadowMs, 0));
 
-  // --- Réactions aux réponses : confettis instanciés + nuage « boing » + secousse douce
-  const NC = 40;
-  const confGeo = kit.geo(new THREE.BoxGeometry(0.22, 0.22, 0.04));
-  const conf = new THREE.InstancedMesh(confGeo, kit.basic(0xffffff, { side: THREE.DoubleSide }), NC);
-  conf.frustumCulled = false; conf.count = 0; add(conf);
-  const confP = Array.from({ length: NC }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), life: 0, spin: 0, s: 1 }));
-  const CONF_COLS = [BUTTER, CORAL, MINT, SKY, LAV, PINK].map(c => new THREE.Color(c));
-  const boing = new THREE.Group(); boing.visible = false; add(boing);
-  for (const [bx, by, br] of [[-0.55, 0, 0.5], [0, 0.25, 0.7], [0.6, 0, 0.45]] as const) {
-    const p = kit.prop(new THREE.IcosahedronGeometry(br, 2), 0xffffff, 0.08, CLOUD_LINE); p.position.set(bx, by, 0); boing.add(p);
-  }
-  let boingT = -1, shake = 0, tension = 0, tensionShown = 0, tt = 0;
-  const fwd = new THREE.Vector3();
-  const front = (d: number, out: THREE.Vector3) => out.copy(camera.position).add(fwd.set(0, 0, -1).applyQuaternion(camera.quaternion).multiplyScalar(d));
+  // --- Réactions aux réponses : confettis + nuage « boing » (reactions.ts) ; la secousse de l'île reste ici
+  const reactions = createReactions({ parent: scene, camera, kit, low, reduced: () => reducedMotion });
+  let shake = 0, tension = 0, tensionShown = 0, tt = 0;
   const sky0 = new THREE.Color(0xffd8c0), sky1 = new THREE.Color(0xffb4c6), fog0 = new THREE.Color(0xffe0cc), fog1 = new THREE.Color(0xf8c4d4);
   const dome0 = new THREE.Color(0xffffff), dome1 = new THREE.Color(0xffc8d8), hemi0 = new THREE.Color(0xfff4e6), hemi1 = new THREE.Color(0xffd8e2);
   const domeMat = dome.material as THREE.MeshBasicMaterial;
@@ -289,31 +279,7 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
     fogObj.color.copy(fog0).lerp(fog1, mix);
     domeMat.color.copy(dome0).lerp(dome1, mix);
     hemi.color.copy(hemi0).lerp(hemi1, mix);
-    // Particules (confettis) : ne tournent qu'hors reducedMotion (aucune n'est créée sinon)
-    if (conf.count > 0) {
-      let alive = 0;
-      for (let i = 0; i < conf.count; i++) {
-        const q = confP[i]!; q.life -= dt;
-        if (q.life <= 0) { dummy.position.set(0, -999, 0); dummy.scale.setScalar(0.0001); }
-        else {
-          alive++; q.v.y -= 7 * dt; q.p.addScaledVector(q.v, dt); q.v.multiplyScalar(1 - dt * 0.8);
-          dummy.position.copy(q.p); dummy.rotation.set(q.life * q.spin, q.life * q.spin * 0.7, 0); dummy.scale.setScalar(q.s * Math.min(1, q.life * 2));
-        }
-        dummy.updateMatrix(); conf.setMatrixAt(i, dummy.matrix);
-      }
-      conf.instanceMatrix.needsUpdate = true;
-      if (!alive) conf.count = 0;
-    }
-    if (boingT >= 0) {
-      boingT += dt;
-      const u = boingT / 0.9;
-      if (u >= 1) { boingT = -1; boing.visible = false; }
-      else {
-        const pop = u < 0.3 ? Math.sin((u / 0.3) * Math.PI * 0.5) * 1.25 : 1.25 - 0.25 * Math.min(1, (u - 0.3) / 0.2) + Math.sin(u * 22) * 0.06 * (1 - u);
-        boing.scale.setScalar(Math.max(0.01, pop * (1 - Math.max(0, u - 0.75) * 4)));
-        front(5, boing.position); boing.position.y += 0.3 + u * 0.8; boing.quaternion.copy(camera.quaternion);
-      }
-    }
+    reactions.update(dt);
     if (reducedMotion) return;
     tt += dt * (1 + tension * 0.35); // les animations s'accélèrent un peu avec la tension
     const t = tt;
@@ -345,18 +311,9 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
   return {
     update: upd,
     setTension(v: number) { tension = Math.min(1, Math.max(0, v)); },
-    onAnswer(correct: boolean) {
-      if (reducedMotion) return; // aucun mouvement décoratif
-      if (correct) {
-        const o = front(5.5, new THREE.Vector3()); o.y = camera.position.y - 0.4;
-        const n = low ? 24 : NC;
-        for (let i = 0; i < n; i++) {
-          const q = confP[i]!, a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 5;
-          q.p.copy(o); q.v.set(Math.cos(a) * sp, 5 + Math.random() * 5, Math.sin(a) * sp * 0.6); q.life = 1.4 + Math.random() * 0.6; q.spin = 6 + Math.random() * 8; q.s = 0.7 + Math.random() * 0.8;
-          conf.setColorAt(i, CONF_COLS[i % CONF_COLS.length]!);
-        }
-        conf.count = n; if (conf.instanceColor) conf.instanceColor.needsUpdate = true;
-      } else { boingT = 0; boing.visible = true; shake = 1; }
+    onAnswer(correct: boolean, streak = 1) {
+      reactions.onAnswer(correct, streak);
+      if (!correct && !reducedMotion) shake = 1;
     },
     dispose() {
       disposed = true;
