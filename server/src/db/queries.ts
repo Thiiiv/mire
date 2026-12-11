@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import type { BankSummary, CheckResult, QuestionDTO } from "@mire/shared";
+import { capChoices, type BankSummary, type CheckResult, type QuestionDTO } from "@mire/shared";
 import type { Db } from "./client";
 import { banks, choices, questions, topics } from "./schema";
 
@@ -22,12 +22,13 @@ export function pickQuestions(db: Db, slug: string, topic: string | undefined, l
     .where(and(eq(questions.bankId, bank.id), eq(questions.active, true), topic ? eq(topics.name, topic) : undefined)).all();
   const picked = shuffle(rows).slice(0, limit);
   if (!picked.length) return [];
-  const ch = db.select({ id: choices.id, questionId: choices.questionId, label: choices.label }).from(choices)
+  const ch = db.select({ id: choices.id, questionId: choices.questionId, label: choices.label, isCorrect: choices.isCorrect }).from(choices)
     .where(inArray(choices.questionId, picked.map(p => p.q.id))).all();
-  return picked.map(({ q, topic: t }) => ({
-    id: q.id, topic: t, type: q.type, text: q.text, instruction: q.instruction, tableMd: q.tableMd,
-    choices: shuffle(ch.filter(c => c.questionId === q.id).map(c => ({ id: c.id, label: c.label }))),
-  }));
+  // Plafond de choix (MAX_CHOICES) ; une question à trop de bonnes réponses est écartée (la page peut alors compter moins de `limit`).
+  return picked.flatMap(({ q, topic: t }) => {
+    const capped = capChoices(ch.filter(c => c.questionId === q.id), c => c.isCorrect);
+    return capped ? [{ id: q.id, topic: t, type: q.type, text: q.text, instruction: q.instruction, tableMd: q.tableMd, choices: shuffle(capped.map(c => ({ id: c.id, label: c.label }))) }] : [];
+  });
 }
 
 export type CheckOutcome = CheckResult | "NOT_FOUND" | "BAD_CHOICES";

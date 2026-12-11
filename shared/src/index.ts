@@ -75,3 +75,5 @@ export const ImportBank = z.object({
   questions: z.array(ImportQuestion).min(1).max(2000),
 });
 export type ImportBank = z.infer<typeof ImportBank>;
+
+export * from "./capChoices";

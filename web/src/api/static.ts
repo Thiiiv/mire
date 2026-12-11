@@ -1,4 +1,4 @@
-import type { BankSummary, CheckResult, ImportBank, QuestionDTO } from "@mire/shared";
+import { capChoices, type BankSummary, type CheckResult, type ImportBank, type QuestionDTO } from "@mire/shared";
 import type { ApiClient } from "./client";
 import { ApiClientError } from "./errors";
 
@@ -33,7 +33,11 @@ export function createStaticClient(load: () => Promise<ImportBank[]>): ApiClient
       const list = (await data()).byBank.get(slug);
       if (!list) throw new ApiClientError("Banque introuvable.", "notfound", 404);
       const pool = opts.topic ? list.filter(q => q.dto.topic === opts.topic) : list;
-      return shuffle(pool).slice(0, opts.limit ?? 20).map(q => ({ ...q.dto, choices: shuffle(q.dto.choices) }));
+      // Plafond de choix (MAX_CHOICES) ; une question à trop de bonnes réponses est écartée.
+      return shuffle(pool).slice(0, opts.limit ?? 20).flatMap(q => {
+        const capped = capChoices(q.dto.choices, c => q.correct.has(c.id));
+        return capped ? [{ ...q.dto, choices: shuffle(capped) }] : [];
+      });
     },
     async checkAnswer(questionId, choiceIds): Promise<CheckResult> {
       const q = (await data()).byId.get(questionId);

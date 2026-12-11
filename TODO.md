@@ -25,6 +25,8 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 - [x] **[C]** Texte « VALIDER » cartoon extrudé comme les réponses.
 - [x] **[C]** Horreur : cadre sombre `#0b0e14` qui débordait → tranche bois `#2a2017` de 0,22 m, rentrée sous le panneau (`horror/index.ts`).
 
+- [x] **[C]** Réponses limitées à 4 par question : `capChoices` (`shared/src/capChoices.ts`) garde toutes les bonnes réponses et complète avec des mauvaises tirées au hasard ; appelé par `pickQuestions` (serveur) et `getQuestions` (client statique). Aucune question écartée dans les banques actuelles. Vérifié à l'écran en Arène et Labyrinthe (cartoon, SI Sécurité). Reste : code mort possible pour 5-6 choix dans `layout.ts` (seuil « 5 choix ») et `mazeGen.ts`.
+
 ## A. Lisibilité
 
 - [x] ~~**P1 [C]** Horreur, Arène : texte des réponses mal coupé (indentation étrange, « Un / scientifique / remonte le… ») et tronqué (réponse C finit par « un à un »). Une seule taille de police par panneau, jamais de troncature, retours à la ligne propres. Voir `web/src/engine/fitText.ts:42`, `horror/paint.ts`.~~ **Faux positif** : `fitText` utilise déjà une seule taille par panneau et ajoute « … » s'il tronque ; « un à un » est la phrase complète ; l'indentation vient de la perspective des panneaux inclinés.
