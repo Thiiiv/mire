@@ -21,7 +21,7 @@ const SCENARIOS: Scenario[] = [
 
 export interface MusicResult { theme: ThemeKey; scenario: string; a: Analysis; eventsPerMin: number; kinds: Record<string, number>; renderMs: number; bpm?: number }
 export interface EventResult { kind: HorrorEvent; a: Analysis; bedDb: number }
-export interface SfxResult { theme: ThemeKey; name: string; a: Analysis }
+export interface SfxResult { theme: ThemeKey; name: string; a: Analysis; /** énergie gauche - droite (dB) */ lrDb: number }
 
 function makeMusic(theme: ThemeKey, ac: OfflineAudioContext, seed: number): Music {
   const bus = getBus(ac);
@@ -59,7 +59,8 @@ export async function renderSfx(theme: ThemeKey, c: (typeof SFX_CASES)[number]):
   const sfx = (theme === "horror" ? createHorrorSfx : createCartoonSfx)(() => ac as unknown as AudioContext);
   c.play(sfx);
   const buf = await ac.startRendering();
-  return { theme, name: c.name, a: analyze(buf.getChannelData(0), buf.getChannelData(1), SR) };
+  const e = (ch: number): number => buf.getChannelData(ch).reduce((x, v) => x + v * v, 0);
+  return { theme, name: c.name, a: analyze(buf.getChannelData(0), buf.getChannelData(1), SR), lrDb: 10 * Math.log10((e(0) + 1e-12) / (e(1) + 1e-12)) };
 }
 
 const HORROR_EVENTS: HorrorEvent[] = ["creak", "drip", "thud", "whisper", "gust", "buzz", "box", "cluster"];
