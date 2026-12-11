@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { WorldCtx, WorldHandle } from "../types";
 import { INK, Kit, mat4, rng } from "./kit";
+import { createAmbient } from "./ambient";
 import { createReactions } from "./reactions";
 
 // Palette pastel
@@ -69,6 +70,7 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
   halo.position.multiplyScalar(1.001);
   // Les matériaux ci-dessus ne passent pas par kit.toon : on les libère à la main.
   const extraMats = [dome.material as THREE.Material, sunMat, haloMat];
+  const ambient = createAmbient({ sky, scene, kit, low, reduced: () => reducedMotion, halfSize: hs });
 
   // --- Île
   const R = hs * 2, H = 3;
@@ -269,7 +271,6 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
   const dummy = new THREE.Object3D();
   const llamaPh = llamas.map((_, i) => i * 1.7), chestPh = chests.map((_, i) => i * 1.3);
   const upd = (dt: number, tReal: number) => {
-    void tReal;
     if (disposed) return;
     sky.position.copy(camera.position);
     // Teinte crépuscule rosé (couleur seulement : appliquée aussi en reducedMotion, mais lissée)
@@ -281,6 +282,8 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
     hemi.color.copy(hemi0).lerp(hemi1, mix);
     reactions.update(dt);
     if (reducedMotion) return;
+    ambient.update(dt, tReal);
+    haloMat.opacity = 0.4 + Math.sin(tReal * 0.5) * 0.06;
     tt += dt * (1 + tension * 0.35); // les animations s'accélèrent un peu avec la tension
     const t = tt;
     if (shake > 0.001) {
@@ -317,6 +320,7 @@ export function buildCartoonWorld(ctx: WorldCtx): WorldHandle {
     },
     dispose() {
       disposed = true;
+      ambient.dispose();
       kit.dispose();
       extraMats.forEach(m => { (m as THREE.MeshBasicMaterial).map?.dispose(); m.dispose(); });
       scene.fog = prevFog; scene.background = prevBg;
