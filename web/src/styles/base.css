@@ -442,6 +442,7 @@ html body .screen__panel.news-panel { width: min(100%, 560px); }
 .news__changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .news__change { overflow-wrap: anywhere; }
 /* L'étiquette est du texte (Majeur / Mineur) : l'état ne repose pas sur la seule couleur. */
+.news__shot { display: block; width: 100%; height: auto; max-width: min(100%, calc(36vh * 16 / 9)); margin-top: 8px; border: var(--border-w) solid var(--c-border); border-radius: var(--radius); }
 .news__tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; border: var(--border-w) solid var(--c-border); }
 .news__tag[data-kind="major"] { background: var(--c-accent); color: var(--c-accent-ink); }
 .news__tag[data-kind="minor"] { background: transparent; color: var(--c-ink); }

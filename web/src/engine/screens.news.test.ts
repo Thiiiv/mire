@@ -88,4 +88,16 @@ describe("écran Nouveautés", () => {
     screens.refreshNewsBadge();
     expect(dot().hidden).toBe(false);
   });
+
+  it("une capture par entrée avec `shot` : relative, avec alt, paresseuse, dimensions déclarées", () => {
+    const expected = CHANGELOG.flatMap(r => r.changes).filter(c => c.shot).map(c => c.shot!);
+    const imgs = [...screens.newsEl.querySelectorAll<HTMLImageElement>("img.news__shot")];
+    expect(imgs.map(i => i.getAttribute("src"))).toEqual(expected.map(x => `news/${x.src}`));
+    for (const [k, img] of imgs.entries()) {
+      expect(img.alt).toBe(expected[k]!.alt);
+      expect(img.getAttribute("loading")).toBe("lazy");
+      expect(img.getAttribute("decoding")).toBe("async");
+      expect([img.getAttribute("width"), img.getAttribute("height")]).toEqual(["800", "450"]);
+    }
+  });
 });

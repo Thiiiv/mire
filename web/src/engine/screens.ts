@@ -186,6 +186,8 @@ export class Screens {
       for (const c of r.changes) {
         const li = h("li", "news__change");
         li.append(h("span", "news__tag", KIND_LABEL[c.kind], { "data-kind": c.kind }), document.createTextNode(c.text));
+        // Chemin relatif au document, comme le logo : marche sous /mire/ (GitHub Pages) et en local. 800×450 : voir Shot.
+        if (c.shot) li.append(h("img", "news__shot", undefined, { src: `news/${c.shot.src}`, alt: c.shot.alt, width: "800", height: "450", loading: "lazy", decoding: "async" }));
         ul.append(li);
       }
       rel.append(date, h("p", "news__release-title", r.title), ul);

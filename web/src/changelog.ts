@@ -1,5 +1,7 @@
 export type ChangeKind = "major" | "minor";
-export interface Change { kind: ChangeKind; text: string }
+/** Capture WebP de 800×450 px dans web/public/news/ ; `src` est relatif à ce dossier (sans « .. » ni « / » initial). `alt` décrit ce que montre l'image. */
+export interface Shot { src: string; alt: string }
+export interface Change { kind: ChangeKind; text: string; shot?: Shot }
 export interface Release { date: string; title: string; changes: Change[] }
 
 export const KIND_LABEL: Record<ChangeKind, string> = { major: "Majeur", minor: "Mineur" };
@@ -10,17 +12,17 @@ export const CHANGELOG: readonly Release[] = [
     date: "2026-12-11",
     title: "Quatre réponses au maximum",
     changes: [
-      { kind: "major", text: "Chaque question propose au plus 4 réponses : toutes les bonnes réponses sont gardées, complétées par des mauvaises tirées au hasard. Les questions qui ont plus de 4 bonnes réponses ne sont plus posées." },
+      { kind: "major", text: "Chaque question propose au plus 4 réponses : toutes les bonnes réponses sont gardées, complétées par des mauvaises tirées au hasard. Les questions qui ont plus de 4 bonnes réponses ne sont plus posées.", shot: { src: "quatre-reponses-cartoon.webp", alt: "Arène Cartoon : une question et quatre panneaux de réponse, de A à D." } },
     ],
   },
   {
     date: "2026-12-10",
     title: "Mire prend son nom",
     changes: [
-      { kind: "major", text: "Mire a maintenant son nom et son logo, visibles dans le menu aux couleurs de chaque ambiance et dans l'onglet de ton navigateur." },
+      { kind: "major", text: "Mire a maintenant son nom et son logo, visibles dans le menu aux couleurs de chaque ambiance et dans l'onglet de ton navigateur.", shot: { src: "mire-menu-horreur.webp", alt: "Menu de l'ambiance Horreur avec le logo Mire en haut du panneau." } },
       { kind: "major", text: "Le jeu est en ligne : tu peux jouer depuis ton navigateur, sans rien installer, sur ordinateur comme sur téléphone." },
       { kind: "major", text: "Deux nouvelles banques de questions sont disponibles en ligne : SI Administration et SI Sécurité." },
-      { kind: "major", text: "Horreur : l'éclairage est plus lisible dans l'Arène et dans le Labyrinthe, on voit mieux où l'on va." },
+      { kind: "major", text: "Horreur : l'éclairage est plus lisible dans l'Arène et dans le Labyrinthe, on voit mieux où l'on va.", shot: { src: "horreur-eclairage-arene.webp", alt: "Arène en ambiance Horreur : le sol, les bougies et les quatre panneaux de réponse sont lisibles." } },
       { kind: "minor", text: "Mobile : le curseur de volume reste dans le panneau du menu." },
       { kind: "minor", text: "Mobile, ambiance Horreur : la zone où tu glisses le doigt pour viser n'apparaît plus comme un voile gris." },
       { kind: "minor", text: "Labyrinthe : au fond d'un cul-de-sac, tu t'arrêtes à un mètre du mur, ce qui le rend moins flou." },

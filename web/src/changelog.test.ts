@@ -1,3 +1,5 @@
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CHANGELOG, SEEN_KEY, formatDate, hasUnseen, latestDate, markSeen, parseSeen, readSeen } from "./changelog";
 
@@ -42,6 +44,33 @@ describe("contenu du changelog", () => {
   it("latestDate est la première entrée, l'ordre est décroissant", () => {
     expect(latestDate()).toBe("2026-12-11");
     expect(CHANGELOG[1]!.date).toBe("2026-12-10");
+  });
+});
+
+describe("captures des notes de version", () => {
+  const dir = join(process.cwd(), "public/news"); // vitest tourne dans web/ ; import.meta.url n'est pas un fichier sous jsdom
+  const at = (f: string) => join(dir, f);
+  const shots = CHANGELOG.flatMap(r => r.changes.flatMap(c => (c.shot ? [c.shot] : [])));
+
+  it("chaque capture a un alt, un chemin sûr en .webp, un fichier 800×450 de 60 Ko au plus", () => {
+    expect(shots.length).toBeGreaterThanOrEqual(1);
+    for (const { src, alt } of shots) {
+      expect(alt.trim()).not.toBe("");
+      expect(src).toMatch(/^[\w-]+\.webp$/); // pas de « .. », pas de « / » initial ni de sous-dossier
+      const f = at(src);
+      expect(existsSync(f), src).toBe(true);
+      expect(statSync(f).size, src).toBeLessThanOrEqual(60_000);
+      const b = readFileSync(f);
+      expect(b.toString("latin1", 8, 12)).toBe("WEBP");
+      expect(b.toString("latin1", 12, 16)).toBe("VP8 "); // WebP avec perte : largeur et hauteur à l'octet 26
+      expect([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], src).toEqual([800, 450]);
+    }
+  });
+
+  it("le dossier pèse 400 Ko au plus et ne contient que des captures utilisées", () => {
+    const files = readdirSync(dir);
+    expect(files.reduce((n, f) => n + statSync(at(f)).size, 0)).toBeLessThanOrEqual(400_000);
+    expect(files.sort()).toEqual([...new Set(shots.map(x => x.src))].sort());
   });
 });
 
