@@ -72,7 +72,7 @@ engine/                 moteur de jeu, INDÉPENDANT du thème
 themes/                 types.ts (CONTRAT), index.ts (registre), horror/, cartoon/, stub.ts
 styles/base.css         peau neutre basée sur les variables CSS du contrat §5
 lab.html + src/lab.ts   banc d'essai de thème (fourni)
-src/changelog.ts        notes de version (liste typée, plus récent en tête ; entrée à ajouter à chaque livraison visible)
+src/changelog.ts        notes de version (liste typée, plus récent en tête ; entrée à ajouter à chaque livraison visible ; captures optionnelles dans public/news/)
 ```
 
 Le moteur n'importe jamais un thème directement : il passe par `THEMES[id]` de `themes/index.ts`. Le thème actif est mémorisé dans `localStorage` (try/catch) et appliqué par `document.documentElement.dataset.theme = id` + chargement de `theme.fontsHref`. Changer de thème en menu : `world.dispose()` puis `buildWorld()` du nouveau thème, sans recharger la page.
