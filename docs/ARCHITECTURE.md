@@ -67,11 +67,12 @@ engine/                 moteur de jeu, INDÉPENDANT du thème
   targets.ts            création, layout et peinture des panneaux ; raycast
   fitText.ts            (fourni) découpe + réduction de police, jamais de débordement
   hud.ts                DOM du HUD (question, vies, score, feedback, inspect, toasts)
-  screens.ts            menu, pause, fin, sélecteurs banque/thème/nb questions
+  screens.ts            menu, pause, fin, notes de version, sélecteurs banque/thème/nb questions
   audio.ts              AudioContext paresseux partagé
 themes/                 types.ts (CONTRAT), index.ts (registre), horror/, cartoon/, stub.ts
 styles/base.css         peau neutre basée sur les variables CSS du contrat §5
 lab.html + src/lab.ts   banc d'essai de thème (fourni)
+src/changelog.ts        notes de version (liste typée, plus récent en tête ; entrée à ajouter à chaque livraison visible)
 ```
 
 Le moteur n'importe jamais un thème directement : il passe par `THEMES[id]` de `themes/index.ts`. Le thème actif est mémorisé dans `localStorage` (try/catch) et appliqué par `document.documentElement.dataset.theme = id` + chargement de `theme.fontsHref`. Changer de thème en menu : `world.dispose()` puis `buildWorld()` du nouveau thème, sans recharger la page.
@@ -114,7 +115,7 @@ Le moteur construit le DOM avec des **classes sémantiques stables** ; `styles/b
 
 Variables (toutes définies par chaque thème) : `--c-bg --c-surface --c-surface-2 --c-ink --c-ink-dim --c-accent --c-accent-ink --c-ok --c-ko --c-warn --c-border --font-display --font-body --radius --border-w --shadow --focus-ring`.
 
-Classes/éléments du DOM : `.screen` (`#menu #pause #end`), `.panel`, `.btn` (`.btn--primary`, `.btn--ghost`), `.field`, `.select`, `.input`, `.segmented`, `.hud`, `.hud-question` (`.hud-question__meta .hud-question__text .hud-question__instruction .hud-question__table`), `.hud-lives` contenant N `.life` (attribut `data-full="true|false"`) ou `.hud-lives__count` si > 10, `.hud-progress` (`.hud-progress__fill`, largeur via `--progress: 0..1`), `.hud-stat` (`data-kind="score|streak|remaining"`), `.hud-inspect` (texte complet de la cible visée), `.hud-feedback` (`data-result="ok|ko"`), `.hud-toast`, `.crosshair` (masqué par `.hud.is-unarmed` dans les modes sans arme), `.hud-dock` (contient `.hud-inspect` puis `.hud-bottom`, en flux : aucun chevauchement), `.hud-timer` (`__fill`, `__label`, `data-urgent`), `.hud-fade` (fondu de transition), `.touch-controls` (`.touch-stick .touch-look .touch-fire .touch-validate`), `.flash` (`data-result`).
+Classes/éléments du DOM : `.screen` (`#menu #pause #end #news`), `.panel`, `.news-btn` (bouton du menu) avec `.news-dot` (point « nouveau »), `.news-panel`, `.news__list`, `.news__release`, `.news__date`, `.news__release-title`, `.news__changes`, `.news__change`, `.news__tag` (`data-kind="major|minor"`), `.btn` (`.btn--primary`, `.btn--ghost`), `.field`, `.select`, `.input`, `.segmented`, `.hud`, `.hud-question` (`.hud-question__meta .hud-question__text .hud-question__instruction .hud-question__table`), `.hud-lives` contenant N `.life` (attribut `data-full="true|false"`) ou `.hud-lives__count` si > 10, `.hud-progress` (`.hud-progress__fill`, largeur via `--progress: 0..1`), `.hud-stat` (`data-kind="score|streak|remaining"`), `.hud-inspect` (texte complet de la cible visée), `.hud-feedback` (`data-result="ok|ko"`), `.hud-toast`, `.crosshair` (masqué par `.hud.is-unarmed` dans les modes sans arme), `.hud-dock` (contient `.hud-inspect` puis `.hud-bottom`, en flux : aucun chevauchement), `.hud-timer` (`__fill`, `__label`, `data-urgent`), `.hud-fade` (fondu de transition), `.touch-controls` (`.touch-stick .touch-look .touch-fire .touch-validate`), `.flash` (`data-result`).
 
 Contrainte de lisibilité : contraste ≥ 4,5:1 pour le texte, ≥ 3:1 pour les éléments d'interface ; `:focus-visible` visible ; `prefers-reduced-motion` respecté (pas d'animation décorative, pas de flicker).
 
