@@ -14,6 +14,7 @@ import { ARENA_BOUNDS, Player } from "./player";
 import { prefersReducedMotion, type Stage } from "./scene";
 import type { MenuSettings, Screens } from "./screens";
 import { baseGain, walkGain } from "./scoring";
+import { panFromCameraSpace } from "../themes/combo";
 import { tensionFor } from "./tension";
 import { questionTimeSeconds, timeBonus } from "./timing";
 
@@ -165,6 +166,12 @@ export class Game {
     this.sfx.setTension?.(t);
     this.round?.setTension(t);
   }
+
+  /** Réaction du décor à un verdict : monde de l'arène ET décor du round (Labyrinthe : le monde du thème est désactivé). */
+  private react(correct: boolean) { this.stage.world?.onAnswer?.(correct, this.streak); this.round?.onAnswer?.(correct, this.streak); }
+
+  /** Pan stéréo d'un point monde, calculé dans le repère de la caméra (une cible derrière la caméra ne doit pas être « devant »). */
+  private panOf(p: THREE.Vector3): number { const l = this.stage.camera.worldToLocal(p.clone()); return panFromCameraSpace(l.x, l.z); }
 
   // --- cycle de partie ------------------------------------------------------------------------
 
@@ -323,10 +330,11 @@ export class Game {
     this.effects.tracer(from, hit.point);
     this.effects.burst(hit.point);
     this.hud.hitMarker();
-    this.sfx.hit();
+    const pan = this.panOf(hit.point);
+    this.sfx.hit(pan);
     this.round?.onHit?.(hit);
     if (hit.kind === "validate") this.validate();
-    else this.pick(hit.index, "shot");
+    else this.pick(hit.index, "shot", pan);
   }
 
   /**
@@ -334,14 +342,14 @@ export class Game {
    * Simple : réponse immédiate. Multiple : un tir coche/décoche ; un contact ne fait que cocher (sinon rester collé à
    * la porte la décocherait en boucle).
    */
-  private pick(index: number, via: "shot" | "touch") {
+  private pick(index: number, via: "shot" | "touch", pan?: number) {
     const q = this.question;
     if (!q || this.phase !== "ask" || !this.round) return;
     if (q.type === "multi") {
       if (this.selected.has(index)) { if (via === "touch") return; this.selected.delete(index); }
       else this.selected.add(index);
       this.round.setSelection?.(this.selected);
-      this.sfx.select();
+      this.sfx.select(pan);
     } else {
       this.selected = new Set([index]);
       this.round.setSelection?.(this.selected);
@@ -411,7 +419,7 @@ export class Game {
       title = `${l.correct} +${gain + bonus}`;
       const parts = [this.streak > 1 ? `Série ×${this.streak}` : "", bonus ? `Bonus temps +${bonus}` : ""].filter(Boolean);
       detail = parts.join(" · ");
-      this.sfx.correct();
+      this.sfx.correct(this.streak);
     } else {
       this.streak = 0; this.lives--;
       if (this.review.length < MAX_REVIEW) this.review.push(q.text);
@@ -419,7 +427,7 @@ export class Game {
       this.sfx.wrong();
       this.applyTension();
     }
-    this.stage.world?.onAnswer?.(correct);
+    this.react(correct);
     this.hud.flash(correct ? "ok" : "ko");
     this.hud.setInspect(null);
     this.hud.showFeedback({
@@ -489,7 +497,8 @@ export class Game {
       case "toggled":
         // Réponse retenue (ou décochée) : alcôve, puis la porte reprend l'état « selected » / « closed » au retour du joueur.
         round.openDoor?.(index, "alcove", v.selected ? "selected" : "closed", v.selected);
-        this.sfx.select();
+        const p = round.aimPoint("option", index);
+        this.sfx.select(p ? this.panOf(p) : undefined);
         this.updateMultiHint();
         return;
       case "dead-end":
@@ -514,6 +523,7 @@ export class Game {
     this.sfx.wrong();
     this.hud.flash("ko");
     this.applyTension();
+    this.react(false);
     this.renderStats();
     if (this.lives <= 0) return this.failWalk(q);
     this.hud.toast(reason === "bad-selection" ? "Sélection fausse : cul-de-sac, −1 vie" : "Cul-de-sac : −1 vie", 2800);
@@ -531,7 +541,8 @@ export class Game {
     const gain = walkGain(this.streak, failures);
     this.score += gain;
     const parts = [this.streak > 1 ? `Série ×${this.streak}` : "", failures ? `${failures} cul${failures > 1 ? "s" : ""}-de-sac` : ""].filter(Boolean);
-    this.sfx.correct();
+    this.sfx.correct(this.streak);
+    this.react(true);
     this.hud.flash("ok");
     this.hud.setInspect(null);
     this.hud.showFeedback({ ok: true, title: `${l.correct} +${gain}`, detail: parts.join(" · "), answers: [...w.truth!].map(i => q.choices[i]!.label), explanation: w.explanation });
@@ -642,6 +653,7 @@ export class Game {
           if (Math.hypot(this.debugWalkTo.x - this.player.x, this.debugWalkTo.z - this.player.z) < 0.35) this.debugWalkTo = null;
         }
         this.player.update(dt, move, active);
+        if (this.player.takeSteps() > 0 && active) this.sfx.step?.();
       }
       this.player.applyTo(this.stage.camera, this.reduced);
       round.update(dt, this.phase === "ask");
@@ -699,6 +711,10 @@ export class Game {
     };
     return {
       phase: () => this.phase,
+      react: (correct: boolean, streak = 1) => { this.streak = streak; this.react(correct); if (correct) this.sfx.correct(streak); else this.sfx.wrong(); },
+      setTension: (t: number) => this.applyTension(t),
+      step: () => this.sfx.step?.(),
+      pan: (hit: boolean, p: number) => { if (hit) this.sfx.hit(p); else this.sfx.select(p); },
       pixelRatio: () => this.stage.pixelRatio,
       paused: () => this.paused,
       mode: () => this.mode.id,
