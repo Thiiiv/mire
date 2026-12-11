@@ -190,6 +190,15 @@ export function dotTexture(): THREE.CanvasTexture {
   return toTexture(c, false);
 }
 
+/** Dégradé vertical (alpha 0 -> 0,9 -> 0, pic à 0,35) pour les rayons de lune : bande lumineuse aux bords doux. */
+export function beamTexture(): THREE.CanvasTexture {
+  const [c, g] = makeCanvas(4, 64);
+  const gr = g.createLinearGradient(0, 0, 0, 64);
+  gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.35, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 64);
+  return toTexture(c, false);
+}
+
 /** Matcap procédural (éclairage simulé, indépendant des lumières de la scène) pour l'arme. */
 export function matcapTexture(): THREE.CanvasTexture {
   const [c, g] = makeCanvas(128, 128);
