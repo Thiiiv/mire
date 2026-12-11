@@ -8,6 +8,7 @@ import { lam } from "./lam";
 import { createHorrorFx } from "./fx";
 import { createPresences } from "./presence";
 import { horrorState } from "./state";
+import { flareGain as flareGainFor } from "../combo";
 import {
   beamTexture, bloodTexture, dotTexture, doorwayTexture, floorTexture, glowTexture, mulberry, peelTexture, plasterTexture,
   portraitTexture, rugTexture, wallpaperTexture, webTexture, woodTexture,
@@ -349,7 +350,7 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
 
   // ---------- animation ----------
   const fwd = new THREE.Vector3();
-  let tension = 0, tensionTarget = 0, relief = 0, blackout = 0, flare = 0, dip = 0, nextDip = 3 + r() * 4;
+  let tension = 0, tensionTarget = 0, relief = 0, blackout = 0, flare = 0, flareGain = 1, blackK = 1, dip = 0, nextDip = 3 + r() * 4;
   let nextFlicker = 6 + r() * 6, flickerLeft = 0, flickerStep = 0;
   const flickerPattern = [0.1, 1, 0.02, 0.7, 0.05, 1];
   const BLACKOUT_LEN = 1.3;
@@ -365,8 +366,8 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
 
   return {
     setTension(t) { tensionTarget = Math.max(0, Math.min(1, t)); },
-    onAnswer(correct) {
-      if (correct) { flare = 1; relief = Math.min(0.5, relief + 0.3); presences.retreat(); }
+    onAnswer(correct, streak = 1) {
+      if (correct) { flare = 1; flareGain = flareGainFor(streak); relief = Math.min(0.5, relief + 0.3); presences.retreat(); }
       else { blackout = BLACKOUT_LEN; presences.appear(); decor.kick(); fx.bleed(); }
     },
     update(dt, t) {
@@ -396,19 +397,21 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
         if (tm > 0.35 && nextDip <= 0 && dip <= 0) { dip = 0.45; nextDip = (7 - 4.5 * tm) + r() * 5; }
       }
       if (dip > 0) { dip -= dt; const u = 1 - dip / 0.45; torchK *= 1 - 0.55 * Math.sin(Math.PI * u); }
+      blackK = 1;
       if (blackout > 0) {
         blackout = Math.max(0, blackout - dt);
-        const k = blackoutK(1 - blackout / BLACKOUT_LEN); torchK *= k; hemiK *= 0.3 + 0.7 * k; lampK *= k;
+        const k = blackK = blackoutK(1 - blackout / BLACKOUT_LEN); torchK *= k; hemiK *= 0.3 + 0.7 * k; lampK *= k;
       }
-      torch.intensity = TORCH_BASE * torchK * (1 - 0.3 * tm) * (1 + 0.25 * flare);
+      torch.intensity = TORCH_BASE * torchK * (1 - 0.3 * tm) * (1 + 0.25 * flare * flareGain);
       hemi.intensity = HEMI_BASE * hemiK * (1 - 0.38 * tm);
       hemi.color.copy(hemiSky).lerp(hemiSkyRed, tm * 0.7);
+      shaftMat.opacity = 0.22 * blackK; // non éclairé (fog: false) : suit la coupure
       if (lampLight) lampLight.intensity = 12 * lampK;
       bulbMat.color.setScalar(0.4 + 0.6 * lampK).multiply(new THREE.Color(1, 0.88, 0.63));
       if (!reducedMotion) { lamp.rotation.z = Math.sin(t * 0.6) * (0.035 + tm * 0.04); lamp.rotation.x = Math.sin(t * 0.47 + 1) * 0.03; }
 
       // bougies : flambent quand la réponse est juste
-      const fk = flare * flare * (3 - 2 * flare);
+      const fk = flare * flare * (3 - 2 * flare) * flareGain;
       for (let i = 0; i < flameData.length; i++) {
         const f = flameData[i]!, fl = reducedMotion ? 1 : 0.85 + (0.15 + tm * 0.12) * Math.sin(t * 9 + f.ph) * Math.sin(t * 5.3 + f.ph * 2);
         dm.position.set(f.x, f.y, f.z); dm.rotation.set(0, 0, 0); dm.scale.set(0.8 + fk * 0.5, (1.6 + fk * 1.8) * fl, 0.8 + fk * 0.5); dm.updateMatrix(); flames.setMatrixAt(i, dm.matrix);
@@ -431,7 +434,7 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
       }
 
       if (!reducedMotion) {
-        grainMat.opacity = 0.65 + 0.15 * Math.sin(t * 1.7);
+        grainMat.opacity = (0.65 + 0.15 * Math.sin(t * 1.7)) * blackK;
         const gp = grainGeo.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < grainN; i++) { let y = grainPos[i * 3 + 1]! - 0.04 * dt * (1 + tm * 5); if (y < 0.3) y = 4.5; grainPos[i * 3 + 1] = y; }
         gp.needsUpdate = true;

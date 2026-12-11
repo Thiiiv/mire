@@ -3,6 +3,7 @@ import { bloodTexture, blotch, glowTexture, mulberry, portraitTexture, speckle, 
 import { lam } from "./lam";
 import { handprintTexture, puddleTexture } from "./art";
 import type { DoorState, MazeStyle, PaintDoorArgs } from "../types";
+import { createHorrorMazeFx } from "./mazeFx";
 
 /**
  * Mode LABYRINTHE : couloirs du manoir. Murs de papier peint moisi, sol de carrelage taché, plafond rongé d'humidité,
@@ -249,5 +250,6 @@ export const HORROR_MAZE: MazeStyle = {
   paintWall, paintFloor, paintCeiling, paintDoor,
   doorFrameColor: 0x24160c,
   decorateRoom,
+  createFx: createHorrorMazeFx,
 };
 

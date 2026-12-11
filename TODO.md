@@ -82,6 +82,7 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 - [x] **P3 [C]** Aliasing visible (pistolet horreur, bords des panneaux inclinés) : MSAA activé aussi en qualité « low » (condition `prMax < 1,75`, `antialias` faux → vrai en low à 1280×720 et 390×844 ; « high » inchangé). Pistolet Cartoon 1280×720 : pixels intermédiaires sur les bords 0,03 → 0,62 (rangées) et 0,02 → 0,80 (colonnes) ; escaliers nets avant, bords lisses après (Horreur : jugé à l'œil, le grain CSS empêche la mesure). Non vérifié : bords de panneaux inclinés de l'Arène à part.
 - [ ] **P2 [C]** Mobile : coût GPU du MSAA en « low » non mesuré (rendu logiciel seulement). À mesurer sur un vrai téléphone (cadence, ratio dynamique de `scene.ts`) ; retour arrière : l'ancienne condition `quality === "high" && dpr < 1.75`.
 - [ ] **P3 [C]** Horreur : brouillard `THREE.Fog` seul, pas de profondeur de champ ni de lumière volumétrique.
+- [ ] **P3 [C]** Horreur : fin du blackout brutal (la courbe `blackoutK` retombe à ~0,41 puis saute à 1 : paliers hérités de l'Arène, repris tels quels dans le Labyrinthe par R-H) ; lisser le retour, à tester avec la préférence de mouvement réduit et sans clignotement > 3/s.
 
 ## Ordre suggéré
 
