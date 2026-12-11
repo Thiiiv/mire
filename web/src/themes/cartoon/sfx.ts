@@ -61,7 +61,7 @@ export function createCartoonSfx(getAudio: () => AudioContext): Sfx {
       const L = comboLevel(streak ?? 0);
       const notes = [72, 76, 79, 84, 88].map(m => m + L);
       if (L >= 2) notes.push(91 + L);
-      notes.forEach((m, i, a) => bell(c, mtof(m), t + i * 0.075, 0.25, i === a.length - 1 ? 1.3 : 0.5));
+      notes.forEach((m, i, a) => bell(c, mtof(m), t + i * 0.075, 0.25 * (1 + 0.03 * L), i === a.length - 1 ? 1.3 : 0.5));
     }),
     step: guard(9, (c, t) => { // « pop » étouffé
       tone(c.ac, { type: "triangle", f: 300, to: 140, t, atk: 0.003, dur: 0.06, vol: 0.12, dest: c.out });
