@@ -433,8 +433,8 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
         p.needsUpdate = true;
       }
 
+      grainMat.opacity = (0.65 + 0.15 * Math.sin(t * 1.7)) * blackK;
       if (!reducedMotion) {
-        grainMat.opacity = (0.65 + 0.15 * Math.sin(t * 1.7)) * blackK;
         const gp = grainGeo.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < grainN; i++) { let y = grainPos[i * 3 + 1]! - 0.04 * dt * (1 + tm * 5); if (y < 0.3) y = 4.5; grainPos[i * 3 + 1] = y; }
         gp.needsUpdate = true;
