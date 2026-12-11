@@ -639,6 +639,16 @@ html[data-theme="horror"].h-tense .crosshair { filter: drop-shadow(0 0 2px #000)
   html[data-theme="horror"] .btn--primary::after { transition: none; }
 }
 
+/* ---- Nouveautés : notes de dossier ---- */
+/* Sélecteurs à 0,3,1 : ils doivent battre `.screen h3` (marge, capitales) et `.screen ul` (retrait) plus haut. */
+html[data-theme="horror"] .screen .news__date { margin: 0; font-size: 0.95rem; letter-spacing: 0.08em; }
+html[data-theme="horror"] .screen .news__release-title { margin: 0; font-weight: 700; color: var(--c-ink); }
+html[data-theme="horror"] .screen .news__changes { padding-left: 0; list-style: none; }
+html[data-theme="horror"] .news__tag[data-kind="major"] { border-color: #8e150d; background: #5a0f0a; color: #f4e9d2; transform: rotate(-2deg); }
+html[data-theme="horror"] .news__tag[data-kind="minor"] { border-color: #6a5a44; background: transparent; }
+/* #e8604c sur --c-surface : 5,37:1 (le sang #9b1c12 n'atteint que 2,22:1) */
+html[data-theme="horror"] .news-dot { background: #e8604c; box-shadow: 0 0 8px rgba(232, 96, 76, 0.6); }
+
 /* ---- Responsive ---- */
 @media (max-width: 480px) {
   html[data-theme="horror"] .hud-lives::before { content: "Santé"; font-size: 0.7rem; }
