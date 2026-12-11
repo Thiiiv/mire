@@ -429,3 +429,25 @@ html body .menu__head .screen__title { font-size: clamp(1.6rem, 5.5vw, 2.4rem); 
 /* Pause / fin : les boutons restent visibles, la liste « À revoir » défile. */
 .end__review { flex: 1 1 auto; min-height: 0; max-height: none; }
 html body #end .end__review-list { max-height: none; overflow: visible; }
+
+/* ---------- Notes de version (écran « Nouveautés ») ---------- */
+/* Le panneau ne dépasse pas la fenêtre (max-height du .screen__panel) : seule la liste défile, « Retour » reste visible. */
+.news-btn { position: relative; }
+.news-dot { display: inline-block; width: 10px; height: 10px; margin-left: 8px; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 2px var(--c-surface); vertical-align: middle; }
+.news-dot[hidden] { display: none; }
+html body .screen__panel.news-panel { width: min(100%, 560px); }
+.news__list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px; }
+.news__date { margin: 0; font-size: 0.85rem; color: var(--c-ink-dim); }
+.news__release-title { font-weight: 700; }
+.news__changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.news__change { overflow-wrap: anywhere; }
+/* L'étiquette est du texte (Majeur / Mineur) : l'état ne repose pas sur la seule couleur. */
+.news__tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; border: var(--border-w) solid var(--c-border); }
+.news__tag[data-kind="major"] { background: var(--c-accent); color: var(--c-accent-ink); }
+.news__tag[data-kind="minor"] { background: transparent; color: var(--c-ink); }
+/* Paysage téléphone : « Jouer » et « Nouveautés » côte à côte pour ne pas manger la hauteur. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .menu__foot { flex-direction: row; flex-wrap: wrap; }
+  .menu__foot .screen__status { flex: 1 1 100%; }
+  .menu__foot .btn { flex: 1; width: auto; }
+}
