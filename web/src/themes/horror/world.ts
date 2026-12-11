@@ -2,13 +2,14 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { WorldCtx, WorldHandle } from "../types";
 import { mergeStatic } from "../../gfx/mergeStatic";
+import { scatterGrains } from "./grains";
 import { buildDecor } from "./decor";
 import { lam } from "./lam";
 import { createHorrorFx } from "./fx";
 import { createPresences } from "./presence";
 import { horrorState } from "./state";
 import {
-  bloodTexture, dotTexture, doorwayTexture, floorTexture, glowTexture, mulberry, peelTexture, plasterTexture,
+  beamTexture, bloodTexture, dotTexture, doorwayTexture, floorTexture, glowTexture, mulberry, peelTexture, plasterTexture,
   portraitTexture, rugTexture, wallpaperTexture, webTexture, woodTexture,
 } from "./textures";
 
@@ -232,10 +233,12 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
     placeMesh(g, wallFrame(s, t, 0.04), 0, 3.6, 0); stat.add(g);
   }
   // rayons de lune obliques
-  const shaftMat = mat(new THREE.MeshBasicMaterial({ color: 0x6a86b8, transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  const shaftMat = mat(new THREE.MeshBasicMaterial({ map: tex(beamTexture()), color: 0x6a86b8, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
   const shaftGeo = geo(new THREE.PlaneGeometry(2.2, 9));
   if (!low) for (const [s, t] of [[0, 14], [3, 8]] as const) {
     const m = new THREE.Mesh(shaftGeo, shaftMat); placeMesh(m, wallFrame(s, t, 2.2), 0, 2.2, 0); m.rotation.x = 0.4; stat.add(m);
+    // plan croisé à 90° : sans lui, le faisceau vu de face est une tache plate
+    const m2 = m.clone(); m2.rotateY(Math.PI / 2); stat.add(m2);
   }
 
   // embrasure sombre (les présences surgissent de la périphérie, voir presence.ts)
@@ -332,6 +335,18 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   const dustMat = mat(new THREE.PointsMaterial({ map: tex(dotTexture()), color: 0xd0d6e4, size: 0.09, transparent: true, opacity: 0.5, depthWrite: false, sizeAttenuation: true }));
   const dust = new THREE.Points(dustGeo, dustMat); dust.frustumCulled = false; root.add(dust);
 
+  // grains lisibles dans les rayons de lune (pulsation d'opacité unique : PointsMaterial n'a pas d'opacité par point)
+  const grainN = low ? 40 : 90, grainPer = Math.ceil(grainN / 2);
+  const grainPos = new Float32Array(grainN * 3);
+  [[0, 14], [3, 8]].forEach(([s, t], k) => {
+    const frame = wallFrame(s!, t!, 2.2), v = new THREE.Vector3();
+    const pts = scatterGrains(r, Math.min(grainPer, grainN - k * grainPer), { min: [-0.8, 0.5, -1.2], max: [0.8, 4.2, 1.2] });
+    for (let i = 0; i < pts.length / 3; i++) { v.fromArray(pts, i * 3).applyMatrix4(frame).toArray(grainPos, (k * grainPer + i) * 3); }
+  });
+  const grainGeo = geo(new THREE.BufferGeometry()); grainGeo.setAttribute("position", new THREE.BufferAttribute(grainPos, 3));
+  const grainMat = mat(new THREE.PointsMaterial({ map: tex(dotTexture()), color: 0xcfdcff, size: 0.16, transparent: true, opacity: 0.8, depthWrite: false, sizeAttenuation: true }));
+  const grains = new THREE.Points(grainGeo, grainMat); grains.frustumCulled = false; root.add(grains);
+
   // ---------- animation ----------
   const fwd = new THREE.Vector3();
   let tension = 0, tensionTarget = 0, relief = 0, blackout = 0, flare = 0, dip = 0, nextDip = 3 + r() * 4;
@@ -413,6 +428,13 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
           dustPos[j] = x; dustPos[j + 1] = y; dustPos[j + 2] = z;
         }
         p.needsUpdate = true;
+      }
+
+      if (!reducedMotion) {
+        grainMat.opacity = 0.65 + 0.15 * Math.sin(t * 1.7);
+        const gp = grainGeo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < grainN; i++) { let y = grainPos[i * 3 + 1]! - 0.04 * dt * (1 + tm * 5); if (y < 0.3) y = 4.5; grainPos[i * 3 + 1] = y; }
+        gp.needsUpdate = true;
       }
 
       camera.getWorldDirection(fwd);
