@@ -427,6 +427,15 @@ html[data-theme="cartoon"] #end[data-result="lose"] .end__score { background: va
 html[data-theme="cartoon"] .end__info { color: var(--c-ink); }
 html[data-theme="cartoon"] .end__review-title { font: 400 1.1rem var(--font-display); }
 
+/* ---------- Nouveautés ---------- */
+html[data-theme="cartoon"] .news__date { font-family: var(--font-display); color: var(--c-ink); }
+/* Marge droite : l'ombre des pilules ne doit pas être rognée par overflow-y */
+html[data-theme="cartoon"] .news__list { padding: 2px 6px 6px 2px; }
+html[data-theme="cartoon"] .news__tag { color: var(--c-ink); border: 3px solid var(--c-ink); box-shadow: 0 2px 0 var(--c-ink); }
+html[data-theme="cartoon"] .news__tag[data-kind="major"] { background: var(--ct-butter); color: var(--c-ink); }
+html[data-theme="cartoon"] .news__tag[data-kind="minor"] { background: var(--ct-mint); color: var(--c-ink); }
+html[data-theme="cartoon"] .news-dot { background: var(--ct-coral); box-shadow: none; border: 2px solid var(--c-ink); }
+
 /* ---------- Petits écrans ---------- */
 @media (max-width: 640px), (max-height: 500px) {
   /* Barre HUD compacte : les trois stats tiennent sur une ligne dès 360 px */
