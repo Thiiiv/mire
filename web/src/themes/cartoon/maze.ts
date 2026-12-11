@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { DoorState, MazeStyle, PaintDoorArgs } from "../types";
 import { INK, Kit } from "./kit";
+import { createReactions } from "./reactions";
 
 const INK_CSS = "#2b2d5b";
 // Palette pastel (CSS) des pièces de construction
@@ -211,4 +212,9 @@ export const CARTOON_MAZE: MazeStyle = {
   paintWall, paintFloor, paintCeiling, paintDoor,
   doorFrameColor: 0x2b2d5b,
   decorateRoom,
+  createFx: ctx => {
+    const kit = new Kit();
+    const r = createReactions({ parent: ctx.group, camera: ctx.camera, kit, low: !ctx.high, reduced: ctx.reduced });
+    return { setTension() {}, onAnswer: r.onAnswer, update: dt => r.update(dt), dispose() { r.dispose(); kit.dispose(); }, debug: r.debug };
+  },
 };
