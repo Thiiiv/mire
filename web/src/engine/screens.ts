@@ -1,5 +1,6 @@
 import type { BankSummary } from "@mire/shared";
 import type { Theme, ThemeId, ThemeLabels } from "../themes/types";
+import { CHANGELOG, KIND_LABEL, formatDate, hasUnseen, markSeen, readSeen } from "../changelog";
 import { h } from "./hud";
 import { DEFAULT_MODE, MODE_IDS, MODES, type ModeId } from "./modes";
 
@@ -41,6 +42,7 @@ export class Screens {
   readonly menuEl = h("section", "screen", undefined, { id: "menu", "aria-labelledby": "menu-title" });
   readonly pauseEl = h("section", "screen", undefined, { id: "pause", "aria-labelledby": "pause-title" });
   readonly endEl = h("section", "screen", undefined, { id: "end", "aria-labelledby": "end-title" });
+  readonly newsEl = h("section", "screen", undefined, { id: "news", "aria-labelledby": "news-title" });
 
   private logo = h("img", "menu__logo", undefined, { alt: "Mire", hidden: "" });
   private title = h("h1", "screen__title", undefined, { id: "menu-title" });
@@ -70,6 +72,10 @@ export class Screens {
   private endReview = h("div", "end__review");
   private replayBtn = h("button", "btn btn--primary", "Rejouer", { type: "button" });
   private endMenuBtn = h("button", "btn btn--ghost", "Menu", { type: "button" });
+  private newsBtn = h("button", "btn btn--ghost news-btn", "Nouveautés", { type: "button" });
+  private newsDot = h("span", "news-dot", undefined, { "aria-hidden": "true" });
+  private newsSr = h("span", "sr-only", " (nouveau)");
+  private newsCloseBtn = h("button", "btn btn--primary", "Retour", { type: "button" });
   private banks: BankSummary[] = [];
   private themeBtns = new Map<ThemeId, HTMLButtonElement>();
   private stored = readStored();
@@ -140,7 +146,15 @@ export class Screens {
       h("p", "screen__help help-desktop", "Clic pour tirer, ZQSD / WASD / flèches pour bouger, E pour valider, Échap pour la pause."),
       h("p", "screen__help help-touch", "Joystick à gauche, glisse à droite pour viser, bouton TIR pour tirer."),
     );
-    foot.append(this.status, this.playBtn);
+    this.newsBtn.append(this.newsDot, this.newsSr);
+    this.refreshNewsBadge();
+    this.newsBtn.addEventListener("click", () => this.openNews());
+    this.newsCloseBtn.addEventListener("click", () => this.closeNews());
+    // Écouteur global : le focus peut être sur body après un clic. Screens vit autant que la page.
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !this.newsEl.hidden) { e.preventDefault(); this.closeNews(); }
+    });
+    foot.append(this.status, this.playBtn, this.newsBtn);
     panel.append(head, body, foot);
     this.menuEl.append(panel);
 
@@ -156,7 +170,40 @@ export class Screens {
     ep.append(this.endTitle, this.endScore, this.endInfo, this.endReview, this.replayBtn, this.endMenuBtn);
     this.endEl.append(ep);
 
-    for (const s of [this.menuEl, this.pauseEl, this.endEl]) { s.hidden = true; host.append(s); }
+    this.newsEl.append(this.buildNews());
+
+    for (const s of [this.menuEl, this.pauseEl, this.endEl, this.newsEl]) { s.hidden = true; host.append(s); }
+  }
+
+  private buildNews(): HTMLElement {
+    const panel = h("div", "panel screen__panel news-panel");
+    const list = h("div", "news__list", undefined, { role: "region", "aria-label": "Notes de version", tabindex: "0" });
+    for (const r of CHANGELOG) {
+      const rel = h("article", "news__release");
+      const date = h("h3", "news__date");
+      date.append(h("time", "", formatDate(r.date), { datetime: r.date }));
+      const ul = h("ul", "news__changes");
+      for (const c of r.changes) {
+        const li = h("li", "news__change");
+        li.append(h("span", "news__tag", KIND_LABEL[c.kind], { "data-kind": c.kind }), document.createTextNode(c.text));
+        ul.append(li);
+      }
+      rel.append(date, h("p", "news__release-title", r.title), ul);
+      list.append(rel);
+    }
+    panel.append(h("h2", "screen__title", "Nouveautés", { id: "news-title" }), list, this.newsCloseBtn);
+    return panel;
+  }
+
+  private openNews() { markSeen(); this.refreshNewsBadge(); this.show("news"); }
+
+  private closeNews() { this.show("menu"); this.newsBtn.focus({ preventScroll: true }); } // focus rendu au bouton d'origine
+
+  /** Le point « nouveau » (et son équivalent lecteur d'écran) n'apparaît que si la dernière version n'a pas été vue. */
+  refreshNewsBadge() {
+    const fresh = hasUnseen(readSeen());
+    this.newsDot.hidden = !fresh;
+    this.newsSr.hidden = !fresh;
   }
 
   /** Le logo remplace visuellement le titre, qui reste lu par les lecteurs d'écran. */
@@ -188,11 +235,12 @@ export class Screens {
   setActiveTheme(id: ThemeId) { this.themeBtns.forEach((b, k) => b.setAttribute("aria-checked", String(k === id))); }
 
   /** Un seul écran visible : null masque tout. Le focus passe au bouton principal (navigation clavier / lecteur d'écran). */
-  show(which: "menu" | "pause" | "end" | null) {
+  show(which: "menu" | "pause" | "end" | "news" | null) {
     this.menuEl.hidden = which !== "menu";
     this.pauseEl.hidden = which !== "pause";
     this.endEl.hidden = which !== "end";
-    const focus = which === "menu" ? (this.playBtn.disabled ? this.bankSel : this.playBtn) : which === "pause" ? this.resumeBtn : which === "end" ? this.replayBtn : null;
+    this.newsEl.hidden = which !== "news";
+    const focus = which === "menu" ? (this.playBtn.disabled ? this.bankSel : this.playBtn) : which === "pause" ? this.resumeBtn : which === "end" ? this.replayBtn : which === "news" ? this.newsCloseBtn : null;
     focus?.focus({ preventScroll: true });
   }
 
