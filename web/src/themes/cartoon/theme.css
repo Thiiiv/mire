@@ -367,6 +367,13 @@ html[data-theme="cartoon"] .crosshair::after { content: none; }
 html[data-theme="cartoon"] .flash[data-result="ok"] { background: radial-gradient(circle at center, transparent 35%, rgba(142, 240, 184, .6)); }
 html[data-theme="cartoon"] .flash[data-result="ko"] { background: radial-gradient(circle at center, transparent 35%, rgba(255, 140, 140, .6)); }
 
+/* Étalonnage : chaleur de fin de journée. Filtre sur le canvas WebGL = passe de composition plein écran : coupé en « lite » (comme l'Horreur, horror/theme.css:497). */
+html[data-theme="cartoon"][data-perf="full"] .stage-canvas { filter: saturate(1.08) contrast(1.03); }
+html[data-theme="cartoon"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(255, 170, 120, 0.12) 100%);
+}
+
 /* ---------- Contrôles tactiles ---------- */
 html[data-theme="cartoon"] .touch-controls { font-family: var(--font-display); color: var(--c-ink); }
 html[data-theme="cartoon"] .touch-stick {
