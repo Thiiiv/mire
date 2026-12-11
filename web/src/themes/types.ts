@@ -34,7 +34,7 @@ export interface WorldHandle {
   /** Tension du jeu, 0 (calme) → 1 (dernier point de vie). Le thème l'utilise pour monter l'angoisse / l'énergie. */
   setTension?(t: number): void;
   /** Événement de réponse : le monde peut réagir (apparition, confettis, flash de bougie…). */
-  onAnswer?(correct: boolean): void;
+  onAnswer?(correct: boolean, streak?: number): void;
   /** Doit retirer TOUT ce que buildWorld a ajouté à la scène et libérer géométries/matériaux/textures. */
   dispose(): void;
 }
@@ -46,7 +46,9 @@ export interface WeaponHandle {
   dispose(): void;
 }
 export interface Sfx {
-  shoot(): void; hit(): void; select(): void; correct(): void; wrong(): void; ui(): void;
+  shoot(): void; hit(pan?: number): void; select(pan?: number): void; correct(streak?: number): void; wrong(): void; ui(): void;
+  /** Pas du joueur, optionnel. */
+  step?(): void;
   startAmbience(): void; stopAmbience(): void;
   /** Même échelle que WorldHandle.setTension : la musique/ambiance s'intensifie avec la tension. */
   setTension?(t: number): void;
@@ -56,6 +58,20 @@ export interface Sfx {
 
 export type DoorState = "closed" | "selected" | "open-good" | "open-bad" | "dim";
 export interface PaintDoorArgs { g: CanvasRenderingContext2D; width: number; height: number; state: DoorState }
+
+export interface MazeFxCtx {
+  group: THREE.Group; camera: THREE.PerspectiveCamera;
+  hemi: THREE.HemisphereLight; torch: THREE.PointLight | null; ceilLight: THREE.PointLight | null;
+  high: boolean; reduced(): boolean;
+}
+export interface MazeFx {
+  setTension(t: number): void;
+  onAnswer(correct: boolean, streak: number): void;
+  update(dt: number, elapsed: number): void;
+  dispose(): void;
+  /** Mesures pour `__arena.round()` (dev uniquement). */
+  debug?(): Record<string, unknown>;
+}
 
 /**
  * Habillage du mode LABYRINTHE (le moteur construit la géométrie : salles, murs, portes ; le thème fournit l'apparence).
@@ -77,6 +93,8 @@ export interface MazeStyle {
   doorFrameColor: number;
   /** Décor optionnel posé dans chaque salle (moteur : `place` retourne la position monde d'un point de la salle). */
   decorateRoom?(room: THREE.Group, rng: () => number, size: { w: number; d: number; h: number }): void;
+  /** Effets vivants du round (réactions, tension) : absent = aucun. */
+  createFx?(ctx: MazeFxCtx): MazeFx;
 }
 
 /** Textes de l'interface qui changent de ton selon le thème. Tout en français. */

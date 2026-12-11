@@ -71,6 +71,8 @@ export interface Round {
   repaint(): void;
   /** Tension 0..1 (cf. engine/tension.ts) pour les effets propres au round. */
   setTension(t: number): void;
+  /** Verdict de la question (Labyrinthe : le monde du thème est désactivé, le round relaie au décor). */
+  onAnswer?(correct: boolean, streak: number): void;
   /** Point monde à viser pour un choix / VALIDER (tests, démos). */
   aimPoint(kind: "option" | "validate", index: number): THREE.Vector3 | null;
   /** Données de diagnostic pour le hook de test `window.__arena`. */

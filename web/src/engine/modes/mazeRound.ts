@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { DoorState, MazeStyle, TargetState } from "../../themes/types";
+import type { DoorState, MazeFx, MazeStyle, TargetState } from "../../themes/types";
 import type { Aabb } from "../collision";
 import { canvasSize } from "../layout";
 import { mergeStatic } from "../../gfx/mergeStatic";
@@ -94,6 +94,11 @@ export class MazeRound implements Round {
   private readonly group = new THREE.Group();
   private readonly doors: DoorView[] = [];
   private readonly lights: THREE.Light[] = [];
+  private hemi!: THREE.HemisphereLight;
+  private torch: THREE.PointLight | null = null;
+  private ceilLight: THREE.PointLight | null = null;
+  private fx: MazeFx | null = null;
+  private elapsed = 0;
   private readonly framesRoot = new THREE.Group();
   private pickList: THREE.Object3D[] | null = null;
   private readonly faceMats: Map<DoorState, THREE.Material>;
@@ -162,6 +167,15 @@ export class MazeRound implements Round {
       this.group.add(mergeStatic(decor, g => !!g.userData.shared), decor);
     } catch (e) {
       console.warn("decorateRoom a échoué :", e);
+    }
+
+    try {
+      this.fx = this.style.createFx?.({
+        group: this.group, camera: host.stage.camera, hemi: this.hemi, torch: this.torch, ceilLight: this.ceilLight,
+        high: this.high, reduced: () => host.reduced(),
+      }) ?? null;
+    } catch (e) {
+      console.warn("createFx a échoué :", e);
     }
 
     // Arrivée : fondu depuis le noir (sans animation si mouvement réduit).
@@ -303,6 +317,7 @@ export class MazeRound implements Round {
     const { stage } = this.host;
     const a = this.style.ambient;
     const hemi = new THREE.HemisphereLight(a.sky, a.ground, a.intensity);
+    this.hemi = hemi;
     this.group.add(hemi);
     this.lights.push(hemi);
     const pl = this.style.playerLight;
@@ -310,6 +325,7 @@ export class MazeRound implements Round {
       const light = new THREE.PointLight(pl.color, pl.intensity, pl.distance, 2);
       light.position.z = TORCH_BACK;
       stage.camera.add(light); // la torche suit la tête du joueur
+      this.torch = light;
       this.lights.push(light);
     }
     // Qualité « low » : au plus 2 lumières (hémisphère + torche). « high » : + lustre et lumière de porte (intensité 0 tant
@@ -319,6 +335,7 @@ export class MazeRound implements Round {
       const ceilLight = new THREE.PointLight(a.sky, a.intensity * 0.6, Math.max(w, d) * 1.6, 2);
       ceilLight.position.set(0, h - 0.8, 0);
       this.doorLight = new THREE.PointLight(0x6dff9c, 0, 11, 2);
+      this.ceilLight = ceilLight;
       this.group.add(ceilLight, this.doorLight);
       this.lights.push(ceilLight, this.doorLight);
     }
@@ -471,6 +488,7 @@ export class MazeRound implements Round {
   }
 
   update(dt: number, interactive: boolean) {
+    this.fx?.update(dt, (this.elapsed += dt)); // avant stepLeaving : les effets continuent pendant la sortie
     const reduced = this.host.reduced();
     for (const v of this.doors) {
       if (v.angle !== v.targetAngle) {
@@ -552,7 +570,10 @@ export class MazeRound implements Round {
     const k = 1 - FOG_TENSION * Math.max(0, Math.min(1, t));
     this.fog.near = this.fogBase.near * k;
     this.fog.far = Math.max(this.fogMin, this.fogBase.far * k);
+    this.fx?.setTension(t);
   }
+
+  onAnswer(correct: boolean, streak: number) { this.fx?.onAnswer(correct, streak); }
 
   aimPoint(kind: "option" | "validate", index: number): THREE.Vector3 | null {
     if (kind === "validate") return null;
@@ -566,7 +587,7 @@ export class MazeRound implements Round {
     return {
       kind: "maze", seed: r.seed, w: r.w, d: r.d, h: r.h, fade: this.fade, leaving: !!this.leaving, quality: this.high ? "high" : "low",
       lights: this.lights.length, fog: [this.fog.near, this.fog.far], spawn: r.spawn, exit: this.exit, walkable: p.walkable.length,
-      inCorridor: corridorOf(r, p.x, p.z)?.index ?? null,
+      inCorridor: corridorOf(r, p.x, p.z)?.index ?? null, fx: this.fx?.debug?.() ?? null,
       doors: this.doors.map(v => ({
         index: v.pl.index, kind: v.pl.kind, letter: v.pl.letter, wall: v.pl.wall, u: +v.pl.u.toFixed(2), x: +v.pl.x.toFixed(2), z: +v.pl.z.toFixed(2),
         state: v.state, angle: +v.angle.toFixed(2), panel: [v.pl.panel.w, v.pl.panel.h], opened: v.opened?.kind ?? null, corridor: !!v.corridor,
@@ -578,6 +599,7 @@ export class MazeRound implements Round {
     if (this.disposed) return;
     this.disposed = true;
     const { scene, camera } = this.host.stage;
+    try { this.fx?.dispose(); } catch (e) { console.warn("fx.dispose a échoué :", e); }
     scene.remove(this.group);
     for (const l of this.lights) if (l.parent === camera) camera.remove(l);
     scene.background = null;

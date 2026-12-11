@@ -48,13 +48,18 @@ export async function renderMusic(theme: ThemeKey, sc: Scenario, seed: number, s
   return { theme, scenario: sc.name, a, eventsPerMin: (total / seconds) * 60, kinds, renderMs: performance.now() - t0 };
 }
 
-const SFX_NAMES = ["shoot", "hit", "select", "correct", "wrong", "ui"] as const;
-export async function renderSfx(theme: ThemeKey, name: (typeof SFX_NAMES)[number]): Promise<SfxResult> {
+const SFX_CASES: { name: string; play(s: Sfx): void }[] = [
+  { name: "shoot", play: s => s.shoot() }, { name: "hit", play: s => s.hit() }, { name: "select", play: s => s.select() },
+  { name: "wrong", play: s => s.wrong() }, { name: "ui", play: s => s.ui() }, { name: "step", play: s => s.step?.() },
+  { name: "correct×1", play: s => s.correct(1) }, { name: "correct×3", play: s => s.correct(3) }, { name: "correct×5", play: s => s.correct(5) },
+  { name: "hit pan -1", play: s => s.hit(-1) }, { name: "hit pan +1", play: s => s.hit(1) },
+];
+export async function renderSfx(theme: ThemeKey, c: (typeof SFX_CASES)[number]): Promise<SfxResult> {
   const ac = new OfflineAudioContext(2, SR * 3, SR);
   const sfx = (theme === "horror" ? createHorrorSfx : createCartoonSfx)(() => ac as unknown as AudioContext);
-  sfx[name]();
+  c.play(sfx);
   const buf = await ac.startRendering();
-  return { theme, name, a: analyze(buf.getChannelData(0), buf.getChannelData(1), SR) };
+  return { theme, name: c.name, a: analyze(buf.getChannelData(0), buf.getChannelData(1), SR) };
 }
 
 const HORROR_EVENTS: HorrorEvent[] = ["creak", "drip", "thud", "whisper", "gust", "buzz", "box", "cluster"];
@@ -106,7 +111,7 @@ async function runAll(): Promise<void> {
         renderTables(music, sfx);
       }
     }
-    for (const theme of ["horror", "cartoon"] as const) for (const n of SFX_NAMES) sfx.push(await renderSfx(theme, n));
+    for (const theme of ["horror", "cartoon"] as const) for (const c of SFX_CASES) sfx.push(await renderSfx(theme, c));
     events.push(...(await renderHorrorEvents()));
     renderTables(music, sfx, events);
     status.textContent = "terminé";
@@ -131,7 +136,7 @@ for (const theme of ["horror", "cartoon"] as const) {
   box.append(Object.assign(document.createElement("b"), { textContent: theme }));
   const btn = (label: string, fn: () => void): void => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; box.append(b); };
   btn("ambiance ▶", () => sfx.startAmbience()); btn("ambiance ■", () => sfx.stopAmbience());
-  for (const n of SFX_NAMES) btn(n, () => sfx[n]());
+  for (const c of SFX_CASES) btn(c.name, () => c.play(sfx));
   const tension = document.createElement("input"); tension.type = "range"; tension.min = "0"; tension.max = "1"; tension.step = "0.01"; tension.value = "0";
   tension.oninput = () => sfx.setTension?.(Number(tension.value));
   const vol = document.createElement("input"); vol.type = "range"; vol.min = "0"; vol.max = "1"; vol.step = "0.01"; vol.value = "0.7";
