@@ -210,6 +210,7 @@ export const CARTOON_MAZE: MazeStyle = {
   ambient: { sky: 0xfff4e6, ground: 0xe8d4f0, intensity: 2.3 },
   playerLight: null,
   paintWall, paintFloor, paintCeiling, paintDoor,
+  wallImage: "textures/cartoon-wall.webp",
   doorFrameColor: 0x2b2d5b,
   decorateRoom,
   createFx: ctx => {
