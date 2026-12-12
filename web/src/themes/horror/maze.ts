@@ -248,6 +248,7 @@ export const HORROR_MAZE: MazeStyle = {
   ambient: { sky: 0x6678a4, ground: 0x3c2c22, intensity: 1.7 },
   playerLight: { color: 0xffe6c0, intensity: 70, distance: 18 },
   paintWall, paintFloor, paintCeiling, paintDoor,
+  wallImage: "textures/horror-wall.webp",
   doorFrameColor: 0x24160c,
   decorateRoom,
   createFx: createHorrorMazeFx,

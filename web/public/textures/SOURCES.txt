@@ -1,0 +1,1 @@
+horror-wall.webp origine=générée avec Nano Banana, variante Horreur 1, 2026-12-12, conversion=scripts/textures-webp.mjs (ImageMagick/libwebp), qualité=Q76, raccord vu : oui, sha256(source)=f91379fb2aeae46379b49b96c260f0eecb80505de08e90706d4506b4c22a7e63 Q=76 taille=183756 budget=200000 1024x1024 ratioH 0.69 ratioV 1.06 winH 11.91 winV 17.13 : ok
