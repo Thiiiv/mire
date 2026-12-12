@@ -9,6 +9,7 @@ import type { Input } from "./input";
 import { ArenaRound } from "./modes/arenaRound";
 import { MODES, type ModeDef, type Round, type RoundHost } from "./modes";
 import { roomSeed } from "./modes/mazeGen";
+import { wallImageAllowed } from "./modes/mazeTextures";
 import { createWalk, enterDoor, multiHint, type WalkState } from "./modes/mazeLogic";
 import { ARENA_BOUNDS, Player } from "./player";
 import { prefersReducedMotion, type Stage } from "./scene";
@@ -124,6 +125,8 @@ export class Game {
   applyTheme(theme: Theme) {
     this.sfx.stopAmbience();
     this.stage.setTheme(theme);
+    // Préchauffe le cache HTTP : l'image des murs est alors déjà là quand la première salle la demande (évite un saut canvas -> image).
+    if (theme.maze.wallImage && wallImageAllowed(location.protocol)) new Image().src = theme.maze.wallImage;
     this.effects.setPalette(theme.particleColors, theme.tracerColor);
     this.sfx = theme.createSfx(getAudio);
     this.sfx.setVolume?.(this.volume);
