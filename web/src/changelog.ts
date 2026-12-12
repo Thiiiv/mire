@@ -10,9 +10,8 @@ export const KIND_LABEL: Record<ChangeKind, string> = { major: "Majeur", minor: 
 export const CHANGELOG: readonly Release[] = [
   {
     date: "2026-12-12",
-    title: "Quatre réponses au maximum, et un jeu plus vivant",
+    title: "Un jeu plus vivant",
     changes: [
-      { kind: "major", text: "Chaque question propose au plus 4 réponses : toutes les bonnes réponses sont gardées, complétées par des mauvaises tirées au hasard. Les questions qui ont plus de 4 bonnes réponses ne sont plus posées.", shot: { src: "quatre-reponses-cartoon.webp", alt: "Arène Cartoon : une question et quatre panneaux de réponse, de A à D." } },
       { kind: "major", text: "Labyrinthe, ambiance Horreur : la torche vacille, l'écran s'assombrit et rougit quand tu perds des vies, et une mauvaise réponse coupe la lumière un instant.", shot: { src: "labyrinthe-horreur-tension.webp", alt: "Labyrinthe Horreur : couloir sombre dont les bords de l'écran rougissent." } },
       { kind: "major", text: "Labyrinthe, ambiance Cartoon : une pluie de confettis fête une bonne réponse, un nuage « boing » sanctionne une mauvaise.", shot: { src: "labyrinthe-cartoon-confettis.webp", alt: "Labyrinthe Cartoon : des confettis colorés retombent devant les panneaux de réponse." } },
       { kind: "major", text: "Enchaîner les bonnes réponses s'entend : le son monte d'un cran à chaque série, et dans le Labyrinthe Cartoon les confettis se multiplient." },
@@ -20,6 +19,13 @@ export const CHANGELOG: readonly Release[] = [
       { kind: "minor", text: "Ambiance Cartoon : couleurs plus chaudes et bords légèrement adoucis." },
       { kind: "minor", text: "Ambiance Horreur : les rayons de lune et la poussière en suspension sont enfin visibles.", shot: { src: "horreur-rayons-de-lune.webp", alt: "Pièce en ambiance Horreur : un faisceau bleuté de lune traverse la pièce, avec des grains de poussière." } },
       { kind: "minor", text: "Ambiance Cartoon : des particules flottent dans l'air et le soleil projette ses rayons.", shot: { src: "cartoon-particules-soleil.webp", alt: "Arène Cartoon : de petites particules colorées flottent devant les panneaux, sous un rayon de soleil." } },
+    ],
+  },
+  {
+    date: "2026-12-11",
+    title: "Quatre réponses au maximum",
+    changes: [
+      { kind: "major", text: "Chaque question propose au plus 4 réponses : toutes les bonnes réponses sont gardées, complétées par des mauvaises tirées au hasard. Les questions qui ont plus de 4 bonnes réponses ne sont plus posées.", shot: { src: "quatre-reponses-cartoon.webp", alt: "Arène Cartoon : une question et quatre panneaux de réponse, de A à D." } },
     ],
   },
   {

@@ -23,6 +23,7 @@ describe("contenu du changelog", () => {
 
   it("les dates sont uniques et strictement décroissantes", () => {
     for (let i = 1; i < CHANGELOG.length; i++) expect(CHANGELOG[i - 1]!.date > CHANGELOG[i]!.date).toBe(true);
+    expect(new Set(CHANGELOG.map(r => r.date)).size).toBe(CHANGELOG.length);
   });
 
   it("chaque version contient au moins un changement Majeur, et les étiquettes sont par changement", () => {
@@ -43,7 +44,7 @@ describe("contenu du changelog", () => {
 
   it("latestDate est la première entrée, l'ordre est décroissant", () => {
     expect(latestDate()).toBe("2026-12-12");
-    expect(CHANGELOG[1]!.date).toBe("2026-12-10");
+    expect(CHANGELOG.map(r => r.date)).toEqual(["2026-12-12", "2026-12-11", "2026-12-10"]);
   });
 });
 
