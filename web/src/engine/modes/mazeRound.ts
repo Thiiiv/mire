@@ -8,10 +8,13 @@ import {
   ALCOVE_END_GAP, ALCOVE_PEDESTAL, approachPoint, corridorOf, corridorRect, doorContact, DOOR_H, END_VIEW_DIST, generateRoom, mulberry32, NEXT_LABEL, PLAYER_R, roomBounds, wallOpenings, wallRects,
   type DoorPlacement, type RoomLayout, type WallId,
 } from "./mazeGen";
+import { loadWallImage, rectUvOffset } from "./mazeTextures";
 import type { PickResult, Round, RoundHost, RoundInit } from "./types";
 
-/** Côté (unités monde) d'une répétition de la texture 512 px des murs/sols. */
+/** Côté (unités monde) d'une répétition de la texture des murs/sols (512 px en repli canvas). */
 const TILE = 4;
+/** Taille du repli canvas peint par le thème. */
+const FALLBACK_PX = 512;
 /** Torche reculée derrière la caméra (qui regarde -z) : à 1 m d'un mur elle n'éblouit plus. */
 const TORCH_BACK = 1.2;
 const CORRIDOR_LEN = { exit: 5, dead: 6, alcove: 3.2 } as const;
@@ -139,7 +142,7 @@ export class MazeRound implements Round {
     if (!assets) {
       const mk = (paint: (g: CanvasRenderingContext2D) => void) => this.paintedTexture(paint);
       const paintCeil = this.style.paintCeiling ?? this.style.paintWall;
-      const wallT = mk(g => this.style.paintWall(g, 512)), floorT = mk(g => this.style.paintFloor(g, 512)), ceilT = mk(g => paintCeil(g, 512));
+      const wallT = mk(g => this.style.paintWall(g, FALLBACK_PX)), floorT = mk(g => this.style.paintFloor(g, FALLBACK_PX)), ceilT = mk(g => paintCeil(g, FALLBACK_PX));
       const a: RoomAssets = {
         wall: new THREE.MeshLambertMaterial({ map: wallT }), floor: new THREE.MeshLambertMaterial({ map: floorT }), ceil: new THREE.MeshLambertMaterial({ map: ceilT }),
         edge: new THREE.MeshLambertMaterial({ color: this.style.doorFrameColor }), faces: new Map(), textures: [wallT, floorT, ceilT],
@@ -147,6 +150,11 @@ export class MazeRound implements Round {
       for (const m of [a.wall, a.floor, a.ceil, a.edge]) m.userData.shared = true;
       for (const t of a.textures) t.userData.shared = true;
       assets = { style: this.style, high: this.high, a };
+      if (this.style.wallImage) {
+        const cache = assets;
+        const aniso = this.high ? Math.min(16, host.stage.renderer.capabilities.getMaxAnisotropy()) : 1;
+        void loadWallImage(this.style.wallImage, location.protocol, aniso, a.wall, a.textures, () => assets === cache);
+      }
     }
     const a = assets.a;
     this.wallMat = a.wall; this.floorMat = a.floor; this.ceilMat = a.ceil; this.edgeMat = a.edge; this.faceMats = a.faces;
@@ -187,7 +195,7 @@ export class MazeRound implements Round {
 
   private paintedTexture(paint: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
     const c = document.createElement("canvas");
-    c.width = c.height = 512;
+    c.width = c.height = FALLBACK_PX;
     const g = c.getContext("2d");
     if (g) paint(g);
     const tx = new THREE.CanvasTexture(c);
@@ -197,16 +205,17 @@ export class MazeRound implements Round {
     return tx;
   }
 
-  /** Plan w×h dont les UV sont mis à l'échelle : la texture se répète tous les TILE mètres (pas d'étirement). */
-  private plane(w: number, h: number, mat: THREE.Material, uvOffset = 0): THREE.Mesh {
+  /** Plan w×h dont les UV sont mis à l'échelle : la texture se répète tous les `tile` mètres (pas d'étirement). */
+  private plane(w: number, h: number, mat: THREE.Material, uOffset = 0, vOffset = 0, tile = TILE): THREE.Mesh {
     const geo = new THREE.PlaneGeometry(w, h);
     const uv = geo.getAttribute("uv") as THREE.BufferAttribute;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (w / TILE) + uvOffset, uv.getY(i) * (h / TILE));
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (w / tile) + uOffset, uv.getY(i) * (h / tile) + vOffset);
     return new THREE.Mesh(geo, mat);
   }
 
   private buildShell() {
     const { w, d, h } = this.room;
+    const wallTile = this.style.wallTile ?? TILE;
     // Coque statique : tout est construit dans `shell` puis fusionné (1 draw call par matériau : sol, plafond, murs).
     const shell = new THREE.Group();
     const floor = this.plane(w, d, this.floorMat);
@@ -214,7 +223,7 @@ export class MazeRound implements Round {
     const ceil = this.plane(w, d, this.ceilMat);
     ceil.rotation.x = Math.PI / 2;
     ceil.position.y = h;
-    const back = this.plane(w, h, this.wallMat);
+    const back = this.plane(w, h, this.wallMat, 0, 0, wallTile);
     back.rotation.y = Math.PI;
     back.position.set(0, h / 2, d / 2);
     shell.add(floor, ceil, back);
@@ -230,7 +239,7 @@ export class MazeRound implements Round {
       g.position.set(...frames[wall].pos);
       g.rotation.y = frames[wall].rotY;
       for (const r of wallRects(length, h, DOOR_H, openings)) {
-        const m = this.plane(r.u1 - r.u0, r.v1 - r.v0, this.wallMat, r.u0 / TILE);
+        const m = this.plane(r.u1 - r.u0, r.v1 - r.v0, this.wallMat, ...rectUvOffset(r, wallTile), wallTile);
         m.position.set((r.u0 + r.u1) / 2, (r.v0 + r.v1) / 2, 0);
         g.add(m);
       }
@@ -348,6 +357,7 @@ export class MazeRound implements Round {
   private buildCorridor(v: DoorView, kind: CorridorKind, retained: boolean) {
     this.disposeCorridor(v);
     const L = CORRIDOR_LEN[kind], W = v.pl.w, H = DOOR_H;
+    const wallTile = this.style.wallTile ?? TILE;
     const g = new THREE.Group();
     const floor = this.plane(W, L, this.floorMat);
     floor.rotation.x = -Math.PI / 2;
@@ -356,10 +366,10 @@ export class MazeRound implements Round {
     ceil.rotation.x = Math.PI / 2;
     ceil.position.set(0, H, -L / 2);
     // Murs raccourcis de 0,25 m côté porte : les montants (profondeur 0,5 centrée sur le seuil) les recouvraient en coplanaire.
-    const left = this.plane(L - 0.25, H, this.wallMat);
+    const left = this.plane(L - 0.25, H, this.wallMat, 0, 0, wallTile);
     left.rotation.y = Math.PI / 2;
     left.position.set(-W / 2, H / 2, -(L + 0.25) / 2);
-    const right = this.plane(L - 0.25, H, this.wallMat);
+    const right = this.plane(L - 0.25, H, this.wallMat, 0, 0, wallTile);
     right.rotation.y = -Math.PI / 2;
     right.position.set(W / 2, H / 2, -(L + 0.25) / 2);
     g.add(floor, ceil, left, right);
@@ -375,7 +385,7 @@ export class MazeRound implements Round {
       }
     } else {
       // Cul-de-sac / alcôve : mur plein au fond, même matière que la salle (aucun éclairage spécial = ambiance du thème).
-      const end = this.plane(W, H, this.wallMat);
+      const end = this.plane(W, H, this.wallMat, 0, 0, wallTile);
       end.position.set(0, H / 2, -L);
       g.add(end);
       if (kind === "alcove") {

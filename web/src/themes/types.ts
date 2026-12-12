@@ -83,10 +83,14 @@ export interface MazeStyle {
   ambient: { sky: number; ground: number; intensity: number };
   /** Lumière portée par le joueur (torche) ou null. */
   playerLight: { color: number; intensity: number; distance: number } | null;
-  /** Textures de 512×512 px, répétables (mosaïque) : le moteur les applique aux murs, sols, plafonds. */
+  /** Repli canvas de 512×512 px, répétable (mosaïque) : le moteur l'applique aux murs, sols, plafonds. */
   paintWall(g: CanvasRenderingContext2D, size: number): void;
   paintFloor(g: CanvasRenderingContext2D, size: number): void;
   paintCeiling?(g: CanvasRenderingContext2D, size: number): void;
+  /** URL relative (« textures/x.webp », comme brand/ et news/) d'une image répétable 1024² qui remplace paintWall une fois chargée. */
+  wallImage?: string;
+  /** Mètres par répétition du mur (défaut 4). */
+  wallTile?: number;
   /** Peint le battant d'une porte (sans texte), width×height pixels, selon l'état. */
   paintDoor(a: PaintDoorArgs): void;
   /** Couleur (hex) de l'encadrement des portes. */
