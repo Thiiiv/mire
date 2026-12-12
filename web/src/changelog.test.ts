@@ -42,7 +42,7 @@ describe("contenu du changelog", () => {
   });
 
   it("latestDate est la première entrée, l'ordre est décroissant", () => {
-    expect(latestDate()).toBe("2026-12-11");
+    expect(latestDate()).toBe("2026-12-12");
     expect(CHANGELOG[1]!.date).toBe("2026-12-10");
   });
 });

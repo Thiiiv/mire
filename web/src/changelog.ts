@@ -9,7 +9,7 @@ export const KIND_LABEL: Record<ChangeKind, string> = { major: "Majeur", minor: 
 /** Ajouter une entrée en TÊTE à chaque livraison visible (date unique, strictement décroissante). Rien ne le force : voir changelog.test.ts pour les garde-fous de forme. */
 export const CHANGELOG: readonly Release[] = [
   {
-    date: "2026-12-11",
+    date: "2026-12-12",
     title: "Quatre réponses au maximum",
     changes: [
       { kind: "major", text: "Chaque question propose au plus 4 réponses : toutes les bonnes réponses sont gardées, complétées par des mauvaises tirées au hasard. Les questions qui ont plus de 4 bonnes réponses ne sont plus posées.", shot: { src: "quatre-reponses-cartoon.webp", alt: "Arène Cartoon : une question et quatre panneaux de réponse, de A à D." } },
