@@ -12,6 +12,7 @@ export const CHANGELOG: readonly Release[] = [
     date: "2026-12-12",
     title: "Un jeu plus vivant",
     changes: [
+      { kind: "major", text: "Labyrinthe : les murs ont de vraies textures dessinées, dans les deux ambiances. Papier peint sombre et abîmé en Horreur, étoiles, nuages et formes pastel en Cartoon.", shot: { src: "labyrinthe-textures-cartoon.webp", alt: "Labyrinthe Cartoon : un mur tapissé d'étoiles, de nuages et de formes pastel, avec trois panneaux de réponse au-dessus de leurs portes." } },
       { kind: "major", text: "Labyrinthe, ambiance Horreur : la torche vacille, l'écran s'assombrit et rougit quand tu perds des vies, et une mauvaise réponse coupe la lumière un instant.", shot: { src: "labyrinthe-horreur-tension.webp", alt: "Labyrinthe Horreur : couloir sombre dont les bords de l'écran rougissent." } },
       { kind: "major", text: "Labyrinthe, ambiance Cartoon : une pluie de confettis fête une bonne réponse, un nuage « boing » sanctionne une mauvaise.", shot: { src: "labyrinthe-cartoon-confettis.webp", alt: "Labyrinthe Cartoon : des confettis colorés retombent devant les panneaux de réponse." } },
       { kind: "major", text: "Enchaîner les bonnes réponses s'entend : le son monte d'un cran à chaque série, et dans le Labyrinthe Cartoon les confettis se multiplient." },
