@@ -6,6 +6,7 @@
   {
    "topic": "ICMP et ports",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel port faut-il ouvrir dans une ACL pour autoriser un ping ?",
    "explanation": "Aucun : ICMP est un protocole de couche réseau (numéro 1), sans port. On autorise les messages echo et echo-reply.",
    "choices": [
@@ -30,6 +31,7 @@
   {
    "topic": "Wildcard",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel masque générique (wildcard) désigne un réseau /26 dans une ACL ?",
    "explanation": "Le wildcard est l'inverse du masque : 255.255.255.192 donne 0.0.0.63. Piège : écrire le masque tel quel ou 0.0.0.255 (/24).",
    "choices": [
@@ -54,6 +56,7 @@
   {
    "topic": "Lecture d'ACL",
    "type": "single",
+   "level": "approfondi",
    "text": "Avec cette ACL, un poste 10.0.20.100 envoie un ping vers 10.0.40.2. Quelle ligne décide du sort du paquet ?",
    "tableMd": "| N° | ACL_UTILISATEURS_IN (Gi0/0.20, entrée) |\n|---|---|\n| 1 | permit tcp 10.0.20.0 0.0.0.255 host 10.0.10.20 eq 445 |\n| 2 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq www |\n| 3 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq 443 |\n| 4 | deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.255.255.255 |\n| 5 | deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.0.0.255 |\n| 6 | permit ip 10.0.20.0 0.0.0.255 any |",
    "explanation": "Le paquet est comparé de haut en bas : aucune des lignes 1 à 3 ne correspond, la ligne 4 (10.0.0.0/8 inclut 10.0.40.2) le refuse. Piège : croire que la dernière ligne permit l'emporte.",
@@ -79,6 +82,7 @@
   {
    "topic": "Lecture d'ACL",
    "type": "single",
+   "level": "approfondi",
    "text": "Avec cette ACL, un poste 10.0.20.100 ouvre une session TCP 443 vers 172.16.0.10. Quel est le résultat ?",
    "tableMd": "| N° | ACL_UTILISATEURS_IN (Gi0/0.20, entrée) |\n|---|---|\n| 1 | permit tcp 10.0.20.0 0.0.0.255 host 10.0.10.20 eq 445 |\n| 2 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq www |\n| 3 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq 443 |\n| 4 | deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.255.255.255 |\n| 5 | deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.0.0.255 |\n| 6 | permit ip 10.0.20.0 0.0.0.255 any |",
    "explanation": "La ligne 3 correspond avant la ligne 5 (deny vers la DMZ) : la connexion est autorisée. Piège : conclure que le deny vers 172.16.0.0/24 s'applique, alors qu'il vient après.",
@@ -104,6 +108,7 @@
   {
    "topic": "Lecture d'ACL",
    "type": "multi",
+   "level": "approfondi",
    "text": "Avec cette ACL, quels flux du VLAN 20 sont refusés ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "tableMd": "| N° | ACL_UTILISATEURS_IN (Gi0/0.20, entrée) |\n|---|---|\n| 1 | permit tcp 10.0.20.0 0.0.0.255 host 10.0.10.20 eq 445 |\n| 2 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq www |\n| 3 | permit tcp 10.0.20.0 0.0.0.255 host 172.16.0.10 eq 443 |\n| 4 | deny ip 10.0.20.0 0.0.0.255 10.0.0.0 0.255.255.255 |\n| 5 | deny ip 10.0.20.0 0.0.0.255 172.16.0.0 0.0.0.255 |\n| 6 | permit ip 10.0.20.0 0.0.0.255 any |",
@@ -130,6 +135,7 @@
   {
    "topic": "Deny implicite",
    "type": "single",
+   "level": "essentiel",
    "text": "Un paquet ne correspond à aucune ligne d'une ACL Cisco. Que se passe-t-il ?",
    "explanation": "Une ACL se termine par un « deny ip any any » implicite. C'est le moindre privilège : ce qui n'est pas autorisé est refusé.",
    "choices": [
@@ -154,6 +160,7 @@
   {
    "topic": "ACL established",
    "type": "single",
+   "level": "approfondi",
    "text": "Sur FW, l'ACL contient « permit tcp 10.0.10.0 0.0.0.255 any established ». Quels paquets cette règle laisse-t-elle passer ?",
    "explanation": "Elle laisse passer les segments TCP avec ACK ou RST (retours de sessions), sans suivi réel de connexion. Piège : croire que c'est un pare-feu à états ; UDP et ICMP exigent des règles distinctes.",
    "choices": [
@@ -178,6 +185,7 @@
   {
    "topic": "BPDU Guard",
    "type": "single",
+   "level": "approfondi",
    "text": "Un port d'accès configuré avec « spanning-tree bpduguard enable » reçoit une BPDU d'un switch branché par erreur. Que se passe-t-il ?",
    "explanation": "Le port passe en état err-disabled (coupé). PortFast seul laisserait la BPDU être traitée.",
    "choices": [
@@ -202,6 +210,7 @@
   {
    "topic": "NAT statique",
    "type": "single",
+   "level": "approfondi",
    "text": "FW contient « ip nat inside source static tcp 172.16.0.10 80 203.0.113.2 80 ». PC-EXT ouvre http://203.0.113.2. Quel est le résultat ?",
    "explanation": "Le TCP 80 est traduit vers le serveur web de la DMZ : la page s'affiche. Un ping vers 203.0.113.2 reste bloqué.",
    "choices": [
@@ -226,6 +235,7 @@
   {
    "topic": "Protocoles chiffrés",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quels protocoles chiffrent les échanges par défaut ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SSH (22), HTTPS (443) et LDAPS (636) chiffrent par défaut. Telnet, FTP et HTTP sont en clair.",
@@ -255,6 +265,7 @@
   {
    "topic": "Durcissement du switch",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quelles lignes durcissent la configuration de SW-CORE ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SSH seul, ports inutilisés coupés et VLAN natif inutilisé réduisent la surface d'attaque. Telnet est en clair et le VLAN 1 est le VLAN par défaut.",
@@ -284,6 +295,7 @@
   {
    "topic": "PowerShell : stratégie d'exécution",
    "type": "single",
+   "level": "approfondi",
    "text": "Sur un Windows 10 sans stratégie définie, Get-ExecutionPolicy renvoie Restricted. Que se passe-t-il quand on lance .\\monscript.ps1 ?",
    "explanation": "Restricted permet les commandes saisies une à une mais aucun script. Piège : confondre avec une interdiction de PowerShell. Sur Windows Server, la valeur par défaut est RemoteSigned.",
    "choices": [
@@ -308,6 +320,7 @@
   {
    "topic": "PowerShell : valeurs d'ExecutionPolicy",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quelles valeurs sont acceptées par Set-ExecutionPolicy ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Les valeurs valides incluent Restricted, AllSigned, RemoteSigned, Unrestricted et Bypass (plus Default et Undefined). Signed et Trusted n'existent pas.",
@@ -333,6 +346,7 @@
   {
    "topic": "PowerShell : RemoteSigned",
    "type": "single",
+   "level": "approfondi",
    "text": "La stratégie est RemoteSigned. Un script .ps1 non signé, téléchargé avec un navigateur (marqué « provenant d'Internet »), est lancé. Que se passe-t-il ?",
    "explanation": "RemoteSigned exige une signature pour les scripts marqués comme venant d'Internet (navigateur, messagerie). Un script écrit localement n'a pas besoin d'être signé. Unblock-File retire la marque.",
    "choices": [
@@ -357,6 +371,7 @@
   {
    "topic": "PowerShell : saisie sécurisée",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel paramètre de Read-Host masque la saisie d'un mot de passe et renvoie un SecureString ?",
    "explanation": "Read-Host -AsSecureString affiche des astérisques et produit un SecureString, accepté par le paramètre -Password de New-LocalUser.",
    "choices": [
@@ -381,6 +396,7 @@
   {
    "topic": "Windows : protection contre les rançongiciels",
    "type": "single",
+   "level": "essentiel",
    "text": "Quelle fonction de Sécurité Windows limite les modifications de fichiers par les applications non approuvées, contre les rançongiciels ?",
    "explanation": "L'accès contrôlé aux dossiers n'autorise que les applications de confiance à modifier les dossiers protégés. Il est désactivé par défaut. SmartScreen filtre les téléchargements et sites.",
    "choices": [
@@ -405,6 +421,7 @@
   {
    "topic": "Ubuntu : mises à jour automatiques",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel paquet applique automatiquement les mises à jour de sécurité sur Ubuntu Server ?",
    "explanation": "unattended-upgrades est installé par défaut sur Ubuntu Server et installe chaque jour les mises à jour de sécurité, sans redémarrage automatique par défaut.",
    "choices": [
@@ -429,6 +446,7 @@
   {
    "topic": "Ubuntu : mises à jour manuelles",
    "type": "single",
+   "level": "essentiel",
    "text": "Dans quel ordre vérifie-t-on puis installe-t-on les mises à jour sur Ubuntu Server ?",
    "explanation": "apt update actualise l'index des paquets sans rien installer, puis apt upgrade installe les versions plus récentes.",
    "choices": [
@@ -453,6 +471,7 @@
   {
    "topic": "Ubuntu : groupes",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle commande ajoute alice au groupe sudo sans la retirer de ses autres groupes ?",
    "explanation": "Sans -a, usermod -G remplace la liste des groupes supplémentaires. Il faut -aG.",
    "choices": [
@@ -477,6 +496,7 @@
   {
    "topic": "Ubuntu : mots de passe",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle commande impose à alice de changer son mot de passe au plus tous les 90 jours ?",
    "explanation": "chage -M fixe la durée maximale de validité du mot de passe, en jours. -I règle le délai d'inactivité après expiration, -m la durée minimale.",
    "choices": [
@@ -501,6 +521,7 @@
   {
    "topic": "Ubuntu : restriction SSH",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle directive de /etc/ssh/sshd_config limite la connexion SSH à une liste de comptes ?",
    "explanation": "AllowUsers n'autorise la connexion qu'aux comptes listés (par défaut, tous sont autorisés). Il faut recharger sshd après modification.",
    "choices": [
@@ -525,6 +546,7 @@
   {
    "topic": "Ubuntu : durcissement SSH",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles directives de sshd_config durcissent l'accès SSH ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Interdire root et l'authentification par mot de passe réduit l'exposition aux attaques par force brute. PermitEmptyPasswords yes autorise les mots de passe vides, c'est l'inverse.",
@@ -550,6 +572,7 @@
   {
    "topic": "Table de pare-feu",
    "type": "single",
+   "level": "approfondi",
    "text": "Table de règles de PC-W10 vers SRV-W2022. Quel flux manque pour Kerberos ?",
    "tableMd": "| N° | Protocole | Port | Action |\n|---|---|---|---|\n| 1 | UDP | 53 | Autoriser |\n| 2 | TCP | 53 | Autoriser |\n| 3 | TCP | 389 | Autoriser |\n| 4 | TCP | 445 | Autoriser |\n| 5 | Tous | Tous | Refuser |",
    "explanation": "La règle 5 refuse tout le reste : Kerberos (88) est bloqué. Il faut une règle d'autorisation avant le refus final.",
@@ -575,6 +598,7 @@
   {
    "topic": "Kerberos ou NTLM",
    "type": "single",
+   "level": "approfondi",
    "text": "Un technicien ouvre \\\\192.168.74.11\\DATA avec l'adresse IP. Quel protocole d'authentification est utilisé ?",
    "explanation": "Kerberos a besoin d'un nom (SPN résolu par le DNS). Par défaut Windows n'essaie pas Kerberos pour une adresse IP et se rabat sur NTLM : utiliser le nom DNS.",
    "choices": [
@@ -599,6 +623,7 @@
   {
    "topic": "Mot de passe : GPO sur une OU",
    "type": "single",
+   "level": "approfondi",
    "text": "Une GPO imposant 14 caractères est liée à l'OU Informatique. Effet sur les comptes de domaine de l'OU ?",
    "explanation": "La stratégie de mot de passe des comptes de domaine se règle à la racine du domaine ou par PSO. Une GPO d'OU ne change que les comptes locaux des postes.",
    "choices": [
@@ -623,6 +648,7 @@
   {
    "topic": "PSO : cibles possibles",
    "type": "multi",
+   "level": "approfondi",
    "text": "À quoi peut-on appliquer une PSO (stratégie de mot de passe affinée) ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Une PSO cible des utilisateurs ou des groupes globaux de sécurité, jamais une OU directement (on passe par un groupe fantôme). Piège : confondre PSO et GPO.",
@@ -648,6 +674,7 @@
   {
    "topic": "Lecture d'une stratégie de mot de passe",
    "type": "single",
+   "level": "essentiel",
    "text": "Avec la stratégie ci-dessous, un attaquant peut tester des mots de passe sans limite. Quel paramètre est en cause ?",
    "tableMd": "| Paramètre | Valeur |\n|---|---|\n| Longueur minimale | 7 |\n| Historique | 24 |\n| Durée maximale | 42 jours |\n| Complexité | Activée |\n| Seuil de verrouillage | 0 |",
    "explanation": "Un seuil de verrouillage de 0 signifie qu'aucun verrouillage n'a lieu. La longueur de 7 est faible mais ne permet pas à elle seule les essais illimités.",
@@ -673,6 +700,7 @@
   {
    "topic": "Événements de gestion de comptes",
    "type": "multi",
+   "level": "essentiel",
    "text": "D'après le journal Sécurité ci-dessous, quelles affirmations sont vraies ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "tableMd": "| Heure | ID | Détail |\n|---|---|---|\n| 10:02 | 4720 | Compte créé camille.durand |\n| 10:03 | 4728 | Ajouté à GG_IT |\n| 10:10 | 4729 | Retiré de GG_IT |\n| 10:15 | 4726 | Compte supprimé |",
@@ -699,6 +727,7 @@
   {
    "topic": "Audit des fichiers",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quelles actions faut-il pour journaliser les modifications d'un dossier partagé ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Il faut la stratégie d'audit sur le serveur et la règle d'audit sur le dossier ; les événements arrivent dans le journal Sécurité (4663). On vérifie avec auditpol /get /category:*.",
@@ -724,6 +753,7 @@
   {
    "topic": "Règle 3-2-1-1-0",
    "type": "single",
+   "level": "essentiel",
    "text": "Production, NAS-SIEGE, NAS-ATELIER (autre site), SSD débranché, mais aucun test de restauration. Quel élément de 3-2-1-1-0 manque ?",
    "explanation": "Il y a 3 copies, 1 hors site (NAS-ATELIER) et 1 hors ligne (SSD). Le dernier 0 exige un test de restauration sans erreur.",
    "choices": [
@@ -748,6 +778,7 @@
   {
    "topic": "Règle 3-2-1-1-0",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles copies restent saines après un rançongiciel qui a atteint le serveur et sa réplication ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Seules les copies hors d'atteinte résistent : hors ligne ou immuable. La réplication et les instantanés locaux sont chiffrés ou supprimés.",
@@ -773,6 +804,7 @@
   {
    "topic": "PCA et PRA",
    "type": "single",
+   "level": "essentiel",
    "text": "Un serveur tombe et le chemin DFS bascule sur un second serveur sans coupure. PCA ou PRA ?",
    "explanation": "PCA = continuité préventive. PRA = reprise après interruption (restauration, reconstruction).",
    "choices": [
@@ -797,6 +829,7 @@
   {
    "topic": "PCA et PRA",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles mesures relèvent du PCA ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "PCA : prévention, l'activité continue. Reconstruire et restaurer relèvent du PRA, mesuré en RTO et RPO.",
@@ -822,6 +855,7 @@
   {
    "topic": "RGPD",
    "type": "single",
+   "level": "approfondi",
    "text": "Des données personnelles de salariés sont perdues. Sous quel délai notifier la CNIL (après en avoir eu connaissance) ?",
    "explanation": "RGPD, article 33 : 72 h. C'est pourquoi les RH sont classées N1 : la perte est très critique.",
    "choices": [
@@ -846,6 +880,7 @@
   {
    "topic": "IDS",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles affirmations sur les IDS sont vraies ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "NIDS = réseau, HIDS = hôte. Le blocage est le rôle de l'IPS. Un IDS aide à détecter, pas à restaurer.",
@@ -871,6 +906,7 @@
   {
    "topic": "Attaque inattendue",
    "type": "single",
+   "level": "essentiel",
    "text": "Une imprimante de l'atelier est compromise. Quelle mesure limite la propagation vers serveurs et sauvegardes ?",
    "explanation": "La segmentation limite ce que l'équipement compromis peut atteindre. Tout équipement connecté est une porte d'entrée possible.",
    "choices": [
@@ -895,6 +931,7 @@
   {
    "topic": "Protection du domaine",
    "type": "single",
+   "level": "essentiel",
    "text": "Quelle sauvegarde permet de restaurer Active Directory sur un contrôleur de domaine ?",
    "explanation": "L'annuaire (NTDS), SYSVOL et le registre font partie de l'état système (wbadmin start systemstatebackup).",
    "choices": [
@@ -919,6 +956,7 @@
   {
    "topic": "Lecture de règles LAN",
    "type": "multi",
+   "level": "approfondi",
    "text": "Règles du LAN (évaluées de haut en bas). DNS_EXTERNES contient 8.8.8.8 et 1.1.1.1. Quels flux sont autorisés ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Pass | 192.168.74.11 | DNS_EXTERNES | TCP/UDP | 53 |\n| 2 | Pass | 192.168.74.0/24 | any | TCP | 80, 443 |\n| 3 | Pass | 192.168.74.101 | 192.168.100.10 | TCP | 3389 |\n| 4 | Pass | 192.168.74.101 | 192.168.100.20 | TCP | 22 |\n| 5 | Block | 192.168.74.0/24 | any | any | any |",
@@ -945,6 +983,7 @@
   {
    "topic": "Lecture de règles LAN",
    "type": "single",
+   "level": "approfondi",
    "text": "Règles du LAN (évaluées de haut en bas). DNS_EXTERNES contient 8.8.8.8 et 1.1.1.1. Que devient 192.168.74.150 vers 8.8.8.8, UDP 53 ?",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Pass | 192.168.74.11 | DNS_EXTERNES | TCP/UDP | 53 |\n| 2 | Pass | 192.168.74.0/24 | any | TCP | 80, 443 |\n| 3 | Pass | 192.168.74.101 | 192.168.100.10 | TCP | 3389 |\n| 4 | Pass | 192.168.74.101 | 192.168.100.20 | TCP | 22 |\n| 5 | Block | 192.168.74.0/24 | any | any | any |",
    "explanation": "La règle 1 exige la source .11 et la règle 2 ne vise que TCP 80/443. La règle 5 bloque : seuls le DC sort en DNS.",
@@ -970,6 +1009,7 @@
   {
    "topic": "Lecture de règles LAN",
    "type": "single",
+   "level": "approfondi",
    "text": "Règles du LAN (évaluées de haut en bas). DNS_EXTERNES contient 8.8.8.8 et 1.1.1.1. Que devient 192.168.74.101 vers 192.168.100.10, TCP 80 ?",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Pass | 192.168.74.11 | DNS_EXTERNES | TCP/UDP | 53 |\n| 2 | Pass | 192.168.74.0/24 | any | TCP | 80, 443 |\n| 3 | Pass | 192.168.74.101 | 192.168.100.10 | TCP | 3389 |\n| 4 | Pass | 192.168.74.101 | 192.168.100.20 | TCP | 22 |\n| 5 | Block | 192.168.74.0/24 | any | any | any |",
    "explanation": "La règle 2 autorise TCP 80 et 443 depuis tout le LAN vers n'importe où. La règle 3 ne concerne que le port 3389.",
@@ -995,6 +1035,7 @@
   {
    "topic": "Ordre des règles",
    "type": "single",
+   "level": "approfondi",
    "text": "Que devient 192.168.74.101 vers 192.168.100.10, TCP 3389 avec ces règles ?",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Block | 192.168.74.0/24 | any | any | any |\n| 2 | Pass | 192.168.74.101 | 192.168.100.10 | TCP | 3389 |",
    "explanation": "La règle 1 correspond en premier et bloque : la première correspondance s'applique, la règle 2 n'est jamais lue. Il faut mettre la règle précise au-dessus.",
@@ -1020,6 +1061,7 @@
   {
    "topic": "Easy Rules",
    "type": "single",
+   "level": "approfondi",
    "text": "Une règle créée par le + du journal ne marche pas. Cause probable ?",
    "explanation": "Easy Rules place la règle en bas de liste, sous le blocage général. Il faut la remonter puis Apply Changes.",
    "choices": [
@@ -1044,6 +1086,7 @@
   {
    "topic": "Lecture de règles DMZ",
    "type": "single",
+   "level": "approfondi",
    "text": "Règles de la DMZ. DNS_EXTERNES contient 8.8.8.8 et 1.1.1.1. Que devient 192.168.100.10 vers 192.168.74.101, TCP 445 ?",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Pass | 192.168.100.0/24 | DNS_EXTERNES | TCP/UDP | 53 |\n| 2 | Block | 192.168.100.0/24 | 192.168.74.0/24 | any | any |\n| 3 | Block | 192.168.100.0/24 | any | any | any |",
    "explanation": "La règle 1 ne vise que le DNS ; la règle 2 correspond et bloque. Un serveur DMZ compromis ne peut pas atteindre le LAN.",
@@ -1069,6 +1112,7 @@
   {
    "topic": "Lecture de règles DMZ",
    "type": "multi",
+   "level": "approfondi",
    "text": "Règles de la DMZ. Quels flux sont autorisés ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "tableMd": "| N° | Action | Source | Destination | Protocole | Port |\n|---|---|---|---|---|---|\n| 1 | Pass | 192.168.100.0/24 | DNS_EXTERNES | TCP/UDP | 53 |\n| 2 | Block | 192.168.100.0/24 | 192.168.74.0/24 | any | any |\n| 3 | Block | 192.168.100.0/24 | any | any | any |",
@@ -1095,6 +1139,7 @@
   {
    "topic": "Deny par défaut",
    "type": "single",
+   "level": "approfondi",
    "text": "Aucune règle ne correspond à un paquet. Que fait pfSense ?",
    "explanation": "Le refus implicite se comporte comme « Block » : le paquet est abandonné en silence, sans RST ni message ICMP. Piège : « Reject » renvoie une réponse, pas le blocage par défaut.",
    "choices": [
@@ -1119,6 +1164,7 @@
   {
    "topic": "Deny par défaut",
    "type": "single",
+   "level": "approfondi",
    "text": "SRVWEB (DMZ sans aucune règle) pingue sa passerelle 192.168.100.1. Résultat ?",
    "explanation": "Une interface sans règle refuse tout, y compris le ping vers pfSense lui-même. Comportement constaté dans le workshop.",
    "choices": [
@@ -1143,6 +1189,7 @@
   {
    "topic": "Port éphémère",
    "type": "single",
+   "level": "essentiel",
    "text": "Journal : « 192.168.74.101:62582 -> 192.168.100.10:3389 ». Quel port met-on dans la règle ?",
    "explanation": "Le port de destination 3389 identifie le service. 62582 est un port source éphémère choisi par le client.",
    "choices": [
@@ -1167,6 +1214,7 @@
   {
    "topic": "ICMP",
    "type": "single",
+   "level": "essentiel",
    "text": "La règle « TCP 3389 vers SRVWEB » existe. Le ping vers SRVWEB échoue. Pourquoi ?",
    "explanation": "ICMP est un autre protocole, sans port. Il faut une règle ICMP dédiée au-dessus du blocage.",
    "choices": [
@@ -1191,6 +1239,7 @@
   {
    "topic": "NAT sortant",
    "type": "single",
+   "level": "essentiel",
    "text": "Quelle adresse source voit un site web quand 192.168.74.101 le visite ?",
    "explanation": "Le NAT sortant remplace l'adresse privée par celle du WAN de pfSense. Les adresses privées ne sont pas routées sur Internet.",
    "choices": [
@@ -1215,6 +1264,7 @@
   {
    "topic": "NAT / PAT",
    "type": "single",
+   "level": "essentiel",
    "text": "Une seule IP publique sert 200 postes. Qu'est-ce qui distingue les sessions ?",
    "explanation": "Le PAT utilise le port source traduit pour chaque session. Piège : le NAT 1 pour 1 ne le permet pas.",
    "choices": [
@@ -1239,6 +1289,7 @@
   {
    "topic": "Redirection de port",
    "type": "single",
+   "level": "essentiel",
    "text": "Il faut atteindre Apache (192.168.100.20, port 80) via le WAN sur le port 8080. Quelle redirection ?",
    "explanation": "Reçu sur WAN address TCP 8080, traduit vers 192.168.100.20 port 80. Ports externe et interne peuvent différer.",
    "choices": [
@@ -1263,6 +1314,7 @@
   {
    "topic": "Ports : web",
    "type": "single",
+   "level": "essentiel",
    "text": "HTTPS, port et transport par défaut ?",
    "explanation": "HTTPS : TCP 443 (HTTP : TCP 80).",
    "choices": [
@@ -1287,6 +1339,7 @@
   {
    "topic": "Ports : administration",
    "type": "single",
+   "level": "essentiel",
    "text": "Bureau à distance Windows : port par défaut ?",
    "explanation": "RDP écoute sur TCP 3389. Exposé sur Internet, c'est une cible d'essais de mots de passe.",
    "choices": [
@@ -1311,6 +1364,7 @@
   {
    "topic": "Ports : administration",
    "type": "single",
+   "level": "approfondi",
    "text": "Port de commande du FTP ?",
    "explanation": "FTP : 21 (commande), 20 (données en mode actif). Identifiants en clair, d'où le choix du SFTP.",
    "choices": [
@@ -1335,6 +1389,7 @@
   {
    "topic": "Ports : messagerie",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quels ports servent à SMTP ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SMTP : 25 (relais), 587 (soumission) et 465 (SMTPS). 110 est POP3.",
@@ -1360,6 +1415,7 @@
   {
    "topic": "Ports : annuaire",
    "type": "single",
+   "level": "approfondi",
    "text": "Port par défaut de LDAPS ?",
    "explanation": "LDAP 389, LDAPS 636. Le 88 est Kerberos.",
    "choices": [
@@ -1384,6 +1440,7 @@
   {
    "topic": "Ports : annuaire",
    "type": "single",
+   "level": "approfondi",
    "text": "Kerberos écoute sur quel port ?",
    "explanation": "Kerberos : 88 (TCP/UDP) sur le contrôleur de domaine. LDAP est le 389.",
    "choices": [
@@ -1408,6 +1465,7 @@
   {
    "topic": "Ports : annuaire",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quels ports un poste joint sur le DC à l'ouverture de session ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "DNS 53, Kerberos 88, LDAP 389 et SMB 445 (SYSVOL, GPO). Le 3389 est le RDP, sans rapport. Ce trafic reste dans le LAN, hors pare-feu.",
@@ -1437,6 +1495,7 @@
   {
    "topic": "Ports : TCP ou UDP",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quels services utilisent UDP par défaut ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "DHCP, NTP et SNMP : UDP. SSH et SMTP : TCP.",
@@ -1466,6 +1525,7 @@
   {
    "topic": "Ports : chiffrement",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quels ports sont chiffrés par défaut ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SSH (22), HTTPS (443) et IMAPS (993) sont chiffrés. Telnet (23) est en clair.",
@@ -1491,6 +1551,7 @@
   {
    "topic": "Diagnostic de ports",
    "type": "single",
+   "level": "essentiel",
    "text": "Depuis PC-W10, Test-NetConnection vers 192.168.100.20 : port 22 True, port 21 False. Conclusion ?",
    "explanation": "Le 22 est autorisé (règle 4) et le 21 n'est ni autorisé ni proposé : résultat voulu. Le journal pare-feu départage blocage et service absent.",
    "choices": [
@@ -1515,6 +1576,7 @@
   {
    "topic": "Limites du pare-feu",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles limites d'un pare-feu de périmètre ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Il ne voit pas le trafic interne à un même réseau, ni le contenu d'une page HTTPS. Il limite les dégâts d'un phishing, sans l'empêcher.",
@@ -1540,6 +1602,7 @@
   {
    "topic": "pfSense : authentification AD",
    "type": "single",
+   "level": "approfondi",
    "text": "pfSense interroge l'Active Directory en LDAP avec la configuration ci-dessous. Quel est le rôle du champ « Authentication containers » ?",
    "tableMd": "| Paramètre | Valeur |\n|---|---|\n| Type | LDAP |\n| Adresse | 192.168.74.11 |\n| Port | 389 |\n| Transport | TCP |\n| Level | Entire Subtree |\n| Base DN | DC=lab,DC=intra |\n| Authentication containers | OU=IT,DC=lab,DC=intra |\n| Bind anonymous | décoché |",
    "explanation": "Il indique où chercher les comptes à authentifier : ici l'OU IT. Le Base DN est la racine de la recherche (le domaine), le conteneur la restreint.",
@@ -1565,6 +1628,7 @@
   {
    "topic": "pfSense : groupes et droits",
    "type": "single",
+   "level": "approfondi",
    "text": "Les groupes AD GG_Juniors et GG_Seniors sont utilisés pour l'administration de pfSense. Que doit-on créer côté pfSense ?",
    "explanation": "Dans System > User Manager > Groups, il faut des groupes de même nom que ceux de l'AD, avec le Scope « Remote », puis leur affecter des privilèges. Sans nom identique, l'appartenance AD n'est pas reconnue.",
    "choices": [
@@ -1589,6 +1653,7 @@
   {
    "topic": "pfSense : authentification AD",
    "type": "single",
+   "level": "approfondi",
    "text": "Le test Diagnostics > Authentication réussit pour admin_senior, mais la connexion à l'interface web utilise toujours la base locale. Cause probable ?",
    "explanation": "Il faut aussi choisir le serveur AD comme serveur d'authentification dans System > User Manager > Settings. Sans cela, pfSense s'appuie sur la base locale, même si le serveur existe.",
    "choices": [
@@ -1613,6 +1678,7 @@
   {
    "topic": "Proxy transparent : principe",
    "type": "single",
+   "level": "approfondi",
    "text": "Squid transparent écoute par défaut sur le port 3128 pour le HTTP. Faut-il déclarer ce port dans le navigateur des postes ?",
    "explanation": "Non : en mode transparent (intercept), pfSense redirige le HTTP du LAN vers Squid, sans configuration des postes. Le port ne se déclare que pour un proxy explicite. Le 3129 sert seulement à l'interception HTTPS.",
    "choices": [
@@ -1637,6 +1703,7 @@
   {
    "topic": "Proxy transparent : principe",
    "type": "single",
+   "level": "approfondi",
    "text": "Squid transparent est activé pour HTTP. Un poste du LAN visite un site en HTTPS. Que se passe-t-il ?",
    "explanation": "Le proxy transparent de la première configuration ne traite que le HTTP (port 80). Le HTTPS est chiffré : pour le filtrer, il faut en plus l'inspection SSL avec une autorité de certification interne.",
    "choices": [
@@ -1661,6 +1728,7 @@
   {
    "topic": "Proxy transparent : HTTPS",
    "type": "multi",
+   "level": "approfondi",
    "text": "Pour filtrer le HTTPS en proxy transparent avec Squid sur pfSense, quels éléments met-on en place ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "pfSense exige une AC interne pour activer le filtrage SSL, même en Splice All. Splice All ne déchiffre pas : Squid lit le nom du serveur (SNI) puis ouvre un tunnel, ce qui suffit à filtrer par domaine. Déchiffrer demande le mode bump. Le HTTPS transparent utilise le port 3129, le HTTP le 3128.",
@@ -1686,6 +1754,7 @@
   {
    "topic": "SquidGuard : ACL",
    "type": "single",
+   "level": "approfondi",
    "text": "Dans l'onglet Common ACL de SquidGuard, l'accès par défaut est « allow » et la catégorie blk_blacklists_VPN est « deny ». Que devient protonvpn.com, listé dans cette catégorie ?",
    "explanation": "« allow » signifie : passe si non bloqué. Le site figure dans une catégorie en deny, donc il est bloqué. « whitelist » passerait toujours, « deny » bloque.",
    "choices": [
@@ -1710,6 +1779,7 @@
   {
    "topic": "Zabbix : chiffrement",
    "type": "single",
+   "level": "approfondi",
    "text": "La clé PSK est identique des deux côtés, mais les identités sont dans le tableau. Que se passe-t-il ?",
    "tableMd": "| Côté | TLSPSKIdentity |\n|---|---|\n| Agent | srv1psk |\n| Frontend (onglet Encryption) | srv2psk |",
    "explanation": "En TLS-PSK, identité et clé doivent être identiques des deux côtés : la négociation échoue et l'hôte reste indisponible.",
@@ -1735,6 +1805,7 @@
   {
    "topic": "Zabbix : chiffrement",
    "type": "single",
+   "level": "approfondi",
    "text": "openssl rand -hex 32 génère la clé PSK. Quelle longueur fait le résultat ?",
    "explanation": "32 octets en hexadécimal = 2 caractères par octet, donc 64 caractères (256 bits). 32 est le nombre d'octets, pas de caractères.",
    "choices": [
@@ -1759,6 +1830,7 @@
   {
    "topic": "Sécurité SNMP",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles lignes de snmpd.conf sont de mauvaises pratiques ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "La communauté par défaut « public » est connue de tous, et rwcommunity accorde l'écriture. Une communauté non devinable, en lecture seule et limitée à une IP est correcte ; syslocation est une simple information.",
@@ -1784,6 +1856,7 @@
   {
    "topic": "ConvertTo-SecureString",
    "type": "single",
+   "level": "approfondi",
    "text": "Cet appel échoue. Pourquoi ?\n```powershell\nNew-ADUser -Name jdupont -AccountPassword 'Xy7!tR2#pQ'\n```",
    "explanation": "Il faut ConvertTo-SecureString -AsPlainText -Force : New-ADUser n'accepte qu'un SecureString pour -AccountPassword. Piège : -Enabled n'est pas la cause, sans lui le compte est simplement désactivé.",
    "choices": [
@@ -1808,6 +1881,7 @@
   {
    "topic": "Stratégie d'exécution",
    "type": "single",
+   "level": "approfondi",
    "text": "Un .ps1 est bloqué. Comment le lancer ponctuellement sans changer le système ?",
    "explanation": "Le paramètre -ExecutionPolicy de powershell.exe ne vaut que pour cette session et ses processus enfants, rien n'est écrit dans le registre.",
    "choices": [
@@ -1832,6 +1906,7 @@
   {
    "topic": "Sensibilité",
    "type": "single",
+   "level": "essentiel",
    "text": "Classez de la moins à la plus sensible : (a) rapport en lecture seule, (b) création de comptes, (c) suppression de comptes.",
    "explanation": "Lecture seule sans risque, création défaisable, suppression irréversible.",
    "choices": [
@@ -1856,6 +1931,7 @@
   {
    "topic": "Mot de passe temporaire",
    "type": "single",
+   "level": "essentiel",
    "text": "Bonne pratique pour le mot de passe temporaire d'un nouveau compte ?",
    "explanation": "Un mot de passe commun ou stocké en clair est une faille. -ChangePasswordAtLogon impose le changement.",
    "choices": [
@@ -1880,6 +1956,7 @@
   {
    "topic": "ExecutionPolicy : défaut",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle stratégie d'exécution par défaut sur Windows Server 2022 (SRV-DC01) ?",
    "explanation": "RemoteSigned est le défaut des Windows Server : les scripts locaux tournent, ceux téléchargés doivent être signés. Restricted est le défaut des postes clients.",
    "choices": [
@@ -1904,6 +1981,7 @@
   {
    "topic": "Signature : clé utilisée",
    "type": "single",
+   "level": "essentiel",
    "text": "Quelle clé signe un message ?",
    "explanation": "On signe avec sa propre clé privée, seule son détenteur peut produire la signature. Piège : la clé publique sert à vérifier, pas à signer.",
    "choices": [
@@ -1928,6 +2006,7 @@
   {
    "topic": "Chiffrement asymétrique : déchiffrement",
    "type": "single",
+   "level": "essentiel",
    "text": "Le client chiffre une donnée avec la clé publique du serveur. Quelle clé la déchiffre ?",
    "explanation": "Ce qui est chiffré avec une clé publique ne se déchiffre qu'avec la clé privée correspondante, gardée par le serveur.",
    "choices": [
@@ -1952,6 +2031,7 @@
   {
    "topic": "Signature vs hachage",
    "type": "single",
+   "level": "essentiel",
    "text": "Quelle garantie apporte une signature numérique que le hachage seul n'apporte pas ?",
    "explanation": "Un hash détecte une altération mais n'importe qui peut le recalculer. La signature lie le hash à la clé privée de l'auteur. Piège : une signature ne chiffre pas le contenu.",
    "choices": [
@@ -1976,6 +2056,7 @@
   {
    "topic": "TLS : chiffrement des données",
    "type": "single",
+   "level": "essentiel",
    "text": "Le handshake TLS est terminé. Avec quoi les données applicatives sont-elles chiffrées ?",
    "explanation": "Le chiffrement asymétrique sert à authentifier et négocier la clé, puis le trafic passe en symétrique (plus rapide). Piège : le certificat ne chiffre rien.",
    "choices": [
@@ -2000,6 +2081,7 @@
   {
    "topic": "Lecture de certificat : nom",
    "type": "single",
+   "level": "essentiel",
    "text": "Le navigateur affiche une erreur de nom en ouvrant https://portail.neolink.fr. Pourquoi ?",
    "tableMd": "| Champ | Valeur |\n|---|---|\n| Sujet | CN=www.neolink.fr |\n| Émetteur | CN=CA Intermédiaire NeoLink |\n| Validité | 01/09/2026 au 01/09/2027 |\n| SAN | www.neolink.fr, neolink.fr |",
    "explanation": "Le nom demandé doit figurer dans le SAN. Ici le SAN ne liste que www.neolink.fr et neolink.fr. Les dates et la chaîne sont valides.",
@@ -2025,6 +2107,7 @@
   {
    "topic": "Lecture de certificat : validité",
    "type": "single",
+   "level": "essentiel",
    "text": "Nous sommes le 10 décembre 2026. Pourquoi le navigateur refuse-t-il ce certificat ?",
    "tableMd": "| Champ | Valeur |\n|---|---|\n| Sujet | CN=portail.neolink.fr |\n| Émetteur | CN=CA Intermédiaire NeoLink |\n| Valide à partir du | 10/01/2025 |\n| Valide jusqu'au | 10/01/2026 |\n| SAN | portail.neolink.fr |",
    "explanation": "La date du jour est après « Valide jusqu'au ». Le nom est dans le SAN et l'émetteur diffère du sujet.",
@@ -2050,6 +2133,7 @@
   {
    "topic": "Certificat auto-signé",
    "type": "single",
+   "level": "essentiel",
    "text": "Sujet et émetteur d'un certificat sont tous deux CN=srv-intranet. Que provoque ce certificat ?",
    "explanation": "Un certificat auto-signé est signé par sa propre clé. Le navigateur ne peut pas le relier à une racine présente dans son magasin, d'où l'alerte, même si le chiffrement reste possible.",
    "choices": [
@@ -2074,6 +2158,7 @@
   {
    "topic": "Chaîne de confiance",
    "type": "single",
+   "level": "essentiel",
    "text": "Dans la chaîne racine, intermédiaire, feuille, quel certificat est auto-signé ?",
    "explanation": "La racine se signe elle-même et sert d'ancre de confiance installée dans le système. Le feuille est signé par l'intermédiaire, lui-même signé par la racine.",
    "choices": [
@@ -2098,6 +2183,7 @@
   {
    "topic": "Révocation : OCSP",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel mécanisme permet de demander l'état d'un seul certificat à la CA, en temps réel ?",
    "explanation": "OCSP interroge un répondeur pour un certificat précis. La CRL est une liste complète téléchargée périodiquement.",
    "choices": [
@@ -2122,6 +2208,7 @@
   {
    "topic": "Port HTTPS",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel port TCP écoute par défaut un serveur HTTPS ?",
    "explanation": "HTTPS utilise TCP 443. Le 80 est HTTP en clair, le 636 LDAPS.",
    "choices": [
@@ -2146,6 +2233,7 @@
   {
    "topic": "Port LDAPS",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel port TCP utilise LDAPS par défaut ?",
    "explanation": "LDAPS (LDAP sur TLS) : 636. Le 389 est LDAP en clair (ou STARTTLS). Le 3269 est le catalogue global sécurisé.",
    "choices": [
@@ -2170,6 +2258,7 @@
   {
    "topic": "Port SMTPS",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel port correspond à SMTP avec TLS implicite (SMTPS) ?",
    "explanation": "465 est SMTP sur TLS implicite (RFC 8314). Le 25 sert au relais, le 587 à la soumission avec STARTTLS, le 993 à IMAPS.",
    "choices": [
@@ -2194,6 +2283,7 @@
   {
    "topic": "Port OpenVPN",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel port utilise OpenVPN par défaut ?",
    "explanation": "OpenVPN : UDP 1194. TCP 1723 est PPTP, UDP 51820 WireGuard (port habituel), UDP 1701 L2TP.",
    "choices": [
@@ -2218,6 +2308,7 @@
   {
    "topic": "Port WireGuard",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel port UDP est utilisé habituellement par WireGuard ?",
    "explanation": "51820 est le port d'exemple de la documentation WireGuard et le port d'écoute proposé par pfSense. Le 500 et le 4500 sont ceux d'IKE et NAT-T, le 1194 celui d'OpenVPN.",
    "choices": [
@@ -2242,6 +2333,7 @@
   {
    "topic": "VPN SSL en réseau restreint",
    "type": "single",
+   "level": "essentiel",
    "text": "Un hôtel n'autorise que HTTP et HTTPS en sortie. Quel VPN a le plus de chances de passer ?",
    "explanation": "Le SSL VPN se fond dans le trafic HTTPS sur TCP 443. Les autres utilisent des ports ou protocoles souvent filtrés.",
    "choices": [
@@ -2266,6 +2358,7 @@
   {
    "topic": "Symétrique : nombre de clés",
    "type": "single",
+   "level": "approfondi",
    "text": "10 personnes échangent chacune avec chacune en chiffrement symétrique. Combien de clés distinctes faut-il ?",
    "explanation": "Une clé par paire : 10 x 9 / 2 = 45. Piège : 90 compte chaque paire deux fois. En asymétrique, il suffirait de 10 paires de clés.",
    "choices": [
@@ -2290,6 +2383,7 @@
   {
    "topic": "TLS 1.3 : évolution",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle évolution apporte TLS 1.3 par rapport à TLS 1.2 ?",
    "explanation": "TLS 1.3 supprime les suites RSA/DH statiques : tout échange de clé offre la confidentialité persistante (RFC 8446, §1.2). Piège : l'authentification par certificat reste requise et le handshake est chiffré après le ServerHello.",
    "choices": [
@@ -2314,6 +2408,7 @@
   {
    "topic": "HSTS",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel en-tête HTTP force le navigateur à n'utiliser que HTTPS pour un site ?",
    "explanation": "HSTS = Strict-Transport-Security. Les autres en-têtes limitent le contenu, l'inclusion en frame et le référent.",
    "choices": [
@@ -2338,6 +2433,7 @@
   {
    "topic": "AD CS : rôle",
    "type": "single",
+   "level": "essentiel",
    "text": "Quel rôle Windows Server permet d'émettre des certificats pour les serveurs et postes du domaine ?",
    "explanation": "AD CS (Certificate Services) fournit l'autorité de certification. AD DS est l'annuaire, AD FS la fédération, AD RMS la protection de documents.",
    "choices": [
@@ -2362,6 +2458,7 @@
   {
    "topic": "PKI : CA racine",
    "type": "single",
+   "level": "essentiel",
    "text": "Dans une PKI à deux niveaux sous AD CS, quelle bonne pratique s'applique à la CA racine ?",
    "explanation": "La racine ne signe que les CA intermédiaires, puis est éteinte. Sa clé compromise ruinerait toute la PKI.",
    "choices": [
@@ -2386,6 +2483,7 @@
   {
    "topic": "Cadenas et phishing",
    "type": "single",
+   "level": "essentiel",
    "text": "Le site phishing neolink-secure.xyz affiche un cadenas. Pourquoi est-ce possible ?",
    "explanation": "Le cadenas atteste un échange chiffré avec ce domaine, pas la légitimité du site. Un certificat DV s'obtient pour tout domaine contrôlé.",
    "choices": [
@@ -2410,6 +2508,7 @@
   {
    "topic": "Certificat wildcard",
    "type": "single",
+   "level": "approfondi",
    "text": "Un certificat a pour SAN *.neolink.fr. Pour quel nom est-il valide ?",
    "explanation": "Le joker couvre exactement un niveau de sous-domaine. Il ne couvre ni le domaine nu, ni deux niveaux, ni un autre domaine.",
    "choices": [
@@ -2434,6 +2533,7 @@
   {
    "topic": "Contenu d'un certificat X.509",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quels éléments contient un certificat X.509 ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Un certificat associe une identité à une clé publique, signé par la CA, avec une période de validité. La clé privée ne quitte jamais son propriétaire.",
@@ -2459,6 +2559,7 @@
   {
    "topic": "Propriétés d'une signature",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles garanties apporte une signature numérique ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "La signature authentifie, protège l'intégrité et empêche l'auteur de nier. Elle ne chiffre pas le message : piège classique.",
@@ -2484,6 +2585,7 @@
   {
    "topic": "Contrôles du navigateur",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quelles vérifications le navigateur fait-il avant d'afficher le cadenas ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Le navigateur contrôle l'identité, la validité et la chaîne de confiance. Il ne juge pas le contenu du site.",
@@ -2509,6 +2611,7 @@
   {
    "topic": "Limites de HTTPS en Wi-Fi public",
    "type": "multi",
+   "level": "essentiel",
    "text": "Sur un Wi-Fi public, contre quoi HTTPS protège-t-il l'utilisateur ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "HTTPS assure confidentialité, intégrité et authenticité du serveur pour le nom demandé. Il ne détecte pas un faux site légitimement certifié.",
@@ -2534,6 +2637,7 @@
   {
    "topic": "Algorithmes symétriques",
    "type": "multi",
+   "level": "essentiel",
    "text": "Quels algorithmes sont symétriques ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "AES et ChaCha20 utilisent une seule clé secrète. RSA et ECDSA sont asymétriques, SHA-256 est une fonction de hachage sans clé.",
@@ -2563,6 +2667,7 @@
   {
    "topic": "Compromission de clé privée",
    "type": "multi",
+   "level": "essentiel",
    "text": "La clé privée du serveur web a fuité. Que faire ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Il faut révoquer l'ancien certificat, créer une nouvelle clé et en émettre un nouveau. Attendre l'expiration laisse l'attaquant se faire passer pour le serveur.",
@@ -2592,6 +2697,7 @@
   {
    "topic": "ISAKMP : authentification",
    "type": "single",
+   "level": "approfondi",
    "text": "Dans la politique ISAKMP ci-dessous, quel paramètre impose l'usage d'une clé pré-partagée ?",
    "explanation": "`authentication pre-share` choisit la clé pré-partagée. Les autres lignes règlent le chiffrement, le hachage et le groupe DH. La clé elle-même se saisit avec `crypto isakmp key`.",
    "choices": [
@@ -2617,6 +2723,7 @@
   {
    "topic": "Cisco : clé pré-partagée",
    "type": "single",
+   "level": "approfondi",
    "text": "Sur le routeur du site A, que désigne l'adresse dans cette commande ?",
    "explanation": "L'adresse est celle du pair, donc l'IP publique (WAN) du routeur du site B. La clé doit être identique des deux côtés. Piège : ce n'est pas l'adresse du LAN du site B.",
    "choices": [
@@ -2642,6 +2749,7 @@
   {
    "topic": "Cisco : transform-set",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel élément de la phase 2 la commande suivante définit-elle ?",
    "explanation": "Un transform-set liste les protocoles (ESP) et algorithmes de chiffrement et d'intégrité de la phase 2. Piège : l'ISAKMP policy, elle, relève de la phase 1.",
    "choices": [
@@ -2667,6 +2775,7 @@
   {
    "topic": "Cisco : crypto map",
    "type": "single",
+   "level": "approfondi",
    "text": "Dans cette crypto map, que désigne `match address 110` ?",
    "explanation": "`match address` renvoie à l'ACL 110, qui définit le trafic à chiffrer (trafic intéressant). Piège : ce n'est pas l'adresse du pair, donnée par `set peer`.",
    "choices": [
@@ -2692,6 +2801,7 @@
   {
    "topic": "ACL du trafic intéressant",
    "type": "single",
+   "level": "approfondi",
    "text": "Site A : 192.168.1.0/24, site B : 192.168.2.0/24. Quelle ACL du routeur A désigne le trafic à chiffrer ?",
    "explanation": "L'ACL permet le trafic du LAN A vers le LAN B. Celle du routeur B sera le miroir (B vers A). Piège : une ACL non miroir empêche la négociation de la phase 2.",
    "choices": [
@@ -2716,6 +2826,7 @@
   {
    "topic": "NAT overload : ACL de traduction",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle ACL exclut du NAT le trafic vers le site B tout en traduisant le reste ?",
    "explanation": "Le `deny` du trafic LAN A vers LAN B doit précéder le `permit` général : l'ACL est lue de haut en bas. Piège : un `permit` en premier traduirait aussi le trafic VPN.",
    "choices": [
@@ -2741,6 +2852,7 @@
   {
    "topic": "Cisco : activer securityk9",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle commande active le module de sécurité sur un routeur 1941 de Packet Tracer ?",
    "explanation": "`license boot module c1900 technology-package securityk9`, puis accepter la licence et recharger le routeur. Piège : c2900 correspond aux routeurs 2900, et `show version` sert à vérifier.",
    "choices": [
@@ -2765,6 +2877,7 @@
   {
    "topic": "Cisco : phase 1 établie",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle commande affiche l'état de la SA de phase 1, attendu `QM_IDLE` quand elle est montée ?",
    "explanation": "`show crypto isakmp sa` liste les SA ISAKMP et leur état. `show crypto ipsec sa` concerne la phase 2 et les compteurs de paquets.",
    "choices": [
@@ -2789,6 +2902,7 @@
   {
    "topic": "Vérifier le chiffrement du trafic",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel indicateur de `show crypto ipsec sa` prouve que des paquets sont chiffrés ?",
    "explanation": "Les compteurs `#pkts encrypt` et `#pkts decrypt` augmentent avec le trafic. Piège : un ping réussi seul ne prouve pas le chiffrement. Sans augmentation, le trafic ne passe pas par le tunnel.",
    "choices": [
@@ -2813,6 +2927,7 @@
   {
    "topic": "Paramètres identiques des deux pairs",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quels paramètres de la phase 1 doivent être compatibles entre les deux routeurs ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Chiffrement, hachage, authentification et groupe DH doivent concorder, avec la même clé pré-partagée. La priorité de la politique peut différer, comme la description.",
@@ -2846,6 +2961,7 @@
   {
    "topic": "Tunnel qui ne monte pas : causes",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quelles erreurs empêchent un tunnel IPsec de monter ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "L'adresse du pair erronée, la clé différente, l'ACL non miroir et le transform-set différent font échouer la négociation. Une description d'interface n'a aucun effet.",
@@ -2879,6 +2995,7 @@
   {
    "topic": "Flux d'un VPN IPsec",
    "type": "multi",
+   "level": "approfondi",
    "text": "Quels flux le pare-feu doit-il laisser passer vers un pair IPsec ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "IKE utilise UDP 500, UDP 4500 pour NAT-T, et ESP est le protocole IP 50. TCP 443 et UDP 51820 relèvent d'autres VPN.",
@@ -2908,6 +3025,7 @@
   {
    "topic": "Site à site ou client à site",
    "type": "single",
+   "level": "essentiel",
    "text": "Des télétravailleurs se connectent depuis leur PC au pfSense de l'entreprise. Quel type d'accès VPN est-ce ?",
    "explanation": "C'est un VPN client à site (accès distant, « road warrior »). Le site à site relie deux réseaux via leurs passerelles.",
    "choices": [
@@ -2932,6 +3050,7 @@
   {
    "topic": "WireGuard : algorithme de chiffrement",
    "type": "single",
+   "level": "approfondi",
    "text": "Quel algorithme de chiffrement symétrique WireGuard utilise-t-il ?",
    "explanation": "WireGuard utilise ChaCha20-Poly1305. Les clés sont des clés Curve25519. Piège : AES-GCM n'est pas le choix de WireGuard.",
    "choices": [
@@ -2956,6 +3075,7 @@
   {
    "topic": "WireGuard : pair côté serveur",
    "type": "single",
+   "level": "approfondi",
    "text": "Côté serveur pfSense, que mettre dans Allowed IPs pour le client 10.10.10.2 ?",
    "explanation": "`10.10.10.2/32` limite le pair à sa seule adresse de tunnel. Piège : 0.0.0.0/0 côté serveur laisserait le pair prétendre toute adresse.",
    "choices": [
@@ -2980,6 +3100,7 @@
   {
    "topic": "MTU du tunnel WireGuard",
    "type": "single",
+   "level": "approfondi",
    "text": "Pourquoi fixer le MTU de l'interface WireGuard à 1420 plutôt que 1500 ?",
    "explanation": "L'encapsulation WireGuard ajoute environ 80 octets en IPv6 (60 en IPv4) : 1500 - 80 = 1420 (Netgate). Réduire le MTU évite la fragmentation. Piège : ce n'est pas une limite du chiffrement ni du port UDP.",
    "choices": [
@@ -3004,6 +3125,7 @@
   {
    "topic": "WireGuard sur pfSense : règle WAN",
    "type": "single",
+   "level": "approfondi",
    "text": "Quelle règle WAN autorise la connexion des clients WireGuard au pfSense ?",
    "explanation": "Il faut autoriser UDP vers le port d'écoute du tunnel (51820 dans la corbeille) sur l'interface WAN. Piège : WireGuard n'utilise pas TCP.",
    "choices": [
