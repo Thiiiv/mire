@@ -5,6 +5,9 @@ import { z } from "zod";
 export const QuestionType = z.enum(["single", "multi", "numeric"]);
 export type QuestionType = z.infer<typeof QuestionType>;
 
+export const QuestionLevel = z.enum(["essentiel", "approfondi"]);
+export type QuestionLevel = z.infer<typeof QuestionLevel>;
+
 /** Choix tel que vu par le joueur : JAMAIS d'indication de justesse. */
 export const ChoiceDTO = z.object({ id: z.number().int(), label: z.string().min(1) });
 export type ChoiceDTO = z.infer<typeof ChoiceDTO>;
@@ -56,6 +59,7 @@ export const ImportQuestion = z
   .object({
     topic: z.string().min(1).max(80),
     type: QuestionType,
+    level: QuestionLevel.optional(),
     text: z.string().min(1).max(2000),
     instruction: z.string().max(300).optional(),
     tableMd: z.string().max(2000).optional(),

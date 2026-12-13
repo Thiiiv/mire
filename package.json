@@ -14,10 +14,12 @@
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "seed": "npm run seed -w server",
-    "export": "node scripts/export.mjs"
+    "export": "node scripts/export.mjs",
+    "valider-banques": "tsx scripts/valider-banque.mjs banks/*.json"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }
