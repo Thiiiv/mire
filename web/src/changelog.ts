@@ -9,6 +9,13 @@ export const KIND_LABEL: Record<ChangeKind, string> = { major: "Majeur", minor: 
 /** Ajouter une entrée en TÊTE à chaque livraison visible (date unique, strictement décroissante). Rien ne le force : voir changelog.test.ts pour les garde-fous de forme. */
 export const CHANGELOG: readonly Release[] = [
   {
+    date: "2026-12-13",
+    title: "Mode Essentiel pour les révisions SI",
+    changes: [
+      { kind: "major", text: "Un mode « Essentiel » est actif par défaut pour les banques SI : il ne garde que les questions du cœur du programme, et tu peux basculer vers « Toutes » à tout moment depuis le menu." },
+    ],
+  },
+  {
     date: "2026-12-12",
     title: "Un jeu plus vivant",
     changes: [
