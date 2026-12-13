@@ -4,8 +4,8 @@ import { CHANGELOG, KIND_LABEL, formatDate, hasUnseen, markSeen, readSeen } from
 import { h } from "./hud";
 import { DEFAULT_MODE, MODE_IDS, MODES, type ModeId } from "./modes";
 
-export interface MenuSettings { bank: string; topic: string | null; count: number; lives: number; mode: ModeId }
-export interface EndSummary { win: boolean; score: number; right: number; asked: number; bestStreak: number; review: string[] }
+export interface MenuSettings { bank: string; topic: string | null; count: number; lives: number; mode: ModeId; essential: boolean }
+export interface EndSummary { win: boolean; score: number; right: number; asked: number; bestStreak: number; review: string[]; essential: boolean }
 
 const COUNTS = [10, 20, 30, 50];
 const ALL = 0; // « toutes » : valeur sentinelle de l'option, résolue en nombre au moment de jouer
@@ -52,6 +52,12 @@ export class Screens {
   private modeDesc = h("p", "screen__help", undefined, { id: "mode-desc" });
   private modeBtns = new Map<ModeId, HTMLButtonElement>();
   private mode: ModeId = DEFAULT_MODE;
+  private levelField = h("div", "field");
+  private levelGroup = h("div", "segmented", undefined, { role: "radiogroup", "aria-labelledby": "lbl-level", "aria-describedby": "level-desc" });
+  private levelEssBtn = h("button", "segmented__item", "Essentiel", { type: "button", role: "radio", "aria-checked": "true" });
+  private levelFullBtn = h("button", "segmented__item", "Complet", { type: "button", role: "radio", "aria-checked": "false" });
+  private levelDesc = h("p", "screen__help", "Essentiel écarte les calculs, les numéros de port rares, la syntaxe fine, la lecture de règles et les questions propres aux outils du TP.", { id: "level-desc" });
+  private essential = true;
   private volumeIn = h("input", "input", undefined, { type: "range", min: "0", max: "100", step: "5", "aria-label": "Volume" });
   private volumeOut = h("output", "field__value");
   volume = readVolume();
@@ -105,6 +111,14 @@ export class Screens {
       this.modeGroup.append(b);
     }
     this.modeDesc.textContent = MODES[this.mode].description;
+    this.essential = typeof this.stored.essential === "boolean" ? this.stored.essential : true;
+    this.levelEssBtn.setAttribute("aria-checked", String(this.essential));
+    this.levelFullBtn.setAttribute("aria-checked", String(!this.essential));
+    this.levelEssBtn.addEventListener("click", () => this.setLevel(true));
+    this.levelFullBtn.addEventListener("click", () => this.setLevel(false));
+    this.levelGroup.append(this.levelEssBtn, this.levelFullBtn);
+    this.levelField.append(h("span", "field__label", "Niveau", { id: "lbl-level" }), this.levelGroup, this.levelDesc);
+    this.levelField.hidden = true;
     this.volumeIn.value = String(Math.round(this.volume * 100));
     this.volumeOut.textContent = `${this.volumeIn.value} %`;
     this.volumeIn.addEventListener("input", () => {
@@ -113,7 +127,7 @@ export class Screens {
       try { localStorage.setItem(VOLUME_KEY, String(this.volume)); } catch { /* idem */ }
       this.onVolume(this.volume);
     });
-    this.bankSel.addEventListener("change", () => { this.fillTopics(); this.fillCounts(); });
+    this.bankSel.addEventListener("change", () => { this.refreshLevelControl(); this.fillTopics(); this.fillCounts(); });
     this.topicSel.addEventListener("change", () => this.fillCounts());
     this.livesIn.value = String(this.stored.lives ?? 5);
 
@@ -140,7 +154,7 @@ export class Screens {
     const colA = h("div", "menu__col"), colB = h("div", "menu__col");
     head.append(this.logo, this.title, this.tagline);
     colA.append(themeField, modeField);
-    colB.append(field("Banque de questions", this.bankSel), field("Sujet", this.topicSel), field("Nombre de questions", this.countSel), field("Vies", this.livesIn), volField);
+    colB.append(field("Banque de questions", this.bankSel), this.levelField, field("Sujet", this.topicSel), field("Nombre de questions", this.countSel), field("Vies", this.livesIn), volField);
     body.append(
       colA, colB,
       h("p", "screen__help help-desktop", "Clic pour tirer, ZQSD / WASD / flèches pour bouger, E pour valider, Échap pour la pause."),
@@ -234,6 +248,34 @@ export class Screens {
     writeStored(this.stored as MenuSettings);
   }
 
+  private setLevel(essential: boolean) {
+    this.essential = essential;
+    this.levelEssBtn.setAttribute("aria-checked", String(essential));
+    this.levelFullBtn.setAttribute("aria-checked", String(!essential));
+    this.stored = { ...this.stored, essential };
+    writeStored(this.stored as MenuSettings);
+    this.fillTopics(true);
+    this.fillCounts();
+  }
+
+  private levelVisible(): boolean {
+    const b = this.currentBank();
+    return !!b && b.topics.some(t => t.essential < t.count);
+  }
+
+  private isEssentialActive(): boolean {
+    return this.essential && this.levelVisible();
+  }
+
+  private refreshLevelControl() {
+    const visible = this.levelVisible();
+    this.levelField.hidden = !visible;
+    if (visible) {
+      const essTotal = (this.currentBank()?.topics ?? []).reduce((n, t) => n + t.essential, 0);
+      this.levelEssBtn.textContent = `Essentiel (${essTotal})`;
+    }
+  }
+
   setActiveTheme(id: ThemeId) { this.themeBtns.forEach((b, k) => b.setAttribute("aria-checked", String(k === id))); }
 
   /** Un seul écran visible : null masque tout. Le focus passe au bouton principal (navigation clavier / lecteur d'écran). */
@@ -261,6 +303,7 @@ export class Screens {
     this.banks = banks;
     this.bankSel.replaceChildren(...banks.map(b => h("option", "", `${b.name} (${b.questionCount})`, { value: b.slug })));
     if (this.stored.bank && banks.some(b => b.slug === this.stored.bank)) this.bankSel.value = this.stored.bank;
+    this.refreshLevelControl();
     this.fillTopics();
     this.fillCounts();
     this.playBtn.disabled = banks.length === 0;
@@ -269,16 +312,30 @@ export class Screens {
 
   private currentBank(): BankSummary | undefined { return this.banks.find(b => b.slug === this.bankSel.value); }
 
-  private fillTopics() {
+  private fillTopics(keepCurrent = false) {
     const b = this.currentBank();
-    this.topicSel.replaceChildren(h("option", "", "Tous les sujets", { value: "" }), ...(b?.topics ?? []).map(t => h("option", "", `${t.name} (${t.count})`, { value: t.name })));
-    if (this.stored.topic && b?.topics.some(t => t.name === this.stored.topic)) this.topicSel.value = this.stored.topic;
+    const ess = this.isEssentialActive();
+    const prev = keepCurrent ? this.topicSel.value : (this.stored.topic ?? "");
+    const topics = (b?.topics ?? []).filter(t => !ess || t.essential > 0);
+    this.topicSel.replaceChildren(
+      h("option", "", "Tous les sujets", { value: "" }),
+      ...topics.map(t => h("option", "", `${t.name} (${ess ? t.essential : t.count})`, { value: t.name })),
+    );
+    this.topicSel.value = prev && topics.some(t => t.name === prev) ? prev : "";
+  }
+
+  private availableCount(b: BankSummary | undefined, topic: string, fallback: number): number {
+    if (!b) return fallback;
+    const ess = this.isEssentialActive();
+    if (topic) {
+      const t = b.topics.find(x => x.name === topic);
+      return t ? (ess ? t.essential : t.count) : fallback;
+    }
+    return ess ? b.topics.reduce((n, t) => n + t.essential, 0) : b.questionCount;
   }
 
   private fillCounts() {
-    const b = this.currentBank();
-    const topic = this.topicSel.value;
-    const available = topic ? (b?.topics.find(t => t.name === topic)?.count ?? 0) : (b?.questionCount ?? 0);
+    const available = this.availableCount(this.currentBank(), this.topicSel.value, 0);
     const opts = COUNTS.filter(c => c < available).map(c => h("option", "", String(c), { value: String(c) }));
     opts.push(h("option", "", `Toutes (${Math.min(available, 200)})`, { value: String(ALL) }));
     const prev = this.countSel.value || String(this.stored.count ?? 20);
@@ -287,15 +344,15 @@ export class Screens {
   }
 
   private read(): MenuSettings {
-    const b = this.currentBank();
     const topic = this.topicSel.value || null;
-    const available = topic ? (b?.topics.find(t => t.name === topic)?.count ?? 20) : (b?.questionCount ?? 20);
+    const available = this.availableCount(this.currentBank(), topic ?? "", 20);
     const raw = Number(this.countSel.value);
     const count = raw === ALL ? Math.min(available, 200) : raw;
     const lives = Math.max(1, Math.min(99, Math.round(Number(this.livesIn.value) || 5)));
     this.livesIn.value = String(lives);
-    const s: MenuSettings = { bank: this.bankSel.value, topic, count, lives, mode: this.mode };
-    writeStored({ ...s, count: raw });
+    const s: MenuSettings = { bank: this.bankSel.value, topic, count, lives, mode: this.mode, essential: this.isEssentialActive() };
+    this.stored = { ...s, count: raw, essential: this.essential };
+    writeStored(this.stored as MenuSettings);
     return s;
   }
 
@@ -305,7 +362,7 @@ export class Screens {
     this.endEl.dataset.result = r.win ? "win" : "lose";
     this.endTitle.textContent = r.win ? l.win : l.lose;
     this.endScore.textContent = `${l.score} : ${r.score}`;
-    this.endInfo.textContent = `${r.right} bonne${r.right > 1 ? "s" : ""} réponse${r.right > 1 ? "s" : ""} sur ${r.asked} question${r.asked > 1 ? "s" : ""} · meilleure série : ${r.bestStreak}`;
+    this.endInfo.textContent = `${r.right} bonne${r.right > 1 ? "s" : ""} réponse${r.right > 1 ? "s" : ""} sur ${r.asked} question${r.asked > 1 ? "s" : ""} · meilleure série : ${r.bestStreak}${r.essential ? " · niveau Essentiel" : ""}`;
     this.endReview.replaceChildren();
     if (r.review.length) {
       const ul = h("ul", "end__review-list");

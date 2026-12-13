@@ -185,7 +185,7 @@ export class Game {
     this.screens.setBusy(true);
     this.screens.setStatus({ text: "Chargement des questions…" });
     try {
-      const deck = await this.api.getQuestions(s.bank, { topic: s.topic ?? undefined, limit: s.count });
+      const deck = await this.api.getQuestions(s.bank, { topic: s.topic ?? undefined, limit: s.count, level: s.essential ? "essentiel" : undefined });
       if (this.phase !== "loading") return; // l'utilisateur est parti entre-temps
       if (!deck.length) throw new ApiClientError("Aucune question trouvée pour ce choix.", "notfound");
       this.begin(deck, s);
@@ -232,7 +232,7 @@ export class Game {
     this.hud.setInspect(null);
     const walk = this.mode.walk;
     this.walk = walk ? { state: createWalk(q.type === "multi" ? "multi" : "single", q.choices.length), truth: null, explanation: null, busy: false, pending: null } : null;
-    this.hud.setQuestion({ topic: q.topic, index: this.qi, total: this.deck.length, type: q.type, text: q.text, instruction: q.instruction, tableMd: q.tableMd, multiHint: walk ? multiHint(null, 0) : undefined });
+    this.hud.setQuestion({ topic: q.topic, index: this.qi, total: this.deck.length, type: q.type, text: q.text, instruction: q.instruction, tableMd: q.tableMd, multiHint: walk ? multiHint(null, 0) : undefined, level: this.lastSettings?.essential ? "Essentiel" : undefined });
     this.hud.setHelp(walk ? (q.type === "multi" ? "Entre dans une porte pour la retenir" : "Avance dans une porte pour répondre") : q.type === "multi" ? "E : valider la sélection" : "");
     this.input.setValidateVisible(!walk && q.type === "multi");
     this.buildRound();
@@ -599,7 +599,7 @@ export class Game {
     this.input.setPlaying(false);
     this.sfx.stopAmbience();
     this.hud.hide();
-    this.screens.showEnd(this.stage.theme.labels, { win, score: this.score, right: this.right, asked: this.asked, bestStreak: this.bestStreak, review: this.review });
+    this.screens.showEnd(this.stage.theme.labels, { win, score: this.score, right: this.right, asked: this.asked, bestStreak: this.bestStreak, review: this.review, essential: !!this.lastSettings?.essential });
   }
 
   toMenu() {

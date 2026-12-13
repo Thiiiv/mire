@@ -99,6 +99,6 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 
 ## Propositions (priorité absolue, demandées par l'utilisateur)
 
-- [ ] **P0 [C]** Mode simple pour les révisions « Système d'information » (SI) : beaucoup de questions dépassent le niveau de connaissance et de maîtrise que l'épreuve visée exige. Piste : un niveau par question (essentiel / approfondi) et un mode « Essentiel » qui écarte les questions trop techniques ; les 343 questions actuelles n'ont aucun champ de difficulté. À trancher : critère de classement (programme de l'épreuve), où se règle le mode, effet sur les statistiques.
+- [x] **P0 [C]** Mode simple pour les révisions « Système d'information » (SI) : champ `niveau` (`"essentiel"` | `"approfondi"`) sur les questions, mode « Essentiel » actif par défaut dans le menu (avec bascule vers « Toutes ») pour filtrer les banques SI sur le cœur du programme, et validation via `npm run valider-banques` (également ajoutée au workflow Pages).
 - [ ] **P1 [C]** Onglet « Paramètres » avec réglage de la qualité graphique (aujourd'hui seulement `?q=low|high` dans l'adresse). Il peut aussi porter le mode simple.
 - [ ] **P3 [C]** Easter egg sur les maps.

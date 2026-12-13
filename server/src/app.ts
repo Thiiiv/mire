@@ -34,8 +34,8 @@ export async function buildApp(db: Db, cfg: Pick<Config, "ADMIN_TOKEN" | "WEB_DI
 
   app.get<{ Params: { slug: string } }>("/api/banks/:slug/questions", async (req, reply) => {
     const q = QuestionsQuery.safeParse(req.query);
-    if (!q.success) return reply.code(400).send(fail("BAD_REQUEST", "Paramètres invalides (limit : 1 à 200)."));
-    const res = pickQuestions(db, req.params.slug, q.data.topic, q.data.limit);
+    if (!q.success) return reply.code(400).send(fail("BAD_REQUEST", "Paramètres invalides (limit : 1 à 200, level : essentiel ou approfondi)."));
+    const res = pickQuestions(db, req.params.slug, q.data.topic, q.data.limit, q.data.level);
     return res ?? reply.code(404).send(fail("NOT_FOUND", "Banque introuvable."));
   });
 

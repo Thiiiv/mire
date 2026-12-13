@@ -15,7 +15,7 @@ const out: ImportBank[] = db.select().from(banks).orderBy(asc(banks.name)).all()
   slug: b.slug, name: b.name, description: b.description ?? undefined,
   questions: db.select({ q: questions, topic: topics.name }).from(questions).innerJoin(topics, eq(topics.id, questions.topicId))
     .where(eq(questions.bankId, b.id)).orderBy(asc(questions.position)).all().map(({ q, topic }) => ({
-      topic, type: q.type, text: q.text, instruction: q.instruction ?? undefined, tableMd: q.tableMd ?? undefined, explanation: q.explanation ?? undefined,
+      topic, type: q.type, level: q.level, text: q.text, instruction: q.instruction ?? undefined, tableMd: q.tableMd ?? undefined, explanation: q.explanation ?? undefined,
       choices: db.select().from(choices).where(eq(choices.questionId, q.id)).orderBy(asc(choices.position)).all().map(c => ({ label: c.label, correct: c.isCorrect })),
     })),
 }));

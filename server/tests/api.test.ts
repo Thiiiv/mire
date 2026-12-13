@@ -11,6 +11,7 @@ const BANK = {
     { topic: "Maths", type: "single" as const, text: "2+2 ?", explanation: "Quatre.", choices: [{ label: "3", correct: false }, { label: "4", correct: true }, { label: "5", correct: false }] },
     { topic: "Maths", type: "multi" as const, text: "Pairs ?", choices: [{ label: "2", correct: true }, { label: "3", correct: false }, { label: "4", correct: true }] },
     { topic: "Algo", type: "single" as const, text: "Tri insertion pire cas ?", choices: [{ label: "O(n)", correct: false }, { label: "O(n²)", correct: true }] },
+    { topic: "Algo", type: "single" as const, level: "approfondi" as const, text: "Complexité amortie Fibonacci ?", choices: [{ label: "O(1)", correct: true }, { label: "O(n)", correct: false }] },
   ],
 };
 let app: Awaited<ReturnType<typeof buildApp>>, db: ReturnType<typeof openDb>;
@@ -20,15 +21,15 @@ describe("lecture", () => {
   it("health + banques", async () => {
     expect((await app.inject("/api/health")).json()).toEqual({ ok: true, db: true });
     const [b] = (await app.inject("/api/banks")).json();
-    expect(b).toMatchObject({ slug: "demo", questionCount: 3, topics: [{ name: "Algo", count: 1 }, { name: "Maths", count: 2 }] });
+    expect(b).toMatchObject({ slug: "demo", questionCount: 4, topics: [{ name: "Algo", count: 2, essential: 1 }, { name: "Maths", count: 2, essential: 2 }] });
   });
   it("questions : aucune fuite de justesse ni d'explication", async () => {
     const r = await app.inject("/api/banks/demo/questions?limit=10");
-    expect(r.json()).toHaveLength(3);
+    expect(r.json()).toHaveLength(4);
     expect(r.body).not.toMatch(/isCorrect|correct|explanation|Quatre/);
   });
   it("filtre par thème, limite, banque inconnue", async () => {
-    expect((await app.inject("/api/banks/demo/questions?topic=Algo")).json()).toHaveLength(1);
+    expect((await app.inject("/api/banks/demo/questions?topic=Algo")).json()).toHaveLength(2);
     expect((await app.inject("/api/banks/demo/questions?limit=1")).json()).toHaveLength(1);
     expect((await app.inject("/api/banks/demo/questions?limit=0")).statusCode).toBe(400);
     expect((await app.inject("/api/banks/zzz/questions")).statusCode).toBe(404);
@@ -65,7 +66,7 @@ describe("admin", () => {
   const post = (auth?: string, payload: unknown = { ...BANK, slug: "autre", name: "Autre" }) => app.inject({ method: "POST", url: "/api/admin/banks", headers: auth ? { authorization: auth } : {}, payload: payload as object });
   it("401 sans bon jeton", async () => { expect((await post()).statusCode).toBe(401); expect((await post("Bearer nope")).statusCode).toBe(401); });
   it("importe et remplace", async () => {
-    expect((await post(`Bearer ${TOKEN}`)).json()).toEqual({ slug: "autre", questionCount: 3 });
+    expect((await post(`Bearer ${TOKEN}`)).json()).toEqual({ slug: "autre", questionCount: 4 });
     expect((await post(`Bearer ${TOKEN}`)).statusCode).toBe(200);
     expect((await app.inject("/api/banks")).json()).toHaveLength(2);
   });
@@ -108,5 +109,34 @@ describe("config", () => {
     const { loadConfig } = await import("../src/config");
     expect(loadConfig({ ADMIN_TOKEN: "" }).ADMIN_TOKEN).toBeUndefined();
     expect(() => loadConfig({ ADMIN_TOKEN: "court" })).toThrow();
+  });
+});
+
+describe("niveau", () => {
+  it("level=essentiel ne renvoie que les questions essentielles", async () => {
+    const r = await app.inject("/api/banks/demo/questions?limit=10&level=essentiel");
+    expect(r.statusCode).toBe(200);
+    const qs = r.json() as { text: string }[];
+    expect(qs).toHaveLength(3);
+    expect(qs.some(q => q.text.includes("Fibonacci"))).toBe(false);
+  });
+  it("sans level, toutes les questions (rétrocompatible)", async () => {
+    const r = await app.inject("/api/banks/demo/questions?limit=10");
+    expect(r.statusCode).toBe(200);
+    expect(r.json()).toHaveLength(4);
+  });
+  it("level inconnu → 400", async () => {
+    expect((await app.inject("/api/banks/demo/questions?level=autre")).statusCode).toBe(400);
+  });
+  it("une question importée sans level vaut essentiel", async () => {
+    const r = await app.inject("/api/banks/demo/questions?topic=Maths&limit=10&level=essentiel");
+    expect(r.json()).toHaveLength(2);
+  });
+  it("/api/banks expose le nombre d'essentielles par sujet", async () => {
+    const [b] = (await app.inject("/api/banks")).json();
+    expect(b.topics).toEqual([
+      { name: "Algo", count: 2, essential: 1 },
+      { name: "Maths", count: 2, essential: 2 },
+    ]);
   });
 });

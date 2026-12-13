@@ -13,7 +13,7 @@ export function importBank(db: Db, bank: ImportBank): { slug: string; questionCo
       let tid = topicIds.get(q.topic);
       if (tid === undefined) { tid = tx.insert(topics).values({ bankId: b.id, name: q.topic }).returning({ id: topics.id }).get().id; topicIds.set(q.topic, tid); }
       const row = tx.insert(questions).values({
-        bankId: b.id, topicId: tid, type: q.type, text: q.text, instruction: q.instruction ?? null, tableMd: q.tableMd ?? null,
+        bankId: b.id, topicId: tid, type: q.type, level: q.level ?? "essentiel", text: q.text, instruction: q.instruction ?? null, tableMd: q.tableMd ?? null,
         explanation: q.explanation ?? null, numericAnswer: q.numeric?.answer ?? null, numericTolerance: q.numeric?.tolerance ?? null,
         numericDecimals: q.numeric?.decimals ?? null, position: pos,
       }).returning({ id: questions.id }).get();

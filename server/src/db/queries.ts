@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { capChoices, type BankSummary, type CheckResult, type QuestionDTO } from "@mire/shared";
+import { capChoices, type BankSummary, type CheckResult, type QuestionDTO, type QuestionLevel } from "@mire/shared";
 import type { Db } from "./client";
 import { banks, choices, questions, topics } from "./schema";
 
@@ -7,7 +7,7 @@ const shuffle = <T>(a: T[]): T[] => { const r = a.slice(); for (let i = r.length
 
 export function listBanks(db: Db): BankSummary[] {
   return db.select().from(banks).orderBy(banks.name).all().map(b => {
-    const rows = db.select({ name: topics.name, count: sql<number>`count(${questions.id})` }).from(topics)
+    const rows = db.select({ name: topics.name, count: sql<number>`count(${questions.id})`, essential: sql<number>`sum(${questions.level} = 'essentiel')` }).from(topics)
       .innerJoin(questions, and(eq(questions.topicId, topics.id), eq(questions.active, true)))
       .where(eq(topics.bankId, b.id)).groupBy(topics.id).orderBy(topics.name).all();
     return { slug: b.slug, name: b.name, description: b.description, questionCount: rows.reduce((n, r) => n + r.count, 0), topics: rows };
@@ -15,11 +15,11 @@ export function listBanks(db: Db): BankSummary[] {
 }
 
 /** Questions aléatoires, choix mélangés, SANS justesse ni explication. */
-export function pickQuestions(db: Db, slug: string, topic: string | undefined, limit: number): QuestionDTO[] | null {
+export function pickQuestions(db: Db, slug: string, topic: string | undefined, limit: number, level?: QuestionLevel): QuestionDTO[] | null {
   const bank = db.select().from(banks).where(eq(banks.slug, slug)).get();
   if (!bank) return null;
   const rows = db.select({ q: questions, topic: topics.name }).from(questions).innerJoin(topics, eq(topics.id, questions.topicId))
-    .where(and(eq(questions.bankId, bank.id), eq(questions.active, true), topic ? eq(topics.name, topic) : undefined)).all();
+    .where(and(eq(questions.bankId, bank.id), eq(questions.active, true), topic ? eq(topics.name, topic) : undefined, level ? eq(questions.level, level) : undefined)).all();
   const picked = shuffle(rows).slice(0, limit);
   if (!picked.length) return [];
   const ch = db.select({ id: choices.id, questionId: choices.questionId, label: choices.label, isCorrect: choices.isCorrect }).from(choices)
