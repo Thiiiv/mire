@@ -20,6 +20,7 @@ export const questions = sqliteTable("questions", {
   bankId: integer("bank_id").notNull().references(() => banks.id, { onDelete: "cascade" }),
   topicId: integer("topic_id").notNull().references(() => topics.id, { onDelete: "cascade" }),
   type: text("type", { enum: ["single", "multi", "numeric"] }).notNull(),
+  level: text("level", { enum: ["essentiel", "approfondi"] }).notNull().default("essentiel"),
   text: text("text").notNull(),
   instruction: text("instruction"),
   tableMd: text("table_md"),

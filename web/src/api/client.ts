@@ -1,11 +1,11 @@
-import { ApiError, BankSummary, CheckResult, type ImportBank, QuestionDTO } from "@mire/shared";
+import { ApiError, BankSummary, CheckResult, type ImportBank, QuestionDTO, type QuestionLevel } from "@mire/shared";
 import { z } from "zod";
 
 export { ApiClientError, type ApiErrorKind } from "./errors";
 import { ApiClientError, type ApiErrorKind } from "./errors";
 import { createStaticClient } from "./static";
 
-export interface QuestionsOptions { topic?: string; limit?: number }
+export interface QuestionsOptions { topic?: string; limit?: number; level?: QuestionLevel }
 
 export interface ApiClient {
   getBanks(): Promise<BankSummary[]>;
@@ -72,6 +72,7 @@ export function createApiClient(fetchImpl: typeof fetch = (...a) => fetch(...a),
       const q = new URLSearchParams();
       if (opts.topic) q.set("topic", opts.topic);
       if (opts.limit) q.set("limit", String(opts.limit));
+      if (opts.level) q.set("level", opts.level);
       const qs = q.size ? `?${q}` : "";
       return request(`/banks/${encodeURIComponent(slug)}/questions${qs}`, z.array(QuestionDTO));
     },

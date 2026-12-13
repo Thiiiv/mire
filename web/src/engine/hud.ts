@@ -25,6 +25,7 @@ export interface QuestionView {
   tableMd: string | null;
   /** Remplace la consigne par défaut des questions à choix multiples (« tire pour cocher… ») : le mode Labyrinthe a ses propres règles. */
   multiHint?: string;
+  level?: string;
 }
 export interface StatsView { score: number; streak: number; remaining: number; lives: number; maxLives: number; progress: number }
 export interface FeedbackView { ok: boolean; title: string; detail: string; answers: string[]; explanation: string | null }
@@ -153,6 +154,7 @@ export class Hud {
       h("span", "hud-question__topic", q.topic), sep(),
       h("span", "hud-question__count", `Question ${q.index + 1}/${q.total}`), sep(),
       h("span", "hud-question__type", TYPE_LABEL[q.type]),
+      ...(q.level ? [sep(), h("span", "hud-question__level", q.level)] : []),
     );
     this.qText.replaceChildren(...splitFences(q.text).flatMap(p => (p.code ? [h("pre", "hud-question__code", p.text)] : inlineNodes(p.text))));
     this.ownInstruction = q.instruction !== null;

@@ -24,7 +24,7 @@ export const QuestionDTO = z.object({
 });
 export type QuestionDTO = z.infer<typeof QuestionDTO>;
 
-export const TopicCount = z.object({ name: z.string(), count: z.number().int() });
+export const TopicCount = z.object({ name: z.string(), count: z.number().int(), essential: z.number().int() });
 export const BankSummary = z.object({
   slug: z.string(),
   name: z.string(),
@@ -37,6 +37,7 @@ export type BankSummary = z.infer<typeof BankSummary>;
 export const QuestionsQuery = z.object({
   topic: z.string().optional(),
   limit: z.coerce.number().int().min(1).max(200).default(20),
+  level: QuestionLevel.optional(),
 });
 export type QuestionsQuery = z.infer<typeof QuestionsQuery>;
 

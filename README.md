@@ -62,6 +62,8 @@ Banc de performance (dev uniquement) : http://localhost:5173/src/perf/perf-lab.h
 
 ## Banques de questions
 
+Chaque question peut porter un niveau (`"essentiel"` par défaut, ou `"approfondi"`). Lorsque la banque contient des questions approfondies, le menu propose le mode **Essentiel** (actif par défaut) qui les écarte.
+
 La version en ligne embarque les banques de `banks/` (SI Administration, SI Sécurité) et la banque de culture générale, dans `web/src/api/static-banks.json`. `node scripts/valider-banque.mjs banks/*.json` vérifie leur format.
 
 ## Ajouter une banque de questions

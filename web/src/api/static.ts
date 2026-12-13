@@ -1,10 +1,10 @@
-import { capChoices, type BankSummary, type CheckResult, type ImportBank, type QuestionDTO } from "@mire/shared";
+import { capChoices, type BankSummary, type CheckResult, type ImportBank, type QuestionDTO, type QuestionLevel } from "@mire/shared";
 import type { ApiClient } from "./client";
 import { ApiClientError } from "./errors";
 
 const shuffle = <T>(a: T[]): T[] => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j]!, r[i]!]; } return r; };
 
-interface Q { dto: QuestionDTO; correct: Set<number>; explanation: string | null; bank: string }
+interface Q { dto: QuestionDTO; level: QuestionLevel; correct: Set<number>; explanation: string | null; bank: string }
 
 /** Implémentation locale de ApiClient : mêmes contrats que le serveur, sans réseau (voir client.ts, mode static). */
 export function createStaticClient(load: () => Promise<ImportBank[]>): ApiClient {
@@ -18,12 +18,18 @@ export function createStaticClient(load: () => Promise<ImportBank[]>): ApiClient
         const id = ++qid, correct = new Set<number>();
         const dto: QuestionDTO = { id, topic: q.topic, type: q.type, text: q.text, instruction: q.instruction ?? null, tableMd: q.tableMd ?? null,
           choices: q.choices.map((c, i) => { const cid = id * 100 + i; if (c.correct) correct.add(cid); return { id: cid, label: c.label }; }) };
-        const item = { dto, correct, explanation: q.explanation ?? null, bank: b.slug }; list.push(item); byId.set(id, item);
+        const item = { dto, level: q.level ?? "essentiel", correct, explanation: q.explanation ?? null, bank: b.slug }; list.push(item); byId.set(id, item);
       }
       byBank.set(b.slug, list);
-      const counts = new Map<string, number>(); list.forEach(q => counts.set(q.dto.topic, (counts.get(q.dto.topic) ?? 0) + 1));
+      const counts = new Map<string, { count: number; essential: number }>();
+      list.forEach(q => {
+        const cur = counts.get(q.dto.topic) ?? { count: 0, essential: 0 };
+        cur.count++;
+        if (q.level === "essentiel") cur.essential++;
+        counts.set(q.dto.topic, cur);
+      });
       banks.push({ slug: b.slug, name: b.name, description: b.description ?? null, questionCount: list.length,
-        topics: [...counts].map(([name, count]) => ({ name, count })).sort((x, y) => x.name.localeCompare(y.name, "fr")) });
+        topics: [...counts].map(([name, c]) => ({ name, ...c })).sort((x, y) => x.name.localeCompare(y.name, "fr")) });
     }
     return { banks, byBank, byId };
   });
@@ -32,7 +38,7 @@ export function createStaticClient(load: () => Promise<ImportBank[]>): ApiClient
     async getQuestions(slug, opts = {}) {
       const list = (await data()).byBank.get(slug);
       if (!list) throw new ApiClientError("Banque introuvable.", "notfound", 404);
-      const pool = opts.topic ? list.filter(q => q.dto.topic === opts.topic) : list;
+      const pool = list.filter(q => (!opts.topic || q.dto.topic === opts.topic) && (!opts.level || q.level === opts.level));
       // Plafond de choix (MAX_CHOICES) ; une question à trop de bonnes réponses est écartée.
       return shuffle(pool).slice(0, opts.limit ?? 20).flatMap(q => {
         const capped = capChoices(q.dto.choices, c => q.correct.has(c.id));

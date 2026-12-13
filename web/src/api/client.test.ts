@@ -6,7 +6,7 @@ function json(body: unknown, status = 200) {
 }
 const client = (impl: (url: string, init?: RequestInit) => Promise<Response>) => createApiClient(impl as unknown as typeof fetch);
 
-const BANK = { slug: "demo", name: "Demo", description: null, questionCount: 2, topics: [{ name: "Probas", count: 2 }] };
+const BANK = { slug: "demo", name: "Demo", description: null, questionCount: 2, topics: [{ name: "Probas", count: 2, essential: 2 }] };
 const QUESTION = { id: 7, topic: "Probas", type: "single", text: "Q ?", instruction: null, tableMd: null, choices: [{ id: 1, label: "a" }, { id: 2, label: "b" }] };
 
 describe("client API", () => {
@@ -21,6 +21,12 @@ describe("client API", () => {
     const qs = await client(f).getQuestions("a b", { topic: "Lois & co", limit: 10 });
     expect(qs[0]!.choices).toHaveLength(2);
     expect(f.mock.calls[0]![0]).toBe("/api/banks/a%20b/questions?topic=Lois+%26+co&limit=10");
+  });
+
+  it("ajoute level à l'adresse des questions", async () => {
+    const f = vi.fn(async (..._a: unknown[]) => json([QUESTION]));
+    await client(f).getQuestions("demo", { topic: "Probas", limit: 10, level: "essentiel" });
+    expect(f.mock.calls[0]![0]).toBe("/api/banks/demo/questions?topic=Probas&limit=10&level=essentiel");
   });
 
   it("envoie les choiceIds en POST et parse le résultat", async () => {

@@ -211,6 +211,7 @@ html[data-theme="cartoon"] .hud-question__meta > * {
 html[data-theme="cartoon"] .hud-question__topic { background: var(--ct-lav); color: var(--c-ink); }
 html[data-theme="cartoon"] .hud-question__count { background: var(--ct-butter); }
 html[data-theme="cartoon"] .hud-question__type { background: var(--ct-sky); }
+html[data-theme="cartoon"] .hud-question__level { background: var(--ct-mint); }
 html[data-theme="cartoon"] .hud-question__text { font-weight: 600; font-size: clamp(1rem, 2.6vw, 1.3rem); line-height: 1.3; color: var(--c-ink); margin: 0; }
 html[data-theme="cartoon"] .hud-question__instruction { margin-top: .4rem; font-weight: 500; font-size: .95rem; color: var(--c-ink-dim); font-style: italic; }
 html[data-theme="cartoon"] .hud-question__table { max-width: 100%; overflow-x: auto; margin-top: .5rem; -webkit-overflow-scrolling: touch; }

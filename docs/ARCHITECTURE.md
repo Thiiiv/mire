@@ -23,6 +23,7 @@ Dossier racine : `mire/`. Les **données de seed** sont dans `server/seed/questi
 banks      id PK, slug UNIQUE, name, description NULL, created_at
 topics     id PK, bank_id FK→banks ON DELETE CASCADE, name, UNIQUE(bank_id,name)
 questions  id PK, bank_id FK, topic_id FK→topics, type TEXT CHECK in (single,multi,numeric),
+           level TEXT CHECK in (essentiel,approfondi) DEFAULT 'essentiel',
            text, instruction NULL, table_md NULL, explanation NULL,
            numeric_answer REAL NULL, numeric_tolerance REAL NULL, numeric_decimals INT NULL,
            position INT, active INT DEFAULT 1, created_at
@@ -39,8 +40,8 @@ Types : voir `shared/src/index.ts` (source de vérité).
 | Méthode | Route | Rôle |
 |---|---|---|
 | GET | `/api/health` | `{ ok: true, db: true }` |
-| GET | `/api/banks` | `BankSummary[]` (questionCount = questions actives ; topics triés) |
-| GET | `/api/banks/:slug/questions?topic=&limit=` | `QuestionDTO[]` en **ordre aléatoire**, choix **mélangés**, **sans** `is_correct` ni `explanation`. `topic` absent = tous. 404 si banque inconnue. `limit` défaut 20, max 200 |
+| GET | `/api/banks` | `BankSummary[]` (questionCount = questions actives ; topics triés avec `count` et `essential`) |
+| GET | `/api/banks/:slug/questions?topic=&limit=&level=` | `QuestionDTO[]` en **ordre aléatoire**, choix **mélangés**, **sans** `is_correct` ni `explanation`. `topic` et `level` (`essentiel` \| `approfondi`) optionnels. 404 si banque inconnue. `limit` défaut 20, max 200 |
 | POST | `/api/questions/:id/check` body `CheckRequest` | `CheckResult` : `correct` si l'ensemble des `choiceIds` == ensemble des choix corrects ; `correctChoiceIds` ; `explanation`. 400 si un choiceId n'appartient pas à la question ; 404 si question inconnue/inactive |
 | POST | `/api/admin/banks` header `Authorization: Bearer $ADMIN_TOKEN` body `ImportBank` | Crée ou **remplace** la banque `slug` (transaction). Les ids changent : une partie en cours sur cette banque reçoit 404 au `check` (le client affiche « banque mise à jour, relance la partie »). 401 si token absent/faux ; route désactivée (404) si `ADMIN_TOKEN` non défini. Réponse `{ slug, questionCount }` |
 
