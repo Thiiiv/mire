@@ -301,6 +301,7 @@ html[data-theme="horror"] .hud-question__meta {
 }
 html[data-theme="horror"] .hud-question__text { color: var(--h-paper-ink); font-size: clamp(1rem, 2.4vw, 1.3rem); line-height: 1.4; }
 html[data-theme="horror"] .hud-question__instruction { color: #4a1810; font-style: italic; font-size: 0.95rem; }
+html[data-theme="horror"] .hud-question__scrollhint { color: #4a1810; font-size: 0.8rem; opacity: 1; }
 html[data-theme="horror"] .hud-question__table { color: var(--h-paper-ink); }
 html[data-theme="horror"] .hud-question table { border-collapse: collapse; font-size: 0.9rem; }
 html[data-theme="horror"] .hud-question th,

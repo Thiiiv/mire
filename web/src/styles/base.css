@@ -225,6 +225,18 @@ html, body {
 .hud-question__sep { flex: none !important; padding: 0 !important; margin-inline: 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--c-ink-dim); font-weight: 700; opacity: 0.8; }
 .hud-question__topic { color: var(--c-accent); font-weight: 700; overflow-wrap: anywhere; }
 .is-touch .hud-question__toggle { min-height: 44px; min-width: 44px; }
+/* Choix multiples : bandeau plein, hors de la zone défilante, jamais seulement de la couleur (libellé + compteur). */
+.hud-question__multi { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 4px 8px 0; padding: 5px 10px; background: var(--c-warn); color: #1a1205; border-radius: calc(var(--radius) * 0.6); font-size: 0.85rem; line-height: 1.25; }
+.hud-question__multi[hidden] { display: none; }
+.hud-question__multi-label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+.hud-question__multi-label::before { content: "☑ "; }
+.hud-question__multi-count { font-weight: 700; padding: 0 6px; border: 2px solid currentColor; border-radius: 99px; white-space: nowrap; }
+.hud-question__multi-hint { flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
+.hud-question__scrollhint { flex: none; margin: 0; padding: 2px 12px 4px; font-size: 0.72rem; text-align: center; color: var(--c-ink-dim); border-top: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }
+.hud-question__scrollhint::before { content: "▾ "; }
+.is-touch .hud-question__scrollhint, .hud-question.is-collapsed .hud-question__scrollhint { display: none; }
+.hud-question__body { scrollbar-width: thin; scrollbar-color: var(--c-accent) transparent; }
+.hud-question__body::-webkit-scrollbar { width: 10px; } .hud-question__body::-webkit-scrollbar-thumb { background: var(--c-accent); border-radius: 6px; } .hud-question__body::-webkit-scrollbar-track { background: color-mix(in srgb, currentColor 12%, transparent); }
 .hud-question__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px 10px; }
 .hud-question.is-collapsed .hud-question__body { display: none; }
 .hud-question__text { margin: 0; font-size: clamp(0.95rem, 2.4vw + 0.4rem, 1.3rem); line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; }

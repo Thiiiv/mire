@@ -1,5 +1,6 @@
 import { fitText } from "../../engine/fitText";
 import type { PaintTargetArgs, PaintValidateArgs, TargetState } from "../types";
+import { paintMode } from "../paintMode";
 import { hashString, makeCanvas, mulberry, type Rand } from "./textures";
 
 export const CANVAS_FONT = '"Special Elite", "Courier New", monospace';
@@ -160,8 +161,10 @@ export function paintHorrorTarget(a: PaintTargetArgs): void {
   const R = Math.min(h * 0.17, w * 0.065), bx = px + pad + R, by = py + ph / 2;
   g.save();
   if (state === "selected") { g.shadowColor = "rgba(255,154,46,0.8)"; g.shadowBlur = R * 0.5; }
-  g.fillStyle = L.badgeFill; g.beginPath(); g.arc(bx, by, R, 0, 6.3); g.fill(); g.shadowBlur = 0;
-  g.lineWidth = Math.max(3, R * 0.1); g.strokeStyle = L.badgeRing; g.beginPath(); g.arc(bx, by, R * 0.86, 0, 6.3); g.stroke();
+  const multi = paintMode.multi; // QCM multiple : case carrée à cocher ; réponse unique : pastille ronde
+  const shape = (k: number) => { g.beginPath(); if (multi) g.roundRect(bx - R * k, by - R * k, 2 * R * k, 2 * R * k, R * 0.22 * k); else g.arc(bx, by, R * k, 0, 6.3); };
+  g.fillStyle = L.badgeFill; shape(1); g.fill(); g.shadowBlur = 0;
+  g.lineWidth = Math.max(3, R * 0.1); g.strokeStyle = L.badgeRing; shape(0.86); g.stroke();
   g.restore();
   g.fillStyle = L.badgeInk; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `400 ${Math.round(R * 1.15)}px ${CANVAS_FONT}`;
   g.fillText(letter, bx, by + R * 0.04);
@@ -172,6 +175,12 @@ export function paintHorrorTarget(a: PaintTargetArgs): void {
     const lw = Math.max(3, mr * 0.28), ink = "#06130c";
     if (state === "correct") stroke(g, [[mx - mr * 0.5, my + mr * 0.02], [mx - mr * 0.12, my + mr * 0.42], [mx + mr * 0.55, my - mr * 0.4]], ink, lw);
     else { stroke(g, [[mx - mr * 0.42, my - mr * 0.42], [mx + mr * 0.42, my + mr * 0.42]], "#200402", lw); stroke(g, [[mx + mr * 0.42, my - mr * 0.42], [mx - mr * 0.42, my + mr * 0.42]], "#200402", lw); }
+  }
+
+  if (multi && state === "selected") { // coche : la sélection ne repose pas que sur la couleur
+    const mx = bx + R * 0.72, my = by + R * 0.72, mr = R * 0.42;
+    g.fillStyle = "#4dffa6"; g.beginPath(); g.roundRect(mx - mr, my - mr, 2 * mr, 2 * mr, mr * 0.25); g.fill();
+    stroke(g, [[mx - mr * 0.5, my + mr * 0.02], [mx - mr * 0.12, my + mr * 0.42], [mx + mr * 0.55, my - mr * 0.4]], "#06130c", Math.max(3, mr * 0.28));
   }
 
   // texte : jamais de débordement (fitText), minPx ≥ 22 pour un canvas de 1024 px

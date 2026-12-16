@@ -31,7 +31,12 @@ export interface StatsView { score: number; streak: number; remaining: number; l
 export interface FeedbackView { ok: boolean; title: string; detail: string; answers: string[]; explanation: string | null }
 
 const TYPE_LABEL: Record<QuestionType, string> = { single: "QCM", multi: "Choix multiples", numeric: "Numérique" };
-const MULTI_HINT = "Plusieurs réponses possibles : tire pour cocher, puis VALIDER.";
+const MULTI_LABEL = "Plusieurs bonnes réponses";
+const MULTI_HINT = "Tire sur chaque bonne réponse (re-tire pour décocher), puis VALIDER.";
+const SCROLL_HINT = "Molette ou PgHaut / PgBas : faire défiler";
+
+/** Pixels de défilement d'un événement molette (la molette en « lignes » vaut ~16 px). */
+export const wheelPixels = (e: { deltaY: number; deltaMode: number }): number => (e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY);
 
 /**
  * HUD en DOM natif. Les classes suivent le contrat d'habillage (ARCHITECTURE §5) : les thèmes les restylent librement.
@@ -42,6 +47,11 @@ export class Hud {
   private readonly question = h("section", "hud-question", undefined, { "aria-label": "Question" });
   private readonly meta = h("div", "hud-question__meta");
   private readonly toggle = h("button", "hud-btn hud-question__toggle", undefined, { type: "button", "aria-expanded": "true", "aria-label": "Replier la question" });
+  /** Bandeau « choix multiples » hors de la zone défilante : visible même énoncé long ou question repliée. */
+  private readonly multi = h("div", "hud-question__multi", undefined, { role: "note" });
+  private readonly multiCount = h("span", "hud-question__multi-count");
+  private readonly multiHint = h("span", "hud-question__multi-hint");
+  private readonly scrollHint = h("p", "hud-question__scrollhint", SCROLL_HINT);
   private readonly body = h("div", "hud-question__body");
   private readonly qText = h("div", "hud-question__text"); // div : il contient des <pre> (blocs de code)
   private readonly qInstr = h("p", "hud-question__instruction");
@@ -73,7 +83,6 @@ export class Hud {
   private fbAnswers = h("ul", "hud-feedback__answers");
   private fbExplain = h("p", "hud-feedback__explanation");
   private livesKey = "";
-  private ownInstruction = false;
   private toastTimer = 0;
   private flashTimer = 0;
   private hitTimer = 0;
@@ -94,7 +103,11 @@ export class Hud {
     this.body.append(this.qText, this.qInstr, this.qTable);
     this.timerEl.hidden = true;
     this.timerEl.append(this.timerFill, this.timerLabel);
-    this.question.append(h("div", "hud-question__head"), this.body, this.timerEl);
+    this.multi.hidden = true;
+    this.multi.append(h("span", "hud-question__multi-label", MULTI_LABEL), this.multiCount, this.multiHint);
+    this.scrollHint.hidden = true;
+    this.question.append(h("div", "hud-question__head"), this.multi, this.body, this.scrollHint, this.timerEl);
+    this.bindScroll();
     const head = this.question.firstElementChild as HTMLElement;
     head.append(this.meta, this.toggle);
 
@@ -157,19 +170,55 @@ export class Hud {
       ...(q.level ? [sep(), h("span", "hud-question__level", q.level)] : []),
     );
     this.qText.replaceChildren(...splitFences(q.text).flatMap(p => (p.code ? [h("pre", "hud-question__code", p.text)] : inlineNodes(p.text))));
-    this.ownInstruction = q.instruction !== null;
-    const instr = q.instruction ?? (q.type === "multi" ? (q.multiHint ?? MULTI_HINT) : "");
-    this.qInstr.textContent = instr;
-    this.qInstr.hidden = !instr;
+    this.qInstr.textContent = q.instruction ?? "";
+    this.qInstr.hidden = !q.instruction;
+    // Choix multiples : signal dédié (jamais pour une réponse unique) ; la consigne générique n'est plus dans le corps défilant.
+    this.multi.hidden = q.type !== "multi";
+    this.multiHint.textContent = q.multiHint ?? MULTI_HINT;
+    this.setPicked(0);
     this.renderTable(q.tableMd);
     this.body.scrollTop = 0;
+    this.body.scrollLeft = 0;
+    this.qTable.scrollLeft = 0;
+    this.updateScrollHint();
   }
 
-  /** Met à jour la consigne dynamique (multi, labyrinthe) sans écraser une consigne propre à la question. */
-  setHint(text: string) {
-    if (this.ownInstruction) return;
-    this.qInstr.textContent = text;
-    this.qInstr.hidden = !text;
+  /** Consigne dynamique des choix multiples (labyrinthe : « Choisis N réponses… »). */
+  setHint(text: string) { this.multiHint.textContent = text; }
+
+  /** Compteur de réponses cochées du bandeau « choix multiples ». */
+  setPicked(n: number) { this.multiCount.textContent = n === 0 ? "aucune cochée" : `${n} cochée${n > 1 ? "s" : ""}`; }
+
+  /**
+   * Défilement d'un énoncé long au clavier/souris. Sous verrou du pointeur la molette est délivrée au canvas (la zone
+   * sous le curseur n'existe plus) : on la redirige vers le corps de la question. Les flèches restent au déplacement.
+   */
+  private bindScroll() {
+    const body = this.body;
+    const scrollable = () => !this.root.hidden && !this.question.classList.contains("is-collapsed");
+    const onWheel = (e: WheelEvent) => {
+      if (!scrollable() || (e.target instanceof Node && this.question.contains(e.target))) return; // sur le bandeau, le navigateur défile déjà
+      if (e.shiftKey || e.deltaX) this.qTable.scrollLeft += e.shiftKey && !e.deltaX ? wheelPixels(e) : e.deltaX;
+      else body.scrollTop += wheelPixels(e);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.code !== "PageUp" && e.code !== "PageDown") || !scrollable()) return;
+      e.preventDefault();
+      body.scrollBy({ top: (e.code === "PageUp" ? -1 : 1) * body.clientHeight * 0.85 });
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("keydown", onKey);
+    this.unbind = () => { window.removeEventListener("wheel", onWheel); window.removeEventListener("keydown", onKey); this.ro?.disconnect(); };
+    // Indication « on peut défiler » : recalculée quand la taille du contenu ou de la fenêtre change (polices, rotation).
+    if (typeof ResizeObserver !== "undefined") { const ro = this.ro = new ResizeObserver(() => this.updateScrollHint()); ro.observe(body); ro.observe(this.qText); ro.observe(this.qTable); }
+  }
+
+  private unbind = () => {};
+  private ro?: ResizeObserver;
+  private updateScrollHint() {
+    const over = this.body.scrollHeight > this.body.clientHeight + 1 || this.qTable.scrollWidth > this.qTable.clientWidth + 1;
+    this.question.classList.toggle("is-scrollable", over);
+    this.scrollHint.hidden = !over;
   }
 
   /** Mode sans arme : pas de réticule (classe `is-unarmed`, cf. base.css). */
@@ -287,6 +336,7 @@ export class Hud {
   }
 
   dispose() {
+    this.unbind(); // écouteurs globaux (molette, PgHaut/PgBas)
     clearTimeout(this.toastTimer); clearTimeout(this.flashTimer); clearTimeout(this.hitTimer);
     this.root.remove();
   }

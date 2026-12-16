@@ -1,5 +1,6 @@
 import { fitText } from "../../engine/fitText";
 import type { PaintTargetArgs, PaintValidateArgs, TargetState } from "../types";
+import { paintMode } from "../paintMode";
 
 export const CANVAS_FONT = `Fredoka, "Baloo 2", "Nunito", system-ui, sans-serif`;
 const INK = "#2b2d5b";
@@ -59,8 +60,10 @@ export function paintCartoonTarget({ g, width: w, height: h, label, letter, stat
 
   // Pastille-lettre
   const bx = x + band / 2 - ch * 0.02, by = y + ch / 2, br = badge / 2;
-  g.fillStyle = INK; g.beginPath(); g.arc(bx, by + T * 0.5, br, 0, Math.PI * 2); g.fill();
-  g.fillStyle = dim ? "#f3f1fa" : "#ffffff"; g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
+  const multi = paintMode.multi; // QCM multiple : case carrée à cocher ; réponse unique : pastille ronde
+  const shape = (cy: number) => { g.beginPath(); if (multi) g.roundRect(bx - br, cy - br, 2 * br, 2 * br, br * 0.28); else g.arc(bx, cy, br, 0, Math.PI * 2); };
+  g.fillStyle = INK; shape(by + T * 0.5); g.fill();
+  g.fillStyle = dim ? "#f3f1fa" : "#ffffff"; shape(by); g.fill();
   g.lineWidth = T * 0.7; g.strokeStyle = INK; g.stroke();
   g.fillStyle = INK; g.textAlign = "center"; g.textBaseline = "middle";
   g.font = `700 ${Math.round(badge * 0.66)}px ${CANVAS_FONT}`; g.fillText(letter, bx, by + badge * 0.04);
@@ -79,6 +82,11 @@ export function paintCartoonTarget({ g, width: w, height: h, label, letter, stat
     g.beginPath(); g.moveTo(ix - ch * 0.04, iy - ch * 0.04); g.lineTo(ix + ch * 0.04, iy + ch * 0.04); g.moveTo(ix + ch * 0.04, iy - ch * 0.04); g.lineTo(ix - ch * 0.04, iy + ch * 0.04); g.stroke();
   } else if (state === "selected") {
     star(g, ix, iy, ch * 0.12, "#ffe36e", T * 0.45);
+    if (multi) { // coche sur la case : la sélection ne repose pas que sur la couleur
+      const kx = bx + br * 0.78, ky = by + br * 0.78, kr = br * 0.36;
+      g.fillStyle = "#3fcf8e"; g.beginPath(); g.roundRect(kx - kr, ky - kr, 2 * kr, 2 * kr, kr * 0.3); g.fill(); g.lineWidth = T * 0.5; g.strokeStyle = INK; g.stroke();
+      g.strokeStyle = "#fff"; g.lineWidth = T * 0.55; g.lineCap = "round"; g.beginPath(); g.moveTo(kx - kr * 0.5, ky); g.lineTo(kx - kr * 0.1, ky + kr * 0.4); g.lineTo(kx + kr * 0.55, ky - kr * 0.4); g.stroke();
+    }
   }
 
   // Texte : sombre sur pastel clair (contraste > 7:1), jamais de débordement
