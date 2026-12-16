@@ -10,6 +10,7 @@ import { ArenaRound } from "./modes/arenaRound";
 import { MODES, type ModeDef, type Round, type RoundHost } from "./modes";
 import { roomSeed } from "./modes/mazeGen";
 import { wallImageAllowed } from "./modes/mazeTextures";
+import { paintMode } from "../themes/paintMode";
 import { createWalk, enterDoor, multiHint, type WalkState } from "./modes/mazeLogic";
 import { ARENA_BOUNDS, Player } from "./player";
 import { prefersReducedMotion, type Stage } from "./scene";
@@ -232,6 +233,7 @@ export class Game {
     this.hud.setInspect(null);
     const walk = this.mode.walk;
     this.walk = walk ? { state: createWalk(q.type === "multi" ? "multi" : "single", q.choices.length), truth: null, explanation: null, busy: false, pending: null } : null;
+    paintMode.multi = q.type === "multi";
     this.hud.setQuestion({ topic: q.topic, index: this.qi, total: this.deck.length, type: q.type, text: q.text, instruction: q.instruction, tableMd: q.tableMd, multiHint: walk ? multiHint(null, 0) : undefined, level: this.lastSettings?.essential ? "Essentiel" : undefined });
     this.hud.setHelp(walk ? (q.type === "multi" ? "Entre dans une porte pour la retenir" : "Avance dans une porte pour répondre") : q.type === "multi" ? "E : valider la sélection" : "");
     this.input.setValidateVisible(!walk && q.type === "multi");
@@ -352,6 +354,7 @@ export class Game {
       if (this.selected.has(index)) { if (via === "touch") return; this.selected.delete(index); }
       else this.selected.add(index);
       this.round.setSelection?.(this.selected);
+      this.hud.setPicked(this.selected.size);
       this.sfx.select(pan);
     } else {
       this.selected = new Set([index]);
@@ -464,7 +467,7 @@ export class Game {
 
   private updateMultiHint() {
     const w = this.walk;
-    if (w) this.hud.setHint(multiHint(w.truth?.size ?? null, w.state.selected.size));
+    if (w) { this.hud.setHint(multiHint(w.truth?.size ?? null, w.state.selected.size)); this.hud.setPicked(w.state.selected.size); }
   }
 
   /** Le joueur touche la porte `index` (cf. RoundHost.contact) : appelé à chaque image, ignoré tant qu'un verdict est en cours. */
