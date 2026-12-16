@@ -104,3 +104,4 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 - [x] **[data]** (2026-12-16) +75 questions SI (toutes essentiel) ; 29 questions passent en essentiel (règle E6, effort attesté par un sujet de référence). Reste approfondi : ports à restituer, produit ou maquette, syntaxe fine, calculs, lecture de règles, détails, valeurs chiffrées.
 - [ ] **P1 [C]** Onglet « Paramètres » avec réglage de la qualité graphique (aujourd'hui seulement `?q=low|high` dans l'adresse). Il peut aussi porter le mode simple.
 - [ ] **P3 [C]** Easter egg sur les maps.
+- [ ] **[2D][3D][C]** Prévoir un « gap visuel » pour la prochaine version de Mire (demandé par l'utilisateur le 2026-12-16). Pistes déjà listées plus haut : modèles 3D (armes, présences, props, section D), textures sol et plafond, illustrations de fond et d'écran de fin (sections B et C), icônes de HUD.
