@@ -1548,5 +1548,278 @@
   "level": "approfondi",
   "regle": "A5",
   "limite": false
+ },
+ {
+  "i": 221,
+  "h": "3726febb",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 222,
+  "h": "d0479739",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 223,
+  "h": "55c14025",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 224,
+  "h": "763fa80c",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 225,
+  "h": "1f2c9bb7",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 226,
+  "h": "e45c7ad6",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 227,
+  "h": "66bd5377",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 228,
+  "h": "2bb4a98d",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 229,
+  "h": "1cde1945",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 230,
+  "h": "ecba43d5",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 231,
+  "h": "52096023",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 232,
+  "h": "474e81d7",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 233,
+  "h": "e3659fab",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 234,
+  "h": "57cfdacb",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 235,
+  "h": "e596079d",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 236,
+  "h": "1a0ff828",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 237,
+  "h": "ae60def5",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 238,
+  "h": "ec31038f",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 239,
+  "h": "b1fd1b54",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 240,
+  "h": "2809a0f7",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 241,
+  "h": "87eca2d6",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 242,
+  "h": "d0bc4546",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 243,
+  "h": "a789a2cd",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 244,
+  "h": "34f205b1",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 245,
+  "h": "44c7ec62",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 246,
+  "h": "2825f0c8",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 247,
+  "h": "93b7c255",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 248,
+  "h": "d82f189f",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 249,
+  "h": "26c347e1",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 250,
+  "h": "6ccccbf4",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 251,
+  "h": "500bd908",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 252,
+  "h": "d9501a75",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 253,
+  "h": "f7f632ff",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 254,
+  "h": "07cfa92a",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 255,
+  "h": "abdabf86",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 256,
+  "h": "cbeaed15",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 257,
+  "h": "5dceac7d",
+  "level": "essentiel",
+  "regle": "E3",
+  "limite": false
+ },
+ {
+  "i": 258,
+  "h": "75988014",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
+ },
+ {
+  "i": 259,
+  "h": "29c00a05",
+  "level": "essentiel",
+  "regle": "E1",
+  "limite": false
  }
 ]
