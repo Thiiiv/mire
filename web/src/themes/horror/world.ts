@@ -8,13 +8,17 @@ import { lam } from "./lam";
 import { createHorrorFx } from "./fx";
 import { createPresences } from "./presence";
 import { horrorState } from "./state";
+import { PANEL_TOP_MAX } from "../../engine/layout";
 import { flareGain as flareGainFor } from "../combo";
 import {
-  beamTexture, bloodTexture, dotTexture, doorwayTexture, floorTexture, glowTexture, mulberry, peelTexture, plasterTexture,
-  portraitTexture, rugTexture, wallpaperTexture, webTexture, woodTexture,
+  beamTexture, bloodTexture, dotTexture, doorwayTexture, floorTexture, glowTexture, mulberry, peelTexture,
+  portraitTexture, rugTexture, wallpaperTexture, woodTexture,
 } from "./textures";
 
+/** Hauteur d'accroche des objets suspendus (lustre, corde). Pas de plafond : au-dessus, un vide sombre où le brouillard avale les murs. */
 const CEIL = 9;
+/** Les murs montent bien au-dessus des cartes les plus hautes (PANEL_TOP_MAX) : leur arête reste hors champ ou noyée dans le noir. */
+const WALL_H = PANEL_TOP_MAX + 14;
 
 /** Monde : manoir abandonné la nuit. Tout est procédural ; dispose() libère l'intégralité. */
 export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
@@ -56,11 +60,9 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   const SZ = low ? 256 : 512;
   const wallTex = tex(wallpaperTexture(SZ));
   const floorTex = tex(floorTexture(SZ));
-  const plasterTex = tex(plasterTexture(256));
   const woodTex = tex(woodTexture(256));
   const wallMat = mat(lam({ map: wallTex, roughness: 0.95, metalness: 0 }));
   const floorMat = mat(lam({ map: floorTex, roughness: 0.82, metalness: 0.02 }));
-  const ceilMat = mat(lam({ map: plasterTex, roughness: 1 }));
   const woodMat = mat(lam({ map: woodTex, roughness: 0.9, vertexColors: true }));
   const propMat = mat(lam({ roughness: 0.95, vertexColors: true }));
 
@@ -85,13 +87,11 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   const mkPlane = (w: number, h: number, m: THREE.Material): THREE.Mesh => new THREE.Mesh(geo(new THREE.PlaneGeometry(w, h)), m);
   const floor = mkPlane(W * 2, W * 2, floorMat); floor.rotation.x = -Math.PI / 2;
   const fuv = floor.geometry.attributes.uv!; for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getX(i) * (W * 2) / 4, fuv.getY(i) * (W * 2) / 4);
-  const ceil = mkPlane(W * 2, W * 2, ceilMat); ceil.rotation.x = Math.PI / 2; ceil.position.y = CEIL;
-  const cuv = ceil.geometry.attributes.uv!; for (let i = 0; i < cuv.count; i++) cuv.setXY(i, cuv.getX(i) * 8, cuv.getY(i) * 8);
-  stat.add(floor, ceil);
+  stat.add(floor);
   for (let s = 0; s < 4; s++) {
-    const wall = mkPlane(W * 2, CEIL, wallMat);
+    const wall = mkPlane(W * 2, WALL_H, wallMat);
     const uv = wall.geometry.attributes.uv!; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * (W * 2) / 6);
-    placeMesh(wall, wallFrame(s, 0, 0), 0, CEIL / 2, 0);
+    placeMesh(wall, wallFrame(s, 0, 0), 0, WALL_H / 2, 0);
     stat.add(wall);
   }
 
@@ -188,8 +188,6 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   for (let s = 0; s < 4; s++) at(s, 0, 0, () => {
     wood(W * 2, 1.15, 0.12, 0x24190f, 0, 0.58, 0.06); wood(W * 2, 0.1, 0.18, 0x1a120b, 0, 1.18, 0.09); wood(W * 2, 0.22, 0.16, 0x1a120b, 0, 0.11, 0.08);
   });
-  // poutres au plafond
-  for (let i = -3; i <= 3; i++) wood(W * 2, 0.32, 0.38, 0x1c130c, 0, CEIL - 0.16, i * 8);
   // planches clouées en travers de certains murs (au sol : débris)
   const woodMesh = new THREE.Mesh(geo(mergeGeometries(woodGeos, false)!), woodMat);
   const propMesh = new THREE.Mesh(geo(mergeGeometries(propGeos, false)!), propMat);
@@ -217,13 +215,6 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
     const f = new THREE.Mesh(frameGeo, frameMat), p = new THREE.Mesh(picGeo, picMats[i % 2]!); p.position.z = 0.06; g.add(f, p);
     placeMesh(g, wallFrame(s, t, 0.05), 0, 3.8, 0); g.rotation.z = (r() - 0.5) * 0.35; stat.add(g);
   });
-  const webTex = tex(webTexture());
-  const webMat = mat(new THREE.MeshBasicMaterial({ map: webTex, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }));
-  const webGeo = geo(new THREE.PlaneGeometry(2.2, 2.2));
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-    const m = new THREE.Mesh(webGeo, webMat); m.position.set(sx * (W - 1.05), CEIL - 1.05, sz * (W - 0.02));
-    m.scale.set(-sx, 1, 1); stat.add(m);
-  }
   // fenêtres condamnées (lueur lunaire froide + planches)
   const moonMat = mat(new THREE.MeshBasicMaterial({ color: 0x4b6a9c, fog: false }));
   const boardMat = mat(lam({ map: woodTex, color: 0x6b5a4a, roughness: 1 }));
@@ -316,7 +307,7 @@ export function buildHorrorWorld(ctx: WorldCtx): WorldHandle {
   // ---------- lustre brisé + lumière qui grésille ----------
   const lamp = new THREE.Group(); lamp.position.set(0, CEIL, -2);
   const lampMat = mat(new THREE.MeshStandardMaterial({ color: 0x1c1a17, roughness: 0.6, metalness: 0.5 }));
-  const chain = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.02, 0.02, 2.4, 5)), lampMat); chain.position.y = -1.2;
+  const chain = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.02, 0.02, 2.4 + 20, 5)), lampMat); chain.position.y = -1.2 + 10;
   const shade = new THREE.Mesh(geo(new THREE.ConeGeometry(0.5, 0.4, 10, 1, true)), mat(lam({ color: 0x3a342a, roughness: 0.9, side: THREE.DoubleSide })));
   shade.position.y = -2.5;
   const bulbMat = mat(new THREE.MeshBasicMaterial({ color: 0xffe0a0 }));

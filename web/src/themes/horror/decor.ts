@@ -148,14 +148,15 @@ export function buildDecor(e: DecorEnv): Decor {
   chairG.position.set(-20.3, 0, 4); chairG.rotation.y = -Math.PI / 2 + 0.05; add(chairG);
   let dollYaw = 0.95; // 0 = regarde le joueur ; π = détournée
 
-  // ---------- poupée pendue au plafond ----------
+  // ---------- poupée pendue (la corde monte hors champ, dans le noir) ----------
+  const UP = 20;
   const hung = new THREE.Group(); hung.position.set(-14, CEIL, -20);
-  const rope = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.012, 0.012, 5.2, 5)), dark); rope.position.y = -2.6; hung.add(rope);
+  const rope = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.012, 0.012, 5.2 + UP, 5)), dark); rope.position.y = -2.6 + UP / 2; // monte dans le vide sombre hung.add(rope);
   const hd = makeDoll(); hd.g.scale.setScalar(1.7); hd.g.position.y = -5.8; hd.g.rotation.z = 0; hd.head.rotation.z = 0.5; hung.add(hd.g); add(hung);
 
   // ---------- noose + chaise renversée ----------
   const noose = new THREE.Group(); noose.position.set(15, CEIL, -19);
-  const nr = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.02, 0.02, 4.6, 5)), dark); nr.position.y = -2.3; noose.add(nr);
+  const nr = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.02, 0.02, 4.6 + UP, 5)), dark); nr.position.y = -2.3 + UP / 2; noose.add(nr);
   const loop = new THREE.Mesh(geo(new THREE.TorusGeometry(0.2, 0.025, 6, 14)), dark); loop.position.y = -4.75; noose.add(loop);
   add(noose);
   const fallen = chairG.clone(true); fallen.remove(fallen.children[fallen.children.length - 1]!); // sans la poupée

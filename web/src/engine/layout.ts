@@ -14,6 +14,12 @@ export const VIEW_PITCH = -0.1;
 export const NDC_X_LIMIT = 0.94;
 export const NDC_Y_LIMIT = 0.92;
 
+/**
+ * Hauteur monde que le haut d'un panneau ne dépasse jamais (4 choix au plus, `capChoices`, toutes classes de texte, tous
+ * formats d'écran : garanti par layout.test.ts). Les mondes d'arène doivent s'élever plus haut, sinon une carte perce le plafond.
+ */
+export const PANEL_TOP_MAX = 16;
+
 /** Largeur monde commune à tous les panneaux. */
 export const PANEL_WIDTH = 6.4;
 
