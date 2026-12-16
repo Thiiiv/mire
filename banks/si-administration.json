@@ -5616,6 +5616,981 @@
      "correct": false
     }
    ]
+  },
+  {
+   "topic": "CMDB",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'est-ce qu'une CMDB conserve en plus d'une simple liste du matériel ?",
+   "explanation": "Une CMDB décrit les éléments de configuration (serveurs, applications, services) et surtout les liens entre eux. Les mesures en temps réel restent dans l'outil de supervision.",
+   "choices": [
+    {
+     "label": "Les mesures de charge relevées chaque minute",
+     "correct": false
+    },
+    {
+     "label": "Les liens de dépendance entre éléments",
+     "correct": true
+    },
+    {
+     "label": "Les mots de passe des comptes de service",
+     "correct": false
+    },
+    {
+     "label": "Les sauvegardes complètes des serveurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "CMDB",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Un serveur tombe en panne. En quoi une CMDB à jour aide-t-elle l'équipe ?",
+   "explanation": "En suivant les dépendances enregistrées, on voit tout de suite quels éléments et quels services métier sont touchés. La CMDB informe : elle ne répare rien et ne remplace pas un plan de reprise.",
+   "choices": [
+    {
+     "label": "Elle relance le serveur sans intervention humaine",
+     "correct": false
+    },
+    {
+     "label": "Elle liste les éléments qui dépendent de ce serveur",
+     "correct": true
+    },
+    {
+     "label": "Elle remplace le plan de reprise d'activité",
+     "correct": false
+    },
+    {
+     "label": "Elle montre les services métier touchés par la panne",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "CMDB et supervision",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel bénéfice la supervision tire-t-elle d'un lien avec la CMDB ?",
+   "explanation": "Croisée avec la CMDB, une alerte sur un équipement se traduit en services impactés et en priorité. La CMDB ne change ni les sondes, ni les seuils, ni le chiffrement des échanges.",
+   "choices": [
+    {
+     "label": "Chiffrer les échanges entre les agents et le serveur",
+     "correct": false
+    },
+    {
+     "label": "Se passer de seuils d'alerte sur les serveurs",
+     "correct": false
+    },
+    {
+     "label": "Relier une alerte aux services touchés",
+     "correct": true
+    },
+    {
+     "label": "Diviser par deux le nombre de sondes à déployer",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "CMDB",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans une CMDB, comment nomme-t-on chaque objet suivi (serveur, application, licence, lien réseau) ?",
+   "explanation": "Chaque objet géré dans la CMDB est un élément de configuration (CI, Configuration Item). Les autres termes appartiennent aux GPO, à SNMP et à l'annuaire.",
+   "choices": [
+    {
+     "label": "Un objet de stratégie de groupe (GPO)",
+     "correct": false
+    },
+    {
+     "label": "Un identifiant d'objet SNMP (OID)",
+     "correct": false
+    },
+    {
+     "label": "Une unité d'organisation (OU)",
+     "correct": false
+    },
+    {
+     "label": "Un élément de configuration (CI)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Inventaire, cartographie et CMDB",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle phrase distingue correctement inventaire, cartographie et CMDB ?",
+   "explanation": "L'inventaire dit ce que l'on possède, la cartographie montre comment les éléments communiquent, la CMDB tient ces éléments et leurs relations à jour dans le temps. Ce sont trois outils complémentaires.",
+   "choices": [
+    {
+     "label": "Ce sont trois noms différents du même tableur de suivi du parc",
+     "correct": false
+    },
+    {
+     "label": "L'inventaire liste, la cartographie relie, la CMDB suit le tout",
+     "correct": true
+    },
+    {
+     "label": "L'inventaire trace les flux, la CMDB stocke les mots de passe",
+     "correct": false
+    },
+    {
+     "label": "La cartographie compte les licences, la CMDB les seuls câbles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Inventaire",
+   "type": "single",
+   "level": "essentiel",
+   "text": "À quoi sert d'abord l'inventaire des composants d'un SI (matériels, logiciels, services) ?",
+   "explanation": "On ne protège et on ne maintient bien que ce que l'on connaît : l'inventaire est le point de départ de la gestion du parc. Il ne mesure pas le trafic et ne remplace aucune politique.",
+   "choices": [
+    {
+     "label": "Mesurer la charge du réseau aux heures de pointe",
+     "correct": false
+    },
+    {
+     "label": "Attribuer une adresse IP à chaque nouveau poste",
+     "correct": false
+    },
+    {
+     "label": "Connaître ce que l'on possède et doit gérer",
+     "correct": true
+    },
+    {
+     "label": "Remplacer la politique de sauvegarde en place",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Inventaire",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quelles décisions s'appuient directement sur un inventaire à jour ?",
+   "explanation": "L'inventaire indique les versions installées (donc les logiciels qui ne sont plus mis à jour) et le nombre d'installations à couvrir par des licences. Les réglages de chiffrement ou de Kerberos n'en dépendent pas.",
+   "choices": [
+    {
+     "label": "Repérer les logiciels qui ne reçoivent plus de correctifs",
+     "correct": true
+    },
+    {
+     "label": "Choisir l'algorithme de chiffrement d'un tunnel VPN",
+     "correct": false
+    },
+    {
+     "label": "Vérifier que les licences couvrent les installations",
+     "correct": true
+    },
+    {
+     "label": "Fixer la durée de vie des tickets Kerberos",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Cartographie du SI",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'apporte une cartographie du SI que l'inventaire seul ne montre pas ?",
+   "explanation": "La cartographie représente les échanges : quelle application parle à quel serveur, par quel réseau. Numéros de série, dates d'achat et comptes relèvent de l'inventaire ou de l'annuaire.",
+   "choices": [
+    {
+     "label": "Le numéro de série de chaque poste de travail",
+     "correct": false
+    },
+    {
+     "label": "Les flux entre applications et serveurs",
+     "correct": true
+    },
+    {
+     "label": "La liste des comptes utilisateurs désactivés",
+     "correct": false
+    },
+    {
+     "label": "La date d'achat de chaque équipement réseau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Cartographie du SI",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Sur la cartographie, tous les flux passent par un même équipement qui n'a aucun doublon. Qu'a-t-on repéré ?",
+   "explanation": "Un équipement par lequel tout passe sans redondance est un point unique de défaillance (SPOF) : sa panne arrête tout. La cartographie sert justement à repérer ces points critiques.",
+   "choices": [
+    {
+     "label": "Une zone démilitarisée (DMZ)",
+     "correct": false
+    },
+    {
+     "label": "Un point unique de défaillance",
+     "correct": true
+    },
+    {
+     "label": "Un domaine de diffusion",
+     "correct": false
+    },
+    {
+     "label": "Un relais DHCP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hyperviseurs : types",
+   "type": "single",
+   "level": "essentiel",
+   "text": "À quoi reconnaît-on un hyperviseur de type 1 ?",
+   "explanation": "Le type 1 (bare metal) s'installe directement sur le matériel, sans système hôte. Le type 2 s'installe comme une application dans un système existant.",
+   "choices": [
+    {
+     "label": "Il s'installe comme une application dans Windows ou Linux",
+     "correct": false
+    },
+    {
+     "label": "Il s'exécute directement sur le matériel du serveur",
+     "correct": true
+    },
+    {
+     "label": "Il partage le noyau de l'hôte avec chaque conteneur",
+     "correct": false
+    },
+    {
+     "label": "Il ne peut héberger qu'une seule machine virtuelle",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hyperviseurs : types",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un formateur lance quelques VM de test sur son portable, au-dessus de son système habituel. Quel type d'hyperviseur utilise-t-il ?",
+   "explanation": "Un hyperviseur qui tourne comme une application dans un système hôte est de type 2 (hébergé), par exemple VirtualBox. Le type 1 remplace le système hôte.",
+   "choices": [
+    {
+     "label": "Un hyperviseur de type 2 (hébergé)",
+     "correct": true
+    },
+    {
+     "label": "Un hyperviseur de type 1 (bare metal)",
+     "correct": false
+    },
+    {
+     "label": "Un orchestrateur de conteneurs",
+     "correct": false
+    },
+    {
+     "label": "Un répartiteur de charge",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hyperviseurs : types",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi choisit-on un hyperviseur de type 1 pour les serveurs de production ?",
+   "explanation": "Sans système hôte intermédiaire, il y a moins de couches entre les VM et le matériel : meilleures performances et moins de surface d'attaque. Il ne dispense ni de sauvegarder ni de prévoir la panne de l'hôte.",
+   "choices": [
+    {
+     "label": "Il évite d'avoir à sauvegarder les machines virtuelles",
+     "correct": false
+    },
+    {
+     "label": "Il protège les VM de toute panne du serveur physique",
+     "correct": false
+    },
+    {
+     "label": "Moins de couches : meilleures performances, moins d'exposition",
+     "correct": true
+    },
+    {
+     "label": "Il fait tourner des conteneurs sans aucun noyau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hyperviseurs : exemples",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Lesquels sont des hyperviseurs de type 1 ?",
+   "explanation": "VMware ESXi et Microsoft Hyper-V s'exécutent directement sur le matériel. VirtualBox est un hyperviseur de type 2 et Zabbix est un outil de supervision.",
+   "choices": [
+    {
+     "label": "Oracle VirtualBox",
+     "correct": false
+    },
+    {
+     "label": "VMware ESXi",
+     "correct": true
+    },
+    {
+     "label": "Zabbix",
+     "correct": false
+    },
+    {
+     "label": "Microsoft Hyper-V",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Conteneurs et VM",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'est-ce qui distingue un conteneur d'une machine virtuelle ?",
+   "explanation": "Un conteneur isole des processus mais utilise le noyau du système hôte, d'où sa légèreté. Une VM embarque son propre système complet sur du matériel virtualisé.",
+   "choices": [
+    {
+     "label": "Il émule un processeur complet pour chaque application",
+     "correct": false
+    },
+    {
+     "label": "Il exige un hyperviseur de type 1 pour démarrer",
+     "correct": false
+    },
+    {
+     "label": "Il possède son propre BIOS et ses disques virtuels",
+     "correct": false
+    },
+    {
+     "label": "Il partage le noyau de l'hôte au lieu d'avoir le sien",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Conteneurs : microservices",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi les conteneurs conviennent-ils bien à une application découpée en microservices ?",
+   "explanation": "Chaque microservice vit dans son conteneur : démarrage en quelques secondes, isolation des dépendances, et on ajoute des instances selon la charge. Il faut toujours les superviser.",
+   "choices": [
+    {
+     "label": "Ils démarrent vite, s'isolent et se dupliquent",
+     "correct": true
+    },
+    {
+     "label": "Tous les services partagent un unique programme compilé",
+     "correct": false
+    },
+    {
+     "label": "Les conteneurs dispensent de surveiller les services",
+     "correct": false
+    },
+    {
+     "label": "Chaque service reçoit un système d'exploitation complet",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Orchestration de conteneurs",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel est le rôle d'un orchestrateur de conteneurs comme Kubernetes ?",
+   "explanation": "L'orchestrateur place les conteneurs sur un ensemble de machines, les relance s'ils tombent et ajuste leur nombre. Construire les images est le rôle d'un autre outil (Dockerfile et docker build).",
+   "choices": [
+    {
+     "label": "Construire les images Docker à partir du code source",
+     "correct": false
+    },
+    {
+     "label": "Placer et relancer les conteneurs sur un cluster",
+     "correct": true
+    },
+    {
+     "label": "Remplacer le noyau Linux des hôtes par le sien",
+     "correct": false
+    },
+    {
+     "label": "Chiffrer le disque de chaque serveur du cluster",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Fichiers Docker",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans un projet Docker, à quoi sert un Dockerfile ?",
+   "explanation": "Le Dockerfile décrit, instruction par instruction, comment construire une image. Lancer plusieurs services ensemble relève du fichier Compose.",
+   "choices": [
+    {
+     "label": "Décrire plusieurs services à lancer ensemble",
+     "correct": false
+    },
+    {
+     "label": "Lister les conteneurs en cours d'exécution",
+     "correct": false
+    },
+    {
+     "label": "Décrire les étapes de construction d'une image",
+     "correct": true
+    },
+    {
+     "label": "Conserver les journaux produits par un conteneur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Virtualisation : avantages",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quels avantages la virtualisation de serveurs apporte-t-elle réellement ?",
+   "explanation": "Elle mutualise le matériel et permet de créer ou de revenir en arrière vite (modèles, instantanés). Une VM n'est pas plus rapide que le matériel nu, et la panne de l'hôte arrête toutes ses VM sans haute disponibilité.",
+   "choices": [
+    {
+     "label": "Mieux utiliser les ressources de chaque serveur physique",
+     "correct": true
+    },
+    {
+     "label": "Rendre chaque VM plus rapide que sur le matériel nu",
+     "correct": false
+    },
+    {
+     "label": "Créer ou restaurer vite une machine depuis un modèle",
+     "correct": true
+    },
+    {
+     "label": "Supprimer tout risque lié à la panne du serveur hôte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Hyperviseurs : réseau",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans un hyperviseur de poste, quel mode réseau place la VM sur le réseau local de la machine physique, avec sa propre adresse ?",
+   "explanation": "En mode pont (bridge), la VM apparaît sur le réseau physique comme une machine de plus. En NAT, elle partage l'adresse de l'hôte ; en privé hôte ou interne, elle ne sort pas vers le réseau local.",
+   "choices": [
+    {
+     "label": "Le mode NAT",
+     "correct": false
+    },
+    {
+     "label": "Le mode réseau interne",
+     "correct": false
+    },
+    {
+     "label": "Le mode privé hôte",
+     "correct": false
+    },
+    {
+     "label": "Le mode pont (bridge)",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Supervision : corrélation",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi superviser serveurs, applications et réseau dans un même outil ?",
+   "explanation": "Croiser les alertes de toutes les couches permet de remonter vite à la cause racine au lieu de traiter chaque symptôme à part. Cela ne remplace ni les sauvegardes ni les alertes hors heures ouvrées.",
+   "choices": [
+    {
+     "label": "Réduire le nombre de licences du système d'exploitation",
+     "correct": false
+    },
+    {
+     "label": "Remonter plus vite à la cause racine d'une panne",
+     "correct": true
+    },
+    {
+     "label": "Rendre inutile la sauvegarde des serveurs supervisés",
+     "correct": false
+    },
+    {
+     "label": "Couper toutes les alertes en dehors des heures ouvrées",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Supervision : impact métier",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel indicateur traduit le mieux l'effet d'un incident pour les utilisateurs métier ?",
+   "explanation": "Les utilisateurs subissent l'indisponibilité d'un service, pas un pourcentage de processeur. Les mesures techniques servent à expliquer cette indisponibilité.",
+   "choices": [
+    {
+     "label": "La durée d'indisponibilité d'un service critique",
+     "correct": true
+    },
+    {
+     "label": "Le taux d'occupation du processeur d'un serveur",
+     "correct": false
+    },
+    {
+     "label": "Le nombre de paquets reçus par un commutateur",
+     "correct": false
+    },
+    {
+     "label": "La température relevée dans la salle serveurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Supervision et annuaire",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quels bénéfices apporte le raccordement de l'outil de supervision à l'annuaire ?",
+   "explanation": "Avec l'annuaire, les droits se donnent par groupe et chaque action (acquittement, modification) est attribuée à un compte nominatif. La collecte des mesures, elle, reste le travail des agents ou de SNMP.",
+   "choices": [
+    {
+     "label": "Donner les droits de consultation par groupe d'annuaire",
+     "correct": true
+    },
+    {
+     "label": "Collecter les mesures des serveurs sans aucun agent",
+     "correct": false
+    },
+    {
+     "label": "Savoir quel compte a acquitté ou modifié une alerte",
+     "correct": true
+    },
+    {
+     "label": "Remplacer les traps SNMP par des requêtes LDAP",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "SNMP : MIB",
+   "type": "single",
+   "level": "essentiel",
+   "text": "En SNMP, quel est le rôle de la MIB ?",
+   "explanation": "La MIB décrit les objets qu'un équipement expose (interfaces, CPU, nom…), chacun repéré par un OID. L'alerte spontanée est un trap ; le chiffrement vient de SNMPv3.",
+   "choices": [
+    {
+     "label": "Chiffrer les échanges entre gestionnaire et agent",
+     "correct": false
+    },
+    {
+     "label": "Envoyer une alerte spontanée à la station centrale",
+     "correct": false
+    },
+    {
+     "label": "Décrire les objets gérables, chacun repéré par un OID",
+     "correct": true
+    },
+    {
+     "label": "Garder l'historique des mesures sur le serveur central",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Supervision : seuils",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Comment fixer des seuils d'alerte pertinents pour un serveur ?",
+   "explanation": "Un bon seuil part du comportement habituel du serveur (historique) et de l'importance du service. Une valeur unique pour tout le parc ou trop basse noie l'équipe sous les fausses alertes.",
+   "choices": [
+    {
+     "label": "Une seule valeur commune à tous les équipements du parc",
+     "correct": false
+    },
+    {
+     "label": "Selon son historique de charge et l'importance du service",
+     "correct": true
+    },
+    {
+     "label": "Au plus bas, pour ne manquer aucune petite variation",
+     "correct": false
+    },
+    {
+     "label": "Une fois à l'installation, sans jamais les réviser",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Supervision : fausses alertes",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Une alerte se déclenche des dizaines de fois par jour sans jamais signaler un vrai problème. Quel est le risque principal ?",
+   "explanation": "Trop de fausses alertes habituent l'équipe à les ignorer, et une vraie panne passe inaperçue. Il faut revoir le seuil ou la règle plutôt que laisser l'alerte sonner.",
+   "choices": [
+    {
+     "label": "Que le serveur supervisé ralentisse fortement",
+     "correct": false
+    },
+    {
+     "label": "Que la base de la CMDB se remplisse trop vite",
+     "correct": false
+    },
+    {
+     "label": "Que l'équipe ignore aussi les vraies alertes",
+     "correct": true
+    },
+    {
+     "label": "Que la licence de l'outil de supervision expire",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Sauvegarde : externalisation",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi garder un exemplaire des sauvegardes dans le cloud d'un prestataire ?",
+   "explanation": "Une copie hors site survit à un incendie, à un vol ou à un sinistre local : c'est le « 1 » de la règle 3-2-1. Elle ne dispense ni de chiffrer ni de tester les restaurations.",
+   "choices": [
+    {
+     "label": "Ne plus avoir à tester les restaurations",
+     "correct": false
+    },
+    {
+     "label": "Garder une copie si le site est détruit",
+     "correct": true
+    },
+    {
+     "label": "Pouvoir se passer de chiffrer les sauvegardes",
+     "correct": false
+    },
+    {
+     "label": "Rendre toute restauration instantanée",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Sauvegarde : RPO",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qui doit valider la perte de données maximale acceptable (RPO) d'une application ?",
+   "explanation": "Le RPO est un besoin métier : seuls les responsables métier savent combien de données ils peuvent perdre ; l'informatique en déduit la fréquence de sauvegarde et le coût.",
+   "choices": [
+    {
+     "label": "L'éditeur du logiciel de sauvegarde, seul",
+     "correct": false
+    },
+    {
+     "label": "Le technicien qui installe le serveur",
+     "correct": false
+    },
+    {
+     "label": "Les responsables métier, avec l'informatique",
+     "correct": true
+    },
+    {
+     "label": "Personne, la valeur par défaut suffit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PRA : tests",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un PRA est rédigé, mais aucune restauration n'a jamais été essayée. Quel est le principal problème ?",
+   "explanation": "Sans essai, rien ne prouve que les sauvegardes sont lisibles ni que la procédure tient le délai prévu. Un PRA se valide par des tests de restauration réguliers.",
+   "choices": [
+    {
+     "label": "Le PRA se transforme alors en PCA",
+     "correct": false
+    },
+    {
+     "label": "Les sauvegardes occupent trop de place sur disque",
+     "correct": false
+    },
+    {
+     "label": "La règle 3-2-1 interdit de restaurer avant un sinistre",
+     "correct": false
+    },
+    {
+     "label": "Rien ne prouve que la reprise marchera le jour venu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "PCA : réplication",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Une application critique doit continuer sans perte de données si un site entier tombe. Quelle technique est au cœur de ce PCA ?",
+   "explanation": "La réplication synchrone écrit chaque donnée sur les deux sites avant de confirmer l'écriture : le second site peut prendre le relais sans perte. Le RAID protège d'une panne de disque, pas de la perte d'un site.",
+   "choices": [
+    {
+     "label": "Une sauvegarde complète chaque dimanche soir",
+     "correct": false
+    },
+    {
+     "label": "Une réplication synchrone vers un second site",
+     "correct": true
+    },
+    {
+     "label": "Un RAID 1 dans le serveur principal",
+     "correct": false
+    },
+    {
+     "label": "Un archivage mensuel sur bandes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Politique de sauvegarde",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Une PME ne supporte pas de perdre plus d'une demi-journée de données. Quelle politique lui convient ?",
+   "explanation": "La fréquence suit la perte acceptable (plusieurs fois par jour), une copie hors site protège du sinistre, et seuls des tests prouvent la restauration. Un RAID seul n'est pas une sauvegarde.",
+   "choices": [
+    {
+     "label": "Une sauvegarde mensuelle sur un disque laissé dans le serveur",
+     "correct": false
+    },
+    {
+     "label": "Sauvegardes plusieurs fois par jour, copie hors site, tests",
+     "correct": true
+    },
+    {
+     "label": "Un RAID 5 sans aucune autre copie des données",
+     "correct": false
+    },
+    {
+     "label": "Une copie annuelle sur disque optique rangée au bureau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : usages",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Pour quelles tâches un administrateur emploie-t-il couramment PowerShell ?",
+   "explanation": "PowerShell sert à automatiser l'administration : comptes en série, état des services, contrôle des sauvegardes. S'en servir pour contourner une GPO est une faute de sécurité, pas un usage.",
+   "choices": [
+    {
+     "label": "Créer des comptes de l'annuaire en série depuis un fichier",
+     "correct": true
+    },
+    {
+     "label": "Contourner une GPO qui bloque un poste de travail",
+     "correct": false
+    },
+    {
+     "label": "Relever l'état des services sur plusieurs serveurs",
+     "correct": true
+    },
+    {
+     "label": "Lancer des tâches de sauvegarde et vérifier leur résultat",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : usages",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Trois cents comptes sont à créer dans l'annuaire pour la rentrée. Pourquoi passer par un script PowerShell ?",
+   "explanation": "Un script lit la liste et crée tous les comptes de la même façon : gain de temps et moins d'erreurs de saisie. Il doit respecter les mêmes règles de sécurité qu'une création manuelle.",
+   "choices": [
+    {
+     "label": "Contourner les règles de complexité des mots de passe",
+     "correct": false
+    },
+    {
+     "label": "Automatiser une tâche répétitive en limitant les erreurs",
+     "correct": true
+    },
+    {
+     "label": "Éviter d'avoir à créer les unités d'organisation",
+     "correct": false
+    },
+    {
+     "label": "Donner les droits d'administration à chaque compte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : bonnes pratiques",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un script planifié modifie chaque nuit des groupes de l'annuaire. Sous quel compte doit-il s'exécuter ?",
+   "explanation": "Principe du moindre privilège : un compte de service dédié, limité aux groupes à modifier, réduit les dégâts en cas de compromission. Un compte d'administrateur du domaine donne bien plus que nécessaire.",
+   "choices": [
+    {
+     "label": "L'administrateur du domaine, pour éviter tout refus",
+     "correct": false
+    },
+    {
+     "label": "Le compte personnel de celui qui a écrit le script",
+     "correct": false
+    },
+    {
+     "label": "Un compte de service limité aux droits utiles",
+     "correct": true
+    },
+    {
+     "label": "Un compte invité sans mot de passe",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PowerShell : bonnes pratiques",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle pratique rend un script d'administration plus sûr à exécuter ?",
+   "explanation": "La journalisation permet de savoir ce que le script a fait, et un premier essai sur un périmètre réduit limite l'effet d'une erreur. Les autres choix ouvrent des failles.",
+   "choices": [
+    {
+     "label": "Désactiver la stratégie d'exécution sur tous les postes",
+     "correct": false
+    },
+    {
+     "label": "Lancer sans relecture un script téléchargé sur un forum",
+     "correct": false
+    },
+    {
+     "label": "Laisser le mot de passe du compte lisible dans le code",
+     "correct": false
+    },
+    {
+     "label": "Journaliser ses actions et le tester à petite échelle",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Annuaire : arborescence",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Comment organiser les unités d'organisation d'une entreprise implantée dans plusieurs villes ?",
+   "explanation": "Une arborescence par site puis par service permet de déléguer l'administration localement et de cibler les GPO. Une OU unique ou une OU par compte rend la gestion ingérable.",
+   "choices": [
+    {
+     "label": "Une seule OU pour tous les objets, c'est plus simple",
+     "correct": false
+    },
+    {
+     "label": "Une OU par utilisateur, pour isoler chaque compte",
+     "correct": false
+    },
+    {
+     "label": "Par site puis par service, pour déléguer finement",
+     "correct": true
+    },
+    {
+     "label": "Par ordre alphabétique des noms de famille",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Annuaire : placement des contrôleurs",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans une agence, les ouvertures de session sont lentes. Le seul contrôleur de domaine est au siège, derrière un lien WAN lent. Cause la plus probable ?",
+   "explanation": "Chaque authentification doit traverser le lien WAN jusqu'au siège. Un contrôleur de domaine (ou en lecture seule) placé dans l'agence, déclaré dans son site AD, règle le problème.",
+   "choices": [
+    {
+     "label": "Le maître RID de la forêt a épuisé son pool",
+     "correct": false
+    },
+    {
+     "label": "Les authentifications passent par le WAN",
+     "correct": true
+    },
+    {
+     "label": "Les postes de l'agence n'ont pas d'antivirus",
+     "correct": false
+    },
+    {
+     "label": "Le DHCP de l'agence passe par un relais",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Annuaire : redondance",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi installer au moins deux contrôleurs de domaine dans un domaine ?",
+   "explanation": "Si un contrôleur tombe, l'autre continue d'authentifier les utilisateurs et garde une copie de l'annuaire. Le nombre de comptes ne dépend pas du nombre de contrôleurs, et le maître de schéma est unique dans la forêt.",
+   "choices": [
+    {
+     "label": "Pour que l'authentification continue si l'un tombe",
+     "correct": true
+    },
+    {
+     "label": "Pour doubler le nombre de comptes que l'on peut créer",
+     "correct": false
+    },
+    {
+     "label": "Parce qu'un domaine exige deux maîtres de schéma",
+     "correct": false
+    },
+    {
+     "label": "Pour séparer comptes utilisateurs et ordinateurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : maître de nommage",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Une entreprise renomme l'un des domaines de sa forêt. Quel rôle FSMO doit être disponible ?",
+   "explanation": "Le maître d'opérations des noms de domaine, unique dans la forêt, contrôle l'ajout, la suppression et le renommage des domaines. Les références à des objets d'autres domaines sont, elles, tenues par le maître d'infrastructure.",
+   "choices": [
+    {
+     "label": "Le maître d'infrastructure",
+     "correct": false
+    },
+    {
+     "label": "Le maître de nommage de domaine",
+     "correct": true
+    },
+    {
+     "label": "Le maître RID",
+     "correct": false
+    },
+    {
+     "label": "L'émulateur PDC",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "FSMO : maître d'infrastructure",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un compte du domaine A, membre d'un groupe du domaine B, est renommé. Quel rôle FSMO met à jour la référence à ce compte dans le domaine B ?",
+   "explanation": "Le maître d'infrastructure de chaque domaine actualise les références vers des objets d'autres domaines (renommage, déplacement). Le maître de nommage ne gère que les domaines eux-mêmes.",
+   "choices": [
+    {
+     "label": "Le maître RID",
+     "correct": false
+    },
+    {
+     "label": "Le maître de schéma",
+     "correct": false
+    },
+    {
+     "label": "Le maître d'infrastructure",
+     "correct": true
+    },
+    {
+     "label": "Le maître de nommage de domaine",
+     "correct": false
+    }
+   ]
   }
  ]
 }
