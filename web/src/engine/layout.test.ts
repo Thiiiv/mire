@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { canvasSize, EYE_Y, fovForAspect, horizontalFov, layoutPanels, NDC_X_LIMIT, NDC_Y_LIMIT, panelClass, panelCorners, panelSize, PANEL_WIDTH, projectNdc, VIEW_PITCH, type PanelPlacement } from "./layout";
+import { canvasSize, EYE_Y, fovForAspect, horizontalFov, layoutPanels, NDC_X_LIMIT, NDC_Y_LIMIT, panelClass, panelCorners, PANEL_TOP_MAX, panelSize, PANEL_WIDTH, projectNdc, VIEW_PITCH, type PanelPlacement } from "./layout";
 
 /** Viewports cibles (ARCHITECTURE §8). */
 const VIEWPORTS: Array<[number, number]> = [[320, 568], [375, 667], [390, 844], [414, 896], [768, 1024], [1024, 768], [1280, 720], [1920, 1080], [844, 390]];
@@ -201,5 +201,14 @@ describe("champ de vision (NDC)", () => {
       const aspect = vw / vh;
       for (const p of layoutPanels(TEXT_SETS["8 longs (max import)"]!, { aspect }).panels) for (const c of panelCorners(p)) expect(Math.abs(threeNdc(aspect, c).x)).toBeLessThan(1);
     }
+  });
+
+  it("hauteur max des cartes : 4 choix de toutes classes, tous formats, sous PANEL_TOP_MAX avec marge", () => {
+    const lens = [10, 40, 100, 200];
+    let worst = 0;
+    for (const [vw, vh] of VIEWPORTS) for (const a of lens) for (const b of lens) for (const c of lens) for (const d of lens) {
+      for (const p of layoutPanels([a, b, c, d], { aspect: vw / vh }).panels) for (const k of panelCorners(p)) worst = Math.max(worst, k.y);
+    }
+    expect(worst).toBeLessThanOrEqual(PANEL_TOP_MAX - 1);
   });
 });

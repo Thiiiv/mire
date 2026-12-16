@@ -129,22 +129,6 @@ export function floorTexture(S: number): THREE.CanvasTexture {
   return toTexture(c, true);
 }
 
-export function plasterTexture(S: number): THREE.CanvasTexture {
-  const r = mulberry(31), [c, g] = makeCanvas(S, S);
-  g.fillStyle = "#3b3935"; g.fillRect(0, 0, S, S);
-  wrapXY(g, S, S, () => {
-    for (let i = 0; i < 8; i++) blotch(g, r() * S, r() * S, 30 + r() * 60, 30 + r() * 60, "20,16,10", 0.5);
-    for (let i = 0; i < 4; i++) blotch(g, r() * S, r() * S, 40 + r() * 40, 40 + r() * 40, "90,80,60", 0.25);
-  });
-  g.strokeStyle = "rgba(0,0,0,0.5)"; g.lineWidth = 1.5;
-  for (let i = 0; i < 5; i++) {
-    let x = r() * S, y = r() * S; g.beginPath(); g.moveTo(x, y);
-    for (let k = 0; k < 8; k++) { x += (r() - 0.5) * 50; y += r() * 40; g.lineTo(x, y); } g.stroke();
-  }
-  speckle(g, S, S, r, 5000, 0.12);
-  return toTexture(c, true);
-}
-
 export function woodTexture(S: number): THREE.CanvasTexture {
   const r = mulberry(47), [c, g] = makeCanvas(S, S);
   g.fillStyle = "#4a3624"; g.fillRect(0, 0, S, S);
