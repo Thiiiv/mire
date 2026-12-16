@@ -51,8 +51,8 @@
  {
   "i": 7,
   "h": "4b241915",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -72,15 +72,15 @@
  {
   "i": 10,
   "h": "97762985",
-  "level": "approfondi",
-  "regle": "A2",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 11,
   "h": "f2d75094",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -93,8 +93,8 @@
  {
   "i": 13,
   "h": "268da4ca",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -163,22 +163,22 @@
  {
   "i": 23,
   "h": "b8edc851",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 24,
   "h": "ff2e81b2",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 25,
   "h": "9b090748",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -198,8 +198,8 @@
  {
   "i": 28,
   "h": "4030bc08",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -317,8 +317,8 @@
  {
   "i": 45,
   "h": "74478268",
-  "level": "approfondi",
-  "regle": "A5",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -458,15 +458,15 @@
  {
   "i": 65,
   "h": "f4e2f1d3",
-  "level": "approfondi",
-  "regle": "A5",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 66,
   "h": "2658fc0b",
-  "level": "approfondi",
-  "regle": "A5",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -514,8 +514,8 @@
  {
   "i": 73,
   "h": "3929ef3f",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -654,8 +654,8 @@
  {
   "i": 93,
   "h": "1e9f5273",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -689,8 +689,8 @@
  {
   "i": 98,
   "h": "dd943bdf",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -801,8 +801,8 @@
  {
   "i": 114,
   "h": "c9d2cdd6",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -843,8 +843,8 @@
  {
   "i": 120,
   "h": "b2308d4b",
-  "level": "approfondi",
-  "regle": "A5",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {

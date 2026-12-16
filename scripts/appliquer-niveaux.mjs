@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 
 const SLUGS = ["si-administration", "si-securite"];
 const RULES_APPROFONDI = new Set(["L5", "A1", "A2", "A3", "A4", "A5"]);
-const RULES_ESSENTIEL = new Set(["E1", "E2", "E3", "E4", "E5"]);
+const RULES_ESSENTIEL = new Set(["E1", "E2", "E3", "E4", "E5", "E6"]);
 const RULES_LIMITE = new Set(["A2", "A4", "A5", "X"]);
 const VALID_LEVELS = new Set(["essentiel", "approfondi"]);
 

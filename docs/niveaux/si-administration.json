@@ -38,9 +38,8 @@
   "i": 5,
   "h": "f98ad91e",
   "level": "essentiel",
-  "regle": "E1",
-  "limite": false,
-  "arbitrage": "approfondi"
+  "regle": "E6",
+  "limite": false
  },
  {
   "i": 6,
@@ -185,8 +184,8 @@
  {
   "i": 26,
   "h": "487ce86c",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -213,8 +212,8 @@
  {
   "i": 30,
   "h": "b0305397",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -375,8 +374,8 @@
  {
   "i": 53,
   "h": "ae409b1d",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -389,22 +388,22 @@
  {
   "i": 55,
   "h": "fb9c922b",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 56,
   "h": "f3086d5b",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
   "i": 57,
   "h": "faa07f86",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -445,8 +444,8 @@
  {
   "i": 63,
   "h": "ed7c0de3",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -480,8 +479,8 @@
  {
   "i": 68,
   "h": "65b89dfe",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -564,8 +563,8 @@
  {
   "i": 80,
   "h": "4b95e89d",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -592,8 +591,8 @@
  {
   "i": 84,
   "h": "57bbf7a4",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -627,8 +626,8 @@
  {
   "i": 89,
   "h": "5151b573",
-  "level": "approfondi",
-  "regle": "A4",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
@@ -1187,8 +1186,8 @@
  {
   "i": 169,
   "h": "a97e6a98",
-  "level": "approfondi",
-  "regle": "A5",
+  "level": "essentiel",
+  "regle": "E6",
   "limite": false
  },
  {
