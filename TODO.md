@@ -104,4 +104,28 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 - [x] **[data]** (2026-12-16) +75 questions SI (toutes essentiel) ; 29 questions passent en essentiel (règle E6, effort attesté par un sujet de référence). Reste approfondi : ports à restituer, produit ou maquette, syntaxe fine, calculs, lecture de règles, détails, valeurs chiffrées.
 - [ ] **P1 [C]** Onglet « Paramètres » avec réglage de la qualité graphique (aujourd'hui seulement `?q=low|high` dans l'adresse). Il peut aussi porter le mode simple.
 - [ ] **P3 [C]** Easter egg sur les maps.
+
+## Feuille de route (détail dans `ROADMAP.md`, demandée par l'utilisateur le 2026-12-16)
+
+Ordre : version A (1-3), puis B (4, 5, 7), puis C (6 et gap visuel) ; 8 et 9 au fil de l'eau. Tout en stockage local, sans compte ni serveur.
+
+### Version A : réviser pour de bon
+- [ ] **P1 [C]** Revoir ses erreurs : stocker les questions ratées (banque + empreinte de l'énoncé), les faire revenir plus souvent (répétition espacée), bouton « Rejouer mes erreurs », liste « À revoir » persistante.
+- [ ] **P1 [C]** Examen blanc : N questions, chrono, pas de retour en arrière, note et correction à la fin, format réel (réponses uniques et multiples).
+- [ ] **P1 [C]** Suivi par sujet : réussite par sujet, sujets faibles, progression, compteur de jours avant l'épreuve (date réglable) et jauge de préparation.
+
+### Version B : régularité et partage
+- [ ] **P2 [C]** Série de jours consécutifs, objectif du jour, rappel discret.
+- [ ] **P2 [C]** Défi entre amis : lien avec graine, mêmes questions, comparaison des scores, sans serveur.
+- [ ] **P2 [C]** Application installable et hors ligne (manifeste, service worker), ergonomie tactile (voir l'item mobile plus haut).
+
+### Version C : progression et gap visuel
+- [ ] **P2 [C][3D]** Progression visible : paliers, thèmes ou armes à débloquer, nouveaux décors, ennemis et boss.
+- [ ] **[2D][3D][C]** Gap visuel : voir l'item ci-dessous et les sections C, D, E.
+
+### Au fil de l'eau
+- [ ] **P2 [C]** Qualité des questions : signalement (item plus haut), lien explication vers fiche de cours, suivi des lacunes de couverture.
+- [ ] **P3 [C]** Dire clairement que les questions sont écrites pour Mire (page « À propos »).
+- [ ] **À décider** : classement commun (serveur, comptes) ? rappel par notification ou compteur seulement ? interroger les joueurs avant la version B.
+
 - [ ] **[2D][3D][C]** Prévoir un « gap visuel » pour la prochaine version de Mire (demandé par l'utilisateur le 2026-12-16). Pistes déjà listées plus haut : modèles 3D (armes, présences, props, section D), textures sol et plafond, illustrations de fond et d'écran de fin (sections B et C), icônes de HUD.
