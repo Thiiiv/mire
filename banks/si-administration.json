@@ -5847,7 +5847,7 @@
    "type": "single",
    "level": "essentiel",
    "text": "À quoi reconnaît-on un hyperviseur de type 1 ?",
-   "explanation": "Le type 1 (bare metal) s'installe directement sur le matériel, sans système hôte. Le type 2 s'installe comme une application dans un système existant.",
+   "explanation": "Un hyperviseur de type 1 (bare metal) tourne sans système d'exploitation intermédiaire, au contact direct du matériel. Le type 2 est un logiciel lancé depuis un système déjà installé.",
    "choices": [
     {
      "label": "Il s'installe comme une application dans Windows ou Linux",
