@@ -131,7 +131,7 @@
   {
    "topic": "DNS et TCP",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Pour quel usage le DNS utilise-t-il TCP 53 plutôt qu'UDP 53 ?",
    "explanation": "Les transferts de zone (et les réponses trop volumineuses) passent en TCP. Les requêtes courantes passent en UDP.",
    "choices": [
@@ -671,7 +671,7 @@
   {
    "topic": "FSMO : retrait d'un contrôleur",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Sortie de netdom query fsmo ci-dessous. SRV-W2022 doit être arrêté définitivement, il fonctionne encore. Que faire avant ?",
    "tableMd": "| Rôle | Détenteur |\n|---|---|\n| Maître de schéma | SRV-W2022 |\n| Maître de nommage | SRV-W2022 |\n| Émulateur PDC | SRV-W2022 |\n| Maître RID | SRV-W2022 |\n| Maître d'infrastructure | SRV-W2022 |",
    "explanation": "Détenteur en ligne : on transfère (Move-ADDirectoryServerOperationMasterRole). La saisie est réservée à un détenteur définitivement perdu. Aucun rôle FSMO ne migre automatiquement.",
@@ -772,7 +772,7 @@
   {
    "topic": "Niveaux fonctionnels",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Le domaine est au niveau fonctionnel 2016. On promeut un contrôleur sous Windows Server 2012 R2. Résultat ?",
    "explanation": "Tous les contrôleurs doivent supporter le niveau fonctionnel en place. Le niveau ne baisse pas tout seul et les rôles FSMO n'y changent rien.",
    "choices": [
@@ -1366,7 +1366,7 @@
   {
    "topic": "GPO : lecteur réseau ciblé",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un lecteur réseau doit apparaître seulement pour GG_Comptabilite. Quel mécanisme ?",
    "explanation": "Les préférences GPO déploient lecteurs et raccourcis et ciblent un groupe. L'accès réel reste sécurisé par NTFS (AGDLP), pas par l'invisibilité du lecteur.",
    "choices": [
@@ -1417,7 +1417,7 @@
   {
    "topic": "Panne du premier contrôleur",
    "type": "multi",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "SRV-W2022 (cinq rôles FSMO) tombe. SRVDC2 est contrôleur, DNS et catalogue global. Quelles affirmations sont vraies ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SRVDC2 a déjà annuaire, DNS, catalogue global et SYSVOL. Les rôles FSMO ne basculent pas seuls : saisie manuelle si la panne est définitive.",
@@ -1443,7 +1443,7 @@
   {
    "topic": "Clonage d'un contrôleur",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "SRVDC2 est un clone de SRV-W2022 et la promotion est refusée. Quelle étape manquait avant la promotion pour supprimer le SID machine dupliqué ?",
    "explanation": "sysprep /generalize supprime le SID machine : il se lance avant la capture du clone et avant la promotion, avec un nom et une IP distincts. Piège : Microsoft ne prend pas en charge sysprep sur un contrôleur déjà en service.",
    "choices": [
@@ -1468,7 +1468,7 @@
   {
    "topic": "DHCP Windows",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un serveur DHCP Windows membre du domaine ne distribue rien, les postes prennent du 169.254.x.x. Que faire ?",
    "explanation": "Un DHCP Windows non autorisé reste muet. 169.254.0.0/16 est l'adressage APIPA pris sans réponse DHCP.",
    "choices": [
@@ -1620,7 +1620,7 @@
   {
    "topic": "Partage et NTFS",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "L'onglet Effective Access indique Modify pour lucas.bernard, mais l'écriture via le partage échoue. Cause probable ?",
    "explanation": "Effective Access évalue d'abord le NTFS ; les permissions de partage ne sont prises en compte que sous conditions et un avertissement l'indique sinon. Il faut les lire dans l'onglet Partage. Un port 445 fermé ou un compte désactivé bloquerait tout, pas seulement l'écriture.",
    "choices": [
@@ -1746,7 +1746,7 @@
   {
    "topic": "Ports et protocoles",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "DFS-R réplique Modeles entre SRV-W2022 et SRVDC2. Quelle technologie de communication utilise-t-il ?",
    "explanation": "DFS-R repose sur RPC : mappeur TCP 135 puis port dynamique 49152-65535 (ou port statique configuré). À ouvrir sur un pare-feu entre sites.",
    "choices": [
@@ -2053,7 +2053,7 @@
   {
    "topic": "Copie et déplacement",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un fichier de RH\\Dossiers_Personnel est copié dans Commun. Quels droits a la copie ?",
    "explanation": "Une copie hérite des droits de la destination. Un déplacement sur le même volume garde en revanche les droits d'origine (MS KB 310316).",
    "choices": [
@@ -2153,7 +2153,7 @@
   {
    "topic": "AGDLP",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "bruno.studio est ajouté à GG_Compta, mais son accès à Compta est refusé, sa session étant ouverte. Que faire ?",
    "explanation": "Les groupes sont inscrits dans le jeton d'accès à l'ouverture de session. Vérification : whoami /groups.",
    "choices": [
@@ -2278,7 +2278,7 @@
   {
    "topic": "DFS-R",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un même fichier est modifié sur deux serveurs pendant une coupure de réplication. Que fait DFS-R ?",
    "explanation": "La version perdante va dans DfsrPrivate\\ConflictAndDeleted. Pas de verrou entre serveurs. Le membre principal ne fait foi qu'à la première synchronisation.",
    "choices": [
@@ -4301,7 +4301,7 @@
   {
    "topic": "Zabbix : hôtes",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un commutateur ne peut pas recevoir d'agent. Quelle interface choisir pour son hôte Zabbix ?",
    "explanation": "Un équipement réseau se supervise en SNMP : interface SNMP avec un template SNMP et la bonne communauté. L'interface Agent exige un agent installé.",
    "choices": [

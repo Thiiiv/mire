@@ -185,7 +185,7 @@
   {
    "topic": "BPDU Guard",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un port d'accès configuré avec « spanning-tree bpduguard enable » reçoit une BPDU d'un switch branché par erreur. Que se passe-t-il ?",
    "explanation": "Le port passe en état err-disabled (coupé). PortFast seul laisserait la BPDU être traitée.",
    "choices": [
@@ -265,7 +265,7 @@
   {
    "topic": "Durcissement du switch",
    "type": "multi",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Quelles lignes durcissent la configuration de SW-CORE ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "SSH seul, ports inutilisés coupés et VLAN natif inutilisé réduisent la surface d'attaque. Telnet est en clair et le VLAN 1 est le VLAN par défaut.",
@@ -295,7 +295,7 @@
   {
    "topic": "PowerShell : stratégie d'exécution",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Sur un Windows 10 sans stratégie définie, Get-ExecutionPolicy renvoie Restricted. Que se passe-t-il quand on lance .\\monscript.ps1 ?",
    "explanation": "Restricted permet les commandes saisies une à une mais aucun script. Piège : confondre avec une interdiction de PowerShell. Sur Windows Server, la valeur par défaut est RemoteSigned.",
    "choices": [
@@ -346,7 +346,7 @@
   {
    "topic": "PowerShell : RemoteSigned",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "La stratégie est RemoteSigned. Un script .ps1 non signé, téléchargé avec un navigateur (marqué « provenant d'Internet »), est lancé. Que se passe-t-il ?",
    "explanation": "RemoteSigned exige une signature pour les scripts marqués comme venant d'Internet (navigateur, messagerie). Un script écrit localement n'a pas besoin d'être signé. Unblock-File retire la marque.",
    "choices": [
@@ -598,7 +598,7 @@
   {
    "topic": "Kerberos ou NTLM",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un technicien ouvre \\\\192.168.74.11\\DATA avec l'adresse IP. Quel protocole d'authentification est utilisé ?",
    "explanation": "Kerberos a besoin d'un nom (SPN résolu par le DNS). Par défaut Windows n'essaie pas Kerberos pour une adresse IP et se rabat sur NTLM : utiliser le nom DNS.",
    "choices": [
@@ -623,7 +623,7 @@
   {
    "topic": "Mot de passe : GPO sur une OU",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Une GPO imposant 14 caractères est liée à l'OU Informatique. Effet sur les comptes de domaine de l'OU ?",
    "explanation": "La stratégie de mot de passe des comptes de domaine se règle à la racine du domaine ou par PSO. Une GPO d'OU ne change que les comptes locaux des postes.",
    "choices": [
@@ -648,7 +648,7 @@
   {
    "topic": "PSO : cibles possibles",
    "type": "multi",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "À quoi peut-on appliquer une PSO (stratégie de mot de passe affinée) ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Une PSO cible des utilisateurs ou des groupes globaux de sécurité, jamais une OU directement (on passe par un groupe fantôme). Piège : confondre PSO et GPO.",
@@ -727,7 +727,7 @@
   {
    "topic": "Audit des fichiers",
    "type": "multi",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Quelles actions faut-il pour journaliser les modifications d'un dossier partagé ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Il faut la stratégie d'audit sur le serveur et la règle d'audit sur le dossier ; les événements arrivent dans le journal Sécurité (4663). On vérifie avec auditpol /get /category:*.",
@@ -1164,7 +1164,7 @@
   {
    "topic": "Deny par défaut",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "SRVWEB (DMZ sans aucune règle) pingue sa passerelle 192.168.100.1. Résultat ?",
    "explanation": "Une interface sans règle refuse tout, y compris le ping vers pfSense lui-même. Comportement constaté dans le workshop.",
    "choices": [
@@ -1678,7 +1678,7 @@
   {
    "topic": "Proxy transparent : principe",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Squid transparent écoute par défaut sur le port 3128 pour le HTTP. Faut-il déclarer ce port dans le navigateur des postes ?",
    "explanation": "Non : en mode transparent (intercept), pfSense redirige le HTTP du LAN vers Squid, sans configuration des postes. Le port ne se déclare que pour un proxy explicite. Le 3129 sert seulement à l'interception HTTPS.",
    "choices": [
@@ -1703,7 +1703,7 @@
   {
    "topic": "Proxy transparent : principe",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Squid transparent est activé pour HTTP. Un poste du LAN visite un site en HTTPS. Que se passe-t-il ?",
    "explanation": "Le proxy transparent de la première configuration ne traite que le HTTP (port 80). Le HTTPS est chiffré : pour le filtrer, il faut en plus l'inspection SSL avec une autorité de certification interne.",
    "choices": [
@@ -1881,7 +1881,7 @@
   {
    "topic": "Stratégie d'exécution",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un .ps1 est bloqué. Comment le lancer ponctuellement sans changer le système ?",
    "explanation": "Le paramètre -ExecutionPolicy de powershell.exe ne vaut que pour cette session et ses processus enfants, rien n'est écrit dans le registre.",
    "choices": [
@@ -2383,7 +2383,7 @@
   {
    "topic": "TLS 1.3 : évolution",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Quelle évolution apporte TLS 1.3 par rapport à TLS 1.2 ?",
    "explanation": "TLS 1.3 supprime les suites RSA/DH statiques : tout échange de clé offre la confidentialité persistante (RFC 8446, §1.2). Piège : l'authentification par certificat reste requise et le handshake est chiffré après le ServerHello.",
    "choices": [
@@ -2508,7 +2508,7 @@
   {
    "topic": "Certificat wildcard",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Un certificat a pour SAN *.neolink.fr. Pour quel nom est-il valide ?",
    "explanation": "Le joker couvre exactement un niveau de sous-domaine. Il ne couvre ni le domaine nu, ni deux niveaux, ni un autre domaine.",
    "choices": [
@@ -2927,7 +2927,7 @@
   {
    "topic": "Paramètres identiques des deux pairs",
    "type": "multi",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Quels paramètres de la phase 1 doivent être compatibles entre les deux routeurs ?",
    "instruction": "Coche toutes les bonnes réponses.",
    "explanation": "Chiffrement, hachage, authentification et groupe DH doivent concorder, avec la même clé pré-partagée. La priorité de la politique peut différer, comme la description.",
@@ -3100,7 +3100,7 @@
   {
    "topic": "MTU du tunnel WireGuard",
    "type": "single",
-   "level": "approfondi",
+   "level": "essentiel",
    "text": "Pourquoi fixer le MTU de l'interface WireGuard à 1420 plutôt que 1500 ?",
    "explanation": "L'encapsulation WireGuard ajoute environ 80 octets en IPv6 (60 en IPv4) : 1500 - 80 = 1420 (Netgate). Réduire le MTU évite la fragmentation. Piège : ce n'est pas une limite du chiffrement ni du port UDP.",
    "choices": [
