@@ -3146,6 +3146,906 @@
      "correct": false
     }
    ]
+  },
+  {
+   "topic": "Zéro confiance",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans une architecture zéro confiance, sur quoi repose la décision d'autoriser un accès ?",
+   "explanation": "Le zéro confiance n'accorde aucun droit implicite selon l'emplacement réseau : chaque requête est authentifiée et autorisée d'après l'identité, l'état du poste et le contexte. Être branché dans le LAN ne suffit plus.",
+   "choices": [
+    {
+     "label": "Le VLAN dans lequel se trouve le poste",
+     "correct": false
+    },
+    {
+     "label": "Un proxy transparent placé en sortie du LAN",
+     "correct": false
+    },
+    {
+     "label": "L'identité vérifiée à chaque requête",
+     "correct": true
+    },
+    {
+     "label": "La présence du poste dans le réseau interne",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Zéro confiance",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quels mécanismes font partie d'une démarche zéro confiance ? (plusieurs réponses)",
+   "explanation": "On vérifie l'identité et l'état du poste à chaque accès, et l'on n'ouvre que le strict nécessaire. Faire confiance au trafic interne est justement ce que le zéro confiance abandonne.",
+   "choices": [
+    {
+     "label": "Authentifier chaque accès selon l'identité de l'utilisateur",
+     "correct": true
+    },
+    {
+     "label": "Laisser circuler le trafic interne sans aucun contrôle",
+     "correct": false
+    },
+    {
+     "label": "Contrôler l'état du poste avant d'ouvrir une ressource",
+     "correct": true
+    },
+    {
+     "label": "Donner tous les droits aux machines du réseau local",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Bastion et PAM",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel dispositif centralise et trace les connexions des administrateurs vers les serveurs sensibles ?",
+   "explanation": "Le bastion (solution de gestion des accès à privilèges, PAM) est le point de passage obligé des comptes d'administration : il les authentifie et enregistre les sessions. Un VLAN dédié isole le trafic mais ne trace pas ce que fait l'administrateur.",
+   "choices": [
+    {
+     "label": "Un VLAN réservé aux administrateurs",
+     "correct": false
+    },
+    {
+     "label": "Un bastion d'administration (PAM)",
+     "correct": true
+    },
+    {
+     "label": "Un serveur DHCP avec réservations",
+     "correct": false
+    },
+    {
+     "label": "Un relais de messagerie authentifié",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Bastion et PAM",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Qu'attend-on d'une solution de gestion des accès à privilèges (PAM) ? (plusieurs réponses)",
+   "explanation": "Une solution PAM garde les secrets des comptes sensibles dans un coffre, les renouvelle et enregistre les sessions d'administration pour l'audit. L'adressage IP et les sauvegardes relèvent d'autres outils.",
+   "choices": [
+    {
+     "label": "L'attribution automatique des adresses IP",
+     "correct": false
+    },
+    {
+     "label": "L'enregistrement des sessions d'administration",
+     "correct": true
+    },
+    {
+     "label": "Des secrets d'administration gardés en coffre et renouvelés",
+     "correct": true
+    },
+    {
+     "label": "L'accélération des sauvegardes de la nuit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Bastion et PAM",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un administrateur lit ses courriels et administre les contrôleurs de domaine avec le même compte. Quelle mesure corrige ce risque ?",
+   "explanation": "Séparer le compte bureautique, exposé à l'hameçonnage, du compte à privilèges limite l'impact d'une pièce jointe piégée ; passer par le bastion trace l'administration. Un mot de passe plus long ne réduit pas l'exposition du compte.",
+   "choices": [
+    {
+     "label": "Allonger et complexifier le mot de passe de ce compte",
+     "correct": false
+    },
+    {
+     "label": "Placer sa messagerie dans un VLAN à part",
+     "correct": false
+    },
+    {
+     "label": "Sauvegarder sa boîte aux lettres chaque jour",
+     "correct": false
+    },
+    {
+     "label": "Un compte distinct pour administrer, via le bastion",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "MFA",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel signal laisse penser que l'authentification multifacteur d'un compte a été contournée ?",
+   "explanation": "Deux connexions réussies séparées par une distance impossible à parcourir dans le délai (« voyage impossible ») montrent qu'un tiers utilise le compte, par exemple avec un jeton de session volé. Les autres signes sont banals et sans lien avec l'authentification.",
+   "choices": [
+    {
+     "label": "Des connexions réussies depuis deux pays en quelques minutes",
+     "correct": true
+    },
+    {
+     "label": "Un mot de passe arrivé au terme de sa durée de validité",
+     "correct": false
+    },
+    {
+     "label": "Une résolution DNS plus lente que d'habitude le matin",
+     "correct": false
+    },
+    {
+     "label": "Un poste qui redémarre après l'installation des correctifs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "MFA",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi l'authentification multifacteur réduit-elle le risque lié au vol d'un mot de passe ?",
+   "explanation": "La MFA exige au moins deux facteurs de natures différentes (ce que l'on sait, possède ou est) : le mot de passe seul ne suffit plus. Elle ne protège pas, en revanche, une session déjà ouverte dont le jeton est volé.",
+   "choices": [
+    {
+     "label": "Le mot de passe est alors chiffré dans l'annuaire",
+     "correct": false
+    },
+    {
+     "label": "Un second facteur, que l'attaquant n'a pas, est exigé",
+     "correct": true
+    },
+    {
+     "label": "Le mot de passe du compte change chaque jour",
+     "correct": false
+    },
+    {
+     "label": "Le poste refuse toute connexion hors du LAN",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Démarche de refonte",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Une PME veut reprendre entièrement la sécurité de son SI. Par quoi commencer ?",
+   "explanation": "On ne protège bien que ce que l'on connaît : l'audit recense les actifs et leurs interdépendances, l'analyse de risques fixe les priorités. Acheter ou remplacer du matériel avant cela traite des symptômes au hasard.",
+   "choices": [
+    {
+     "label": "Remplacer tout de suite chacun des pare-feu du site",
+     "correct": false
+    },
+    {
+     "label": "Un audit de l'existant et une analyse des risques",
+     "correct": true
+    },
+    {
+     "label": "Chiffrer sans attendre les disques de chaque poste",
+     "correct": false
+    },
+    {
+     "label": "Acheter un SIEM et le raccorder à tous les serveurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Démarche de refonte",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi déployer par étapes les nouvelles mesures d'une refonte de sécurité ?",
+   "explanation": "Un déploiement progressif, guidé par les risques prioritaires, permet de tester et de corriger sans interrompre des services qui dépendent les uns des autres. Tout basculer d'un coup multiplie les pannes et cache leur cause.",
+   "choices": [
+    {
+     "label": "Pour éviter de documenter chaque changement",
+     "correct": false
+    },
+    {
+     "label": "Parce que les licences se paient par trimestre",
+     "correct": false
+    },
+    {
+     "label": "Pour que personne ne remarque les changements",
+     "correct": false
+    },
+    {
+     "label": "Pour mesurer chaque étape sans casser la production",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "DMZ : principe",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Où placer un serveur web qui doit être joignable depuis Internet ?",
+   "explanation": "La DMZ est une zone intermédiaire : si le serveur exposé est compromis, le pare-feu empêche encore l'attaquant d'atteindre directement le réseau interne. Le mettre dans le LAN ouvrirait une porte vers les postes et l'annuaire.",
+   "choices": [
+    {
+     "label": "Dans le LAN, à côté des postes de travail",
+     "correct": false
+    },
+    {
+     "label": "Sur le contrôleur de domaine principal",
+     "correct": false
+    },
+    {
+     "label": "Dans une DMZ, séparée du LAN par le pare-feu",
+     "correct": true
+    },
+    {
+     "label": "Dans le VLAN réservé aux imprimantes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "DMZ : principe",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'est-ce qui isole réellement une DMZ du réseau interne ?",
+   "explanation": "L'isolement vient du filtrage : le pare-feu n'autorise de la DMZ vers le LAN que les flux strictement nécessaires, souvent aucun. Un plan d'adressage ou un nom DNS différent ne bloque aucun paquet.",
+   "choices": [
+    {
+     "label": "Des règles de filtrage entre zones sur le pare-feu",
+     "correct": true
+    },
+    {
+     "label": "Un serveur DHCP propre à chacune des deux zones",
+     "correct": false
+    },
+    {
+     "label": "Un nom de domaine DNS différent pour la DMZ",
+     "correct": false
+    },
+    {
+     "label": "Une MTU plus faible sur les interfaces de la DMZ",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Pare-feu à états",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'apporte un pare-feu à états par rapport à une ACL classique de routeur ?",
+   "explanation": "Une ACL classique examine chaque paquet isolément (adresses, protocole, ports). Un pare-feu à états garde une table des connexions et accepte les réponses d'une session autorisée sans règle de retour.",
+   "choices": [
+    {
+     "label": "Il distribue les adresses aux postes",
+     "correct": false
+    },
+    {
+     "label": "Il chiffre le trafic entre deux sites",
+     "correct": false
+    },
+    {
+     "label": "Il résout les noms de domaine internes",
+     "correct": false
+    },
+    {
+     "label": "Il suit les connexions et leurs réponses",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "NGFW",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'ajoute un pare-feu de nouvelle génération (NGFW) à un pare-feu classique ?",
+   "explanation": "Un NGFW ajoute au filtrage classique l'identification des applications et un système de prévention d'intrusion (IPS) intégré, souvent aussi la prise en compte des utilisateurs. Il reste un équipement de filtrage, pas un serveur d'infrastructure.",
+   "choices": [
+    {
+     "label": "La distribution dynamique des adresses IP",
+     "correct": false
+    },
+    {
+     "label": "La réplication des contrôleurs de domaine",
+     "correct": false
+    },
+    {
+     "label": "Un IPS intégré et l'analyse applicative",
+     "correct": true
+    },
+    {
+     "label": "La sauvegarde automatique des serveurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Micro-segmentation",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un poste infecté cherche à joindre les autres machines de son réseau. Quelle mesure freine le mieux cette propagation latérale ?",
+   "explanation": "La micro-segmentation applique des règles au plus près de chaque machine ou VM : même dans un même réseau, seuls les flux prévus passent. Un pare-feu de périmètre ne voit pas ce trafic interne.",
+   "choices": [
+    {
+     "label": "Un antispam sur la passerelle de messagerie",
+     "correct": false
+    },
+    {
+     "label": "Une réservation DHCP pour chacun des postes",
+     "correct": false
+    },
+    {
+     "label": "Une micro-segmentation qui filtre entre machines",
+     "correct": true
+    },
+    {
+     "label": "Une MTU réduite sur le commutateur d'accès",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Segmentation",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quels signes montrent qu'un réseau interne est mal segmenté ? (plusieurs réponses)",
+   "explanation": "Une bonne segmentation n'autorise entre zones que les flux justifiés : si chaque sous-réseau joint tous les autres, un attaquant rebondit sans obstacle. L'horodatage NTP des journaux et la DMZ sont au contraire de bonnes pratiques.",
+   "choices": [
+    {
+     "label": "Un poste bureautique atteint les interfaces d'administration",
+     "correct": true
+    },
+    {
+     "label": "Les journaux du pare-feu sont horodatés par NTP",
+     "correct": false
+    },
+    {
+     "label": "Un intrus passe sans obstacle d'un sous-réseau à l'autre",
+     "correct": true
+    },
+    {
+     "label": "Le serveur web public est placé dans une DMZ",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Segmentation",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi un découpage en VLAN ne suffit-il pas, à lui seul, à isoler deux services ?",
+   "explanation": "Le VLAN sépare les domaines de diffusion, mais dès que le routage entre VLAN est actif, tout passe tant qu'aucune ACL ni règle de pare-feu ne restreint les flux. C'est le filtrage entre segments qui isole.",
+   "choices": [
+    {
+     "label": "Un VLAN ne peut accueillir que vingt postes",
+     "correct": false
+    },
+    {
+     "label": "Le routage entre VLAN laisse tout passer sans filtre",
+     "correct": true
+    },
+    {
+     "label": "Les VLAN empêchent le fonctionnement normal du DHCP",
+     "correct": false
+    },
+    {
+     "label": "Chaque VLAN exige une adresse IP publique",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Défense en profondeur",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Que désigne la défense en profondeur ?",
+   "explanation": "On superpose des protections de nature différente (filtrage, durcissement, MFA, supervision, sauvegarde) pour qu'une seule faille ne suffise pas. Un seul équipement, même excellent, reste un point de défaillance unique.",
+   "choices": [
+    {
+     "label": "Placer le pare-feu au cœur du LAN",
+     "correct": false
+    },
+    {
+     "label": "Chiffrer deux fois chaque donnée",
+     "correct": false
+    },
+    {
+     "label": "Empiler des barrières indépendantes",
+     "correct": true
+    },
+    {
+     "label": "Masquer tous les serveurs derrière un NAT",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GRE",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle particularité distingue un tunnel GRE ?",
+   "explanation": "GRE encapsule presque tout protocole, y compris le multicast des protocoles de routage, mais n'offre ni chiffrement ni authentification. On le combine souvent avec IPsec pour protéger ce qu'il transporte.",
+   "choices": [
+    {
+     "label": "Il impose un certificat sur chaque routeur",
+     "correct": false
+    },
+    {
+     "label": "Il porte le multicast mais ne chiffre rien",
+     "correct": true
+    },
+    {
+     "label": "Il chiffre en AES sans clé partagée",
+     "correct": false
+    },
+    {
+     "label": "Il ne relie que deux postes de travail",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "GRE",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Deux sites sont reliés par un tunnel GRE sans autre protection. Quel risque principal ?",
+   "explanation": "Sans authentification, un paquet GRE forgé avec l'adresse source du pair est accepté (usurpation), et sans chiffrement le contenu circule en clair. GRE seul sert au transport, pas à la sécurité.",
+   "choices": [
+    {
+     "label": "Le tunnel bloque tout le trafic multicast",
+     "correct": false
+    },
+    {
+     "label": "Les baux DHCP s'épuisent plus rapidement",
+     "correct": false
+    },
+    {
+     "label": "La résolution DNS devient impossible",
+     "correct": false
+    },
+    {
+     "label": "Un tiers peut lire ou injecter du trafic",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "GRE sur IPsec",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pourquoi place-t-on souvent un tunnel GRE à l'intérieur d'IPsec ?",
+   "explanation": "GRE transporte le multicast utile au routage dynamique, IPsec apporte chiffrement et authentification : on cumule les deux. Le piège est d'inverser les rôles, c'est GRE qui sait porter le multicast.",
+   "choices": [
+    {
+     "label": "GRE accélère le chiffrement fait par IPsec",
+     "correct": false
+    },
+    {
+     "label": "IPsec protège ce que GRE transporte en clair",
+     "correct": true
+    },
+    {
+     "label": "IPsec ajoute le multicast absent de GRE",
+     "correct": false
+    },
+    {
+     "label": "GRE remplace l'authentification des pairs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "IPsec : mode tunnel ou transport",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Pour un VPN IPsec entre les passerelles de deux sites, quel mode emploie-t-on ?",
+   "explanation": "En mode tunnel, tout le paquet d'origine, en-tête compris, est protégé puis placé dans un nouveau paquet entre les passerelles : les adresses internes restent cachées. Le mode transport protège seulement la charge utile, surtout d'hôte à hôte.",
+   "choices": [
+    {
+     "label": "Le mode transport, qui garde l'en-tête d'origine",
+     "correct": false
+    },
+    {
+     "label": "Le mode tunnel, qui encapsule le paquet entier",
+     "correct": true
+    },
+    {
+     "label": "Le mode passif, sans négociation de clés",
+     "correct": false
+    },
+    {
+     "label": "Le mode miroir, qui duplique chaque paquet",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "IPsec : mode tunnel ou transport",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Qu'est-ce qui caractérise le mode transport d'IPsec ?",
+   "explanation": "Le mode transport insère l'en-tête IPsec après l'en-tête IP d'origine : les adresses source et destination restent visibles. Il sert surtout entre deux hôtes, le site à site utilisant le mode tunnel.",
+   "choices": [
+    {
+     "label": "Il cache les adresses des réseaux internes",
+     "correct": false
+    },
+    {
+     "label": "Il relie deux réseaux entiers via leurs passerelles",
+     "correct": false
+    },
+    {
+     "label": "Il garde l'en-tête IP et protège la charge utile",
+     "correct": true
+    },
+    {
+     "label": "Il fonctionne sans aucune clé de chiffrement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "IKE : négociation",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel est le rôle d'IKE dans un VPN IPsec ?",
+   "explanation": "IKE authentifie les pairs, négocie les suites cryptographiques et crée les associations de sécurité (SA) ; c'est ensuite ESP qui chiffre les données. Sans accord sur ces paramètres, le tunnel ne s'établit pas.",
+   "choices": [
+    {
+     "label": "Chiffrer lui-même les données des utilisateurs",
+     "correct": false
+    },
+    {
+     "label": "Négocier les algorithmes et établir les clés",
+     "correct": true
+    },
+    {
+     "label": "Compresser le trafic avant son envoi",
+     "correct": false
+    },
+    {
+     "label": "Résoudre le nom de la passerelle distante",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "IKE : attaque par repli",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un attaquant pousse deux pairs IPsec à retenir un chiffrement faible. Quelle étape vise-t-il ?",
+   "explanation": "Dans une attaque par repli, l'attaquant agit sur la négociation pour que les pairs retiennent l'algorithme le plus faible qu'ils acceptent. La parade est de ne proposer que des suites robustes, avec IKEv2.",
+   "choices": [
+    {
+     "label": "Le calcul de la somme de contrôle TCP",
+     "correct": false
+    },
+    {
+     "label": "L'attribution de l'adresse par le DHCP",
+     "correct": false
+    },
+    {
+     "label": "La traduction des adresses par le NAT",
+     "correct": false
+    },
+    {
+     "label": "Le choix des suites négociées par IKE",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Familles de VPN",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quelles familles de VPN rencontre-t-on couramment en entreprise ? (plusieurs réponses)",
+   "explanation": "On distingue le site à site (deux réseaux reliés par leurs passerelles), l'accès distant des nomades, et le VPN SSL, souvent accessible depuis un navigateur ou un client léger. DHCP distribue des adresses, ce n'est pas un VPN.",
+   "choices": [
+    {
+     "label": "Site à site, entre deux passerelles",
+     "correct": true
+    },
+    {
+     "label": "Accès distant pour les salariés nomades",
+     "correct": true
+    },
+    {
+     "label": "VPN DHCP pour distribuer les adresses",
+     "correct": false
+    },
+    {
+     "label": "VPN SSL, par navigateur ou client léger",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "HMAC",
+   "type": "single",
+   "level": "essentiel",
+   "text": "On veut vérifier qu'un message n'a pas été modifié et qu'il vient d'un détenteur de la clé, sans le chiffrer. Quel mécanisme choisir ?",
+   "explanation": "Le HMAC mêle une clé secrète au calcul de l'empreinte : sans la clé, impossible de produire une empreinte valide pour un message modifié. Un hachage seul se recalcule par n'importe qui après modification.",
+   "choices": [
+    {
+     "label": "Un hachage SHA-256 joint au message",
+     "correct": false
+    },
+    {
+     "label": "Un HMAC calculé avec une clé partagée",
+     "correct": true
+    },
+    {
+     "label": "Un encodage du message en Base64",
+     "correct": false
+    },
+    {
+     "label": "Une compression avec somme de contrôle",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "HMAC",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle propriété un HMAC n'apporte-t-il pas ?",
+   "explanation": "Le HMAC prouve l'intégrité et l'origine (un détenteur de la clé) mais laisse le message lisible. Comme la clé est partagée, il n'offre pas non plus la non-répudiation d'une signature.",
+   "choices": [
+    {
+     "label": "La confidentialité du message",
+     "correct": true
+    },
+    {
+     "label": "L'intégrité du contenu transmis",
+     "correct": false
+    },
+    {
+     "label": "La preuve que l'émetteur a la clé",
+     "correct": false
+    },
+    {
+     "label": "La détection d'une altération",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Déchargement TLS",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel est l'intérêt du déchargement TLS sur un répartiteur de charge ?",
+   "explanation": "Le répartiteur termine les sessions TLS à la place des serveurs : ceux-ci n'ont plus les calculs cryptographiques à faire, et les certificats se gèrent à un seul endroit. Le trafic vers les serveurs doit alors rester dans un réseau maîtrisé ou être chiffré à nouveau.",
+   "choices": [
+    {
+     "label": "Chiffrer deux fois les échanges sensibles",
+     "correct": false
+    },
+    {
+     "label": "Remplacer les certificats par des mots de passe",
+     "correct": false
+    },
+    {
+     "label": "Décharger les serveurs applicatifs du chiffrement",
+     "correct": true
+    },
+    {
+     "label": "Se passer de toute autorité de certification",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Déchargement TLS",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Avec un déchargement TLS, où se termine la session chiffrée ouverte par le client ?",
+   "explanation": "Le client négocie TLS avec le répartiteur placé devant les serveurs, qui présente le certificat du site et transmet ensuite les requêtes. Les serveurs applicatifs ne voient plus la session TLS du client.",
+   "choices": [
+    {
+     "label": "Sur le répartiteur de charge placé devant",
+     "correct": true
+    },
+    {
+     "label": "Sur chacun des serveurs applicatifs",
+     "correct": false
+    },
+    {
+     "label": "Sur le serveur DNS de l'entreprise",
+     "correct": false
+    },
+    {
+     "label": "Sur le poste de l'administrateur réseau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "PKI : CA racine",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Dans une PKI à plusieurs niveaux, que signe l'autorité de certification racine ?",
+   "explanation": "La racine signe les certificats des AC subordonnées, qui émettent à leur tour ceux des serveurs et des postes. Elle peut ainsi rester hors ligne la plupart du temps.",
+   "choices": [
+    {
+     "label": "Les certificats de chaque poste client",
+     "correct": false
+    },
+    {
+     "label": "Les journaux de connexion des utilisateurs",
+     "correct": false
+    },
+    {
+     "label": "Les mises à jour du système d'exploitation",
+     "correct": false
+    },
+    {
+     "label": "Les certificats des AC subordonnées",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "PKI : clé de l'AC",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle faiblesse peut ruiner la confiance de toute une PKI ?",
+   "explanation": "Avec la clé privée d'une AC, un attaquant signe des certificats que tout le parc accepte. D'où la racine hors ligne et les clés d'AC protégées dans un module matériel (HSM).",
+   "choices": [
+    {
+     "label": "Un certificat client arrivé à expiration",
+     "correct": false
+    },
+    {
+     "label": "La clé privée d'une AC mal protégée",
+     "correct": true
+    },
+    {
+     "label": "Un répondeur OCSP un peu lent",
+     "correct": false
+    },
+    {
+     "label": "Un nom de serveur trop long dans le CN",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Confidentialité des échanges",
+   "type": "multi",
+   "level": "essentiel",
+   "text": "Quels moyens protègent la confidentialité des données échangées ? (plusieurs réponses)",
+   "explanation": "Seul le chiffrement rend les données illisibles pour un tiers : TLS, SSH et VPN chiffrés en apportent. Un pare-feu décide quels flux passent mais ne cache rien de leur contenu.",
+   "choices": [
+    {
+     "label": "Un tunnel VPN chiffré",
+     "correct": true
+    },
+    {
+     "label": "Un pare-feu qui filtre les ports",
+     "correct": false
+    },
+    {
+     "label": "Une session d'administration SSH",
+     "correct": true
+    },
+    {
+     "label": "TLS sur le service web",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "topic": "Kerberos : vol de TGT",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Un attaquant a volé le TGT encore valide d'un utilisateur. À quoi peut-il accéder ?",
+   "explanation": "Le TGT sert à obtenir des tickets de service auprès du KDC sans nouvelle saisie du mot de passe : jusqu'à son expiration, l'attaquant se fait passer pour l'utilisateur auprès des services Kerberos du domaine. En revanche, le secret de la victime ne lui est pas dévoilé.",
+   "choices": [
+    {
+     "label": "Uniquement au poste sur lequel il l'a pris",
+     "correct": false
+    },
+    {
+     "label": "Au mot de passe de l'utilisateur, en clair",
+     "correct": false
+    },
+    {
+     "label": "Aux services du domaine ouverts à ce compte",
+     "correct": true
+    },
+    {
+     "label": "À rien sans le code PIN de sa carte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Kerberos : vol de TGT",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quelle mesure réduit le temps pendant lequel un ticket Kerberos volé reste utilisable ?",
+   "explanation": "Un ticket ne sert que jusqu'à son expiration : raccourcir la durée de vie des tickets, par exemple pour les comptes sensibles, réduit la fenêtre d'exploitation. Le cloisonnement réseau ne rend pas un ticket volé invalide.",
+   "choices": [
+    {
+     "label": "Un VLAN dédié aux contrôleurs de domaine",
+     "correct": false
+    },
+    {
+     "label": "Une durée de vie plus courte des tickets",
+     "correct": true
+    },
+    {
+     "label": "Une réservation DHCP pour chaque poste",
+     "correct": false
+    },
+    {
+     "label": "Une zone DNS inverse pour chaque serveur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Kerberos : Pass-the-Ticket",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Que fait un attaquant lors d'un Pass-the-Ticket ?",
+   "explanation": "L'attaquant extrait un ticket Kerberos de la mémoire d'une machine et l'importe dans sa propre session pour accéder aux services comme la victime, sans connaître son mot de passe. Ce n'est ni de la force brute ni du déni de service.",
+   "choices": [
+    {
+     "label": "Deviner un mot de passe par essais répétés",
+     "correct": false
+    },
+    {
+     "label": "Rejouer un ticket Kerberos dérobé à un autre compte",
+     "correct": true
+    },
+    {
+     "label": "Fausser une réponse DNS pour détourner un poste",
+     "correct": false
+    },
+    {
+     "label": "Inonder le contrôleur de domaine de requêtes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "topic": "Kerberos : Pass-the-Ticket",
+   "type": "single",
+   "level": "essentiel",
+   "text": "Quel indice dans les journaux évoque un Pass-the-Ticket ?",
+   "explanation": "Un ticket naît normalement d'une authentification sur la machine qui l'utilise ; des tickets employés depuis un poste où le compte ne s'est jamais authentifié trahissent un ticket importé. Une suite d'échecs de mot de passe évoque plutôt la force brute.",
+   "choices": [
+    {
+     "label": "Un compte verrouillé après plusieurs mots de passe erronés",
+     "correct": false
+    },
+    {
+     "label": "Des requêtes DNS lentes vers le contrôleur",
+     "correct": false
+    },
+    {
+     "label": "Des tickets utilisés sur un poste sans ouverture de session",
+     "correct": true
+    },
+    {
+     "label": "Un mot de passe expiré refusé au matin",
+     "correct": false
+    }
+   ]
   }
  ]
 }
