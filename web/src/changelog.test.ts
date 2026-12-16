@@ -43,8 +43,8 @@ describe("contenu du changelog", () => {
   });
 
   it("latestDate est la première entrée, l'ordre est décroissant", () => {
-    expect(latestDate()).toBe("2026-12-13");
-    expect(CHANGELOG.map(r => r.date)).toEqual(["2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]);
+    expect(latestDate()).toBe("2026-12-16");
+    expect(CHANGELOG.map(r => r.date)).toEqual(["2026-12-16", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]);
   });
 });
 

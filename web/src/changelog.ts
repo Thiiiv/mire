@@ -9,6 +9,18 @@ export const KIND_LABEL: Record<ChangeKind, string> = { major: "Majeur", minor: 
 /** Ajouter une entrée en TÊTE à chaque livraison visible (date unique, strictement décroissante). Rien ne le force : voir changelog.test.ts pour les garde-fous de forme. */
 export const CHANGELOG: readonly Release[] = [
   {
+    date: "2026-12-16",
+    title: "Questions multiples plus claires, banque enrichie",
+    changes: [
+      { kind: "major", text: "Banques SI : 75 questions nouvelles (cartographie et inventaire, virtualisation et conteneurs, supervision, sauvegarde, zéro confiance, bastion, MFA, VPN, PKI…), toutes dans le mode Essentiel." },
+      { kind: "major", text: "Mode Essentiel : 29 questions de plus y entrent, dont celles qui demandent de reconnaître un rôle, un concept ou une bonne pratique même quand un produit est nommé." },
+      { kind: "major", text: "Questions à plusieurs bonnes réponses : un bandeau « Plusieurs bonnes réponses » avec compteur reste affiché, même bandeau de question replié, et les pastilles de lettre sont carrées et se cochent." },
+      { kind: "minor", text: "Énoncés longs (tableau, code) : la molette les fait défiler pendant la visée, PgHaut et PgBas aussi, avec une indication à l'écran sur ordinateur." },
+      { kind: "minor", text: "Les cartes de réponse sont orientées vers toi dès leur apparition." },
+      { kind: "minor", text: "Ambiance Horreur, Arène : plus de plafond, les murs se perdent dans le noir et les longues réponses ne sont plus coupées." },
+    ],
+  },
+  {
     date: "2026-12-13",
     title: "Mode Essentiel pour les révisions SI",
     changes: [

@@ -100,5 +100,7 @@ Priorité : **P1** impact fort · **P2** moyen · **P3** finition
 ## Propositions (priorité absolue, demandées par l'utilisateur)
 
 - [x] **P0 [C]** Mode simple pour les révisions « Système d'information » (SI) : champ `niveau` (`"essentiel"` | `"approfondi"`) sur les questions, mode « Essentiel » actif par défaut dans le menu (avec bascule vers « Toutes ») pour filtrer les banques SI sur le cœur du programme, et validation via `npm run valider-banques` (également ajoutée au workflow Pages).
+- [x] **[C]** (2026-12-16) Cartes de réponse orientées dès la pose (`faceTo()`), plafond Horreur remplacé par un vide sombre (Arène et Contre-la-montre), bandeau et pastilles carrées pour les QCM multiples, défilement des énoncés longs à la molette et PgHaut/PgBas. Non vérifié : Contre-la-montre, Firefox/Safari, vrai téléphone, build statique. Pistes : `cartoon/world.ts` appelle `lookAt` pour le soleil (même défaut possible) ; le drapeau multi passe par `themes/paintMode.ts` au lieu d'un champ `multi` dans `PaintTargetArgs`.
+- [x] **[data]** (2026-12-16) +75 questions SI (toutes essentiel) ; 29 questions passent en essentiel (règle E6, effort attesté par un sujet de référence). Reste approfondi : ports à restituer, produit ou maquette, syntaxe fine, calculs, lecture de règles, détails, valeurs chiffrées.
 - [ ] **P1 [C]** Onglet « Paramètres » avec réglage de la qualité graphique (aujourd'hui seulement `?q=low|high` dans l'adresse). Il peut aussi porter le mode simple.
 - [ ] **P3 [C]** Easter egg sur les maps.
