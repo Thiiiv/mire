@@ -11,7 +11,8 @@ import { MODES, type ModeDef, type Round, type RoundHost } from "./modes";
 import { roomSeed } from "./modes/mazeGen";
 import { wallImageAllowed } from "./modes/mazeTextures";
 import { createWalk, enterDoor, multiHint, type WalkState } from "./modes/mazeLogic";
-import { ARENA_BOUNDS, Player } from "./player";
+import { EYE_Y } from "./layout";
+import { ARENA_BOUNDS, Player, SPAWN_Z } from "./player";
 import { prefersReducedMotion, type Stage } from "./scene";
 import type { MenuSettings, Screens } from "./screens";
 import { baseGain, walkGain } from "./scoring";
@@ -753,10 +754,17 @@ export class Game {
       validateKey: () => this.onValidateKey(),
       next: () => this.next(),
       /** Place le joueur (tests de collision / de contact). */
-      teleport: (x: number, z: number, yaw = 0) => { this.player.x = x; this.player.z = z; this.player.yaw = yaw; this.player.pitch = 0; },
+      teleport: (x: number, z: number, yaw = 0, pitch = 0) => { this.player.x = x; this.player.z = z; this.player.yaw = yaw; this.player.pitch = pitch; },
       player: () => ({ x: +this.player.x.toFixed(2), z: +this.player.z.toFixed(2), yaw: +this.player.yaw.toFixed(2) }),
       panelRects: () => (this.round instanceof ArenaRound ? this.round.targetList : []).map(t => ({ kind: t.kind, index: t.index, chars: [...t.label].length, canvas: [t.canvas.width, t.canvas.height], ...proj(t) })),
       round: () => this.round?.debugInfo() ?? null,
+      /** Pose monde de chaque panneau : position, haut du panneau (y max des coins) et écart (rad) entre sa normale et la direction des yeux. */
+      panelPoses: () => (this.round instanceof ArenaRound ? this.round.targetList : []).map(t => {
+        const g = t.mesh.geometry.parameters, e = new THREE.Vector3(0, EYE_Y, SPAWN_Z), pos = new THREE.Vector3().setFromMatrixPosition(t.mesh.matrixWorld);
+        const n = new THREE.Vector3(0, 0, 1).transformDirection(t.mesh.matrixWorld), toEye = e.clone().sub(pos).normalize();
+        const topY = Math.max(...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => new THREE.Vector3(sx! * g.width / 2, sy! * g.height / 2, 0).applyMatrix4(t.mesh.matrixWorld).y));
+        return { kind: t.kind, index: t.index, y: pos.y, topY, tilt: n.angleTo(toEye), pos: pos.toArray(), n: n.toArray() };
+      }),
       stats: () => ({ score: this.score, streak: this.streak, lives: this.lives, maxLives: this.maxLives, qi: this.qi, tension: this.tension }),
       timer: () => ({ total: this.timeTotal, left: +this.timeLeft.toFixed(2) }),
       setTimeLeft: (s: number) => { this.timeLeft = s; },

@@ -88,6 +88,19 @@ export function paintTargetWith(theme: Theme, t: Target) {
   t.texture.needsUpdate = true;
 }
 
+/**
+ * Oriente `mesh` (déjà positionné) vers un point. `Object3D.lookAt` lit la position dans `matrixWorld` : or les matrices des
+ * panneaux sont figées (matrixAutoUpdate=false), donc sans cette mise à jour préalable il visait depuis l'ancienne position
+ * (l'origine à la création) et les panneaux ne se tournaient vers le joueur qu'au relayout suivant.
+ */
+export function faceTo(mesh: THREE.Object3D, x: number, y: number, z: number) {
+  mesh.updateMatrix();
+  mesh.updateMatrixWorld();
+  mesh.lookAt(x, y, z);
+  mesh.updateMatrix();
+  mesh.updateMatrixWorld(true);
+}
+
 const LETTERS = "ABCDEFGHIJKL";
 
 export interface TargetSetOptions {
@@ -137,16 +150,12 @@ export class TargetSet {
     lay.panels.forEach((p, i) => {
       const t = options[i]!;
       t.mesh.position.set(p.x, p.y, SPAWN_Z + p.z);
-      t.mesh.lookAt(0, EYE_Y, SPAWN_Z); // fait face aux yeux du joueur : la rangée haute penche vers lui au lieu de se lire en contre-plongée
-      t.mesh.updateMatrix();
-      t.mesh.updateMatrixWorld(true);
+      faceTo(t.mesh, 0, EYE_Y, SPAWN_Z); // fait face aux yeux du joueur : la rangée haute penche vers lui au lieu de se lire en contre-plongée
     });
     if (this.validate) {
       const v = VALIDATE_LAYOUT;
       this.validate.mesh.position.set(0, v.y, SPAWN_Z - v.distance);
-      this.validate.mesh.lookAt(0, v.y, SPAWN_Z);
-      this.validate.mesh.updateMatrix();
-      this.validate.mesh.updateMatrixWorld(true);
+      faceTo(this.validate.mesh, 0, v.y, SPAWN_Z);
     }
   }
 
